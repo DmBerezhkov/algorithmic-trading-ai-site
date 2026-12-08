@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Algorithmic Trading AI — project overview</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#141a22;--mut:#556070;--bd:#dce1e8;--ac:#0b62c4;--ban:#fff4d6;--bt:#5c4300;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--card:#161c24;--tx:#e6ebf2;--mut:#9aa6b4;--bd:#2a3340;--ac:#5aa2ff;--ban:#3a2f0b;--bt:#f2d98a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1117;--card:#161c24;--tx:#e6ebf2;--mut:#9aa6b4;--bd:#2a3340;--ac:#5aa2ff;--ban:#3a2f0b;--bt:#f2d98a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 40px;display:grid;gap:16px}
+h1{font-size:30px;line-height:1.2;margin:0}h2{font-size:19px;margin:0 0 8px}p{margin:0 0 10px}
+.lead{font-size:18px;color:var(--mut)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--ban);color:var(--bt);border:1px solid var(--bt)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.mut{color:var(--mut);font-size:14px}.st{display:grid;gap:8px}
+.row{display:flex;gap:10px;align-items:baseline}.row b{min-width:150px}
+@media (max-width:560px){.row{flex-direction:column;gap:0}.row b{min-width:0}}
+footer{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="badge">Early-stage project · Demo environment only</span>
+<h1>Algorithmic Trading AI</h1>
+<p class="lead">An analytics and algorithmic trading platform under development, built around a risk-first research engine and clearly labelled AI analytics. No real user trading, no custody of funds.</p>
+</header>
+
+<section class="card">
+<h2>Where the project stands</h2>
+<div class="st">
+<div class="row"><b>Web prototype</b><span>Private, read-only market and risk tools for six USDT perpetual swaps (BTC, ETH, SOL, SUI, NEAR, AVAX).</span></div>
+<div class="row"><b>Research engine</b><span>A daily rotation strategy (long-only, one position) tested only in OKX Demo Trading, with fail-closed risk limits and full audit logging.</span></div>
+<div class="row"><b>Execution for others</b><span>Not offered. A future, optional, user-authorized module is planned and would start in Demo Trading only.</span></div>
+<div class="row"><b>Performance</b><span>Not established. No returns are claimed or implied.</span></div>
+</div>
+</section>
+
+<section class="grid">
+<div class="card"><h2>Risk first</h2><p>Every entry is sized from a fixed risk budget and a volatility-based stop. Missing, stale or inconsistent data blocks the trade instead of being estimated.</p></div>
+<div class="card"><h2>Verified data</h2><p>Indicators use documented sources with timestamps. Data-source differences are checked against reference calculations before they are trusted.</p></div>
+<div class="card"><h2>Transparent AI</h2><p>Planned AI agents will cite their sources and UTC time, label machine-generated text, avoid buy or sell instructions and abstain when data is incomplete.</p></div>
+</section>
+
+<section class="card">
+<h2>Design principles</h2>
+<ul>
+<li>No custody of user funds and no storage of exchange credentials in the web layer.</li>
+<li>No withdrawal permissions, ever.</li>
+<li>Orders are bound to exact, approved details; unknown outcomes are reconciled, never blindly repeated.</li>
+<li>Demo and live environments are kept strictly separate.</li>
+<li>One verified source of data for every interface; no second trading core for the website.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Roadmap</h2>
+<ul>
+<li><b>Now:</b> complete and verify the research engine in OKX Demo Trading; private analytics prototype.</li>
+<li><b>Next:</b> read-only analytics reports and AI briefings built only from verified data.</li>
+<li><b>Later, subject to approvals:</b> an optional, user-authorized execution module using an exchange-approved integration, tested in Demo Trading first.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Disclosures</h2>
+<p>This page describes a software project and is not investment advice, a trading signal service or an offer to manage funds. Trading crypto derivatives involves a high risk of loss. Past or Demo results do not indicate future results.</p>
+<p>If the project is accepted into an exchange partner program, we will prominently disclose that eligible user trades may generate compensation for the project, and we will not encourage excessive trading or leverage.</p>
+<p>Not affiliated with, endorsed by or sponsored by OKX unless and until an agreement says so.</p>
+</section>
+
+<footer>Contact details are provided in the application. © Algorithmic Trading AI.</footer>
+</main>
+</body>
+</html>
