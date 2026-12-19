@@ -53,9 +53,11 @@
       <h1 data-i18n="risk.title"></h1>
       <p class="muted" data-i18n="risk.intro"></p>
       <div class="grid2">
+        <p id="prefillNote" class="example-note" hidden></p>
         <form id="riskForm" class="card" autocomplete="off">
           <label><span data-i18n="risk.balance"></span> <input name="balance" inputmode="decimal" value="1000"></label>
           <label><span data-i18n="risk.riskPct"></span> <input name="riskPct" inputmode="decimal" value="1"></label>
+          <label class="check"><input type="checkbox" name="costsInRisk" checked> <span data-i18n="risk.costsIn"></span></label>
           <label><span data-i18n="risk.entry"></span> <input name="entry" inputmode="decimal" data-i18n-ph="risk.entryPh"></label>
           <label><span data-i18n="risk.stop"></span> <input name="stop" inputmode="decimal" data-i18n-ph="risk.stopPh"></label>
           <label><span data-i18n="risk.take"></span> <input name="take" inputmode="decimal"></label>

@@ -41,6 +41,7 @@
     $all("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.dataset.i18nPh); });
     $all("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
     $("#saveTrade").textContent = tradeForm.elements.id.value ? t("btn.save") : t("btn.add");
+    if (typeof renderPrefillNote === "function") renderPrefillNote();
   }
 
   var langSelect = $("#langSelect");
@@ -108,18 +109,47 @@
   var riskForm = $("#riskForm");
   try {
     var saved = JSON.parse(localStorage.getItem(RISK_KEY) || "{}");
-    Object.keys(saved).forEach(function (k) { if (riskForm.elements[k]) riskForm.elements[k].value = saved[k]; });
+    Object.keys(saved).forEach(function (k) {
+      var el = riskForm.elements[k];
+      if (!el) return;
+      if (el.type === "checkbox") el.checked = saved[k] !== false; else el.value = saved[k];
+    });
   } catch (e) { /* ignore */ }
+
+  // Example handed over from the Market page: ?coin=BTC&entry=47345&stop=46517&fee=0.05&slip=0.03
+  // Fills the prices and costs and says plainly that it is an example, not a signal.
+  (function () {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    var entry = parseFloat(q.get("entry")), stop = parseFloat(q.get("stop"));
+    if (!(entry > 0) || !(stop > 0) || entry === stop) return;
+    var coin = (q.get("coin") || "").replace(/[^A-Z0-9]/gi, "").slice(0, 12);
+    riskForm.elements.entry.value = String(entry);
+    riskForm.elements.stop.value = String(stop);
+    var fee = parseFloat(q.get("fee")), slip = parseFloat(q.get("slip"));
+    if (fee >= 0 && fee < 1) riskForm.elements.feePct.value = String(fee);
+    if (slip >= 0 && slip < 1) riskForm.elements.slippagePct.value = String(slip);
+    var note = $("#prefillNote");
+    note.dataset.coin = coin; note.dataset.price = String(entry);
+    note.dataset.dist = (Math.abs(entry - stop) / entry * 100).toFixed(2);
+    note.hidden = false;
+  })();
+  function renderPrefillNote() {
+    var note = $("#prefillNote");
+    if (note.hidden) return;
+    note.textContent = t("ex.market", { coin: note.dataset.coin, price: note.dataset.price, dist: note.dataset.dist });
+  }
 
   function riskInput() {
     var o = {};
     ["balance", "riskPct", "entry", "stop", "take", "feePct", "slippagePct"].forEach(function (k) { o[k] = riskForm.elements[k].value; });
+    o.costsInRisk = riskForm.elements.costsInRisk.checked;
     return o;
   }
 
   function renderRisk() {
     var input = riskInput();
-    localStorage.setItem(RISK_KEY, JSON.stringify({ balance: input.balance, riskPct: input.riskPct, feePct: input.feePct, slippagePct: input.slippagePct }));
+    localStorage.setItem(RISK_KEY, JSON.stringify({ balance: input.balance, riskPct: input.riskPct, feePct: input.feePct, slippagePct: input.slippagePct, costsInRisk: input.costsInRisk }));
     var box = $("#riskResult"), peek = $("#riskPeek");
     peek.hidden = true;
     // No prices yet: show a worked example with the visitor's own balance, risk and
@@ -130,7 +160,7 @@
     if (!p.ok) { box.innerHTML = '<ul class="error">' + p.errors.map(function (e) { return "<li>" + esc(tm(e)) + "</li>"; }).join("") + "</ul>"; return; }
     var rows = [
       [t("res.side"), esc(t(p.side === "long" ? "side.long" : "side.short"))],
-      [t("res.riskAmount"), fmt(p.riskAmount, 4) + " USDT (" + fmt(p.riskPct) + "%)"],
+      [t(p.costsInRisk ? "res.riskBudget" : "res.riskAmount"), fmt(p.riskAmount, 4) + " USDT (" + fmt(p.riskPct) + "%)"],
       [t("res.leverage"), fmt(p.leverageExact) + "x (" + esc(t("res.leverageBot", { x: p.leverage })) + ")"],
       [t("res.stopDist"), fmt(p.stopDistancePct, 3) + "%"],
       [t("res.costsStop"), fmt(p.costsAtStop, 4) + " USDT"],

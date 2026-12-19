@@ -63,9 +63,11 @@ def coin(c):
     return {
         "coin": c, "price": last, "change24h_pct": round(100 * (last / open24 - 1), 2),
         "atr14_pct": round(atr_pct, 2), "stop2atr_pct": round(stop_pct, 2),
-        "costs_share_pct": round(100 * 2 * COST_PER_SIDE * 100 / stop_pct, 1),
+        "costs_share_pct": round(100 * 2 * COST_PER_SIDE * 100 / (stop_pct + 2 * COST_PER_SIDE * 100), 1),
         "atr1h_pct": round(atr1h_pct, 3), "stop2atr1h_pct": round(2 * atr1h_pct, 2),
-        "costs_share_1h_pct": round(100 * 2 * COST_PER_SIDE * 100 / (2 * atr1h_pct), 1),
+        # share of a risk limit that includes costs (the calculator default): costs / (move + costs)
+        "costs_share_1h_pct": round(100 * 2 * COST_PER_SIDE * 100 / (2 * atr1h_pct + 2 * COST_PER_SIDE * 100), 1),
+        "last_hour_utc": time.strftime("%Y-%m-%d %H:00", time.gmtime(int(hr[-1][0]) / 1000 + 3600)),
         "vol30_pct": round(vol, 1),
         "funding_pct": round(100 * rate, 4), "funding_interval_h": round(interval_h, 2),
         "funding_annual_pct": round(100 * rate * 24 * 365 / interval_h, 1),

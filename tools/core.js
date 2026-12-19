@@ -64,19 +64,21 @@
 
     if (riskPct > 2) warnings.push(msg("warn.riskHigh", { loss: round(100 * (1 - Math.pow(1 - riskPct / 100, 10)), 1) }));
 
-    // Same as risk_manager.py
     var riskAmount = balance * riskPct / 100;
     var stopDistance = Math.abs(entry - stop);
-    var size = riskAmount / stopDistance;
+    // Costs: fee + slippage on entry and on exit (round trip)
+    var costRate = (feePct + slipPct) / 100;
+    // costsInRisk: the risk limit covers the whole loss at the Stop Loss, costs included.
+    // Otherwise (same as risk_manager.py) the limit covers only the price move to the stop.
+    var costsIn = input.costsInRisk === true || input.costsInRisk === "1" || input.costsInRisk === "on";
+    var size = costsIn ? riskAmount / (stopDistance + costRate * (entry + stop)) : riskAmount / stopDistance;
     var notional = size * entry;
     var leverageExact = notional / balance;
     var leverage = Math.max(1, Math.round(leverageExact));
 
-    // Costs: fee + slippage on entry and on exit (round trip)
-    var costRate = (feePct + slipPct) / 100;
     var exitAtStopNotional = size * stop;
     var costsAtStop = notional * costRate + exitAtStopNotional * costRate;
-    var lossAtStop = riskAmount + costsAtStop;
+    var lossAtStop = size * stopDistance + costsAtStop;
 
     var result = {
       ok: true,
@@ -86,6 +88,7 @@
       balance: balance,
       riskPct: riskPct,
       riskAmount: round(riskAmount, 4),
+      costsInRisk: costsIn,
       stopDistance: stopDistance,
       stopDistancePct: round(stopDistance / entry * 100, 4),
       size: round(size, 6),

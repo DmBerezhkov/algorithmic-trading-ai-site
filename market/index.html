@@ -52,10 +52,13 @@ nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!importan
 .bar{height:8px;border-radius:99px;background:var(--bd);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac)}
 .pos{color:var(--pos)}.neg{color:var(--neg)}
 .pending{border-inline-start:4px solid var(--ac)}
-main{max-width:1060px}
+main{max-width:1140px}
 #mk td,#mk th{white-space:nowrap}#mk td:first-child{font-weight:600}
 #mk td.num,#mk th.num{text-align:right}
 dl.ex{display:grid;gap:10px;margin:0}dl.ex dt{font-weight:600}dl.ex dd{margin:0;color:var(--mut)}
+.sizeit{white-space:nowrap;font-weight:600;color:var(--ac)}
+.warn{border-inline-start:4px solid var(--heart);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
+#mk th .mut{font-weight:400;font-size:12px}
 </style>
 </head>
 <body>
@@ -69,7 +72,7 @@ dl.ex{display:grid;gap:10px;margin:0}dl.ex dt{font-weight:600}dl.ex dd{margin:0;
 
 <section class="card">
 <div class="tw"><table id="mk"><thead><tr>
-<th>Coin</th><th class="num">Price</th><th class="num">24 h</th><th class="num">Daily range</th><th class="num">Hourly range</th><th class="num">2× hourly stop</th><th class="num">Costs of that stop</th><th class="num">30-day volatility</th><th class="num">Funding</th>
+<th>Coin</th><th class="num">Price</th><th class="num">24 h</th><th class="num">Daily range</th><th class="num">Hourly range</th><th class="num">Example stop distance<br><span class="mut">2× hourly range</span></th><th class="num">Costs at that stop<br><span class="mut">share of risk limit</span></th><th class="num">30-day volatility</th><th class="num">Funding</th><th></th>
 </tr></thead><tbody></tbody></table></div>
 <p class="mut" id="note"></p>
 </section>
@@ -78,8 +81,9 @@ dl.ex{display:grid;gap:10px;margin:0}dl.ex dt{font-weight:600}dl.ex dd{margin:0;
 <h2>What the columns mean</h2>
 <dl class="ex">
 <dt>Daily range and hourly range</dt><dd>The average true range over the last 14 days or 14 hours, in % of the price: how far the price usually travels in one day or one hour.</dd>
-<dt>2× hourly stop</dt><dd>A stop placed two hourly ranges away, a common rule for short-term trades. A tighter stop is likely to be hit by ordinary noise.</dd>
-<dt>Costs of that stop</dt><dd>The share of your planned risk that the taker fee (0.05 %) and slippage (0.03 %) take on entry and exit with that stop. The tighter the stop, the bigger the share. <a href="../guides/position-size/">Why tight stops multiply costs</a>.</dd>
+<dt>Example stop distance</dt><dd>A stop placed two hourly ranges away, a common rule of thumb for short-term trades, shown as an example distance. A tighter stop is likely to be hit by ordinary noise. It is not a recommendation to trade.</dd>
+<dt>Costs at that stop</dt><dd>The share of your risk limit that the taker fee (0.05 %) and slippage (0.03 %) take on entry and exit with that stop, when the limit includes costs, as in the calculator. The tighter the stop, the bigger the share. <a href="../guides/position-size/">Why tight stops multiply costs</a>.</dd>
+<dt>Size it</dt><dd>Opens the calculator with this coin's price, the example stop distance and the same costs filled in, as an example to size with your own balance and risk.</dd>
 <dt>30-day volatility</dt><dd>Annualised standard deviation of daily returns over the last 30 days. Higher means bigger swings in both directions.</dd>
 <dt>Funding</dt><dd>The rate paid every funding interval between long and short holders of the perpetual swap, and the same rate annualised. Positive: longs pay shorts. Negative: shorts pay longs.</dd>
 </dl>
@@ -101,10 +105,15 @@ function sg(v,d){return (v>0?"+":"")+f(v,d);}
 fetch("data/summary.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(d){
   var up=document.getElementById("updated");
   if(!d){up.textContent="The first update is on its way; please check back in a few hours.";return;}
-  up.textContent="Updated "+d.updated_utc+" UTC from "+d.source+".";
+  var lh=d.coins.length&&d.coins[0].last_hour_utc;
+  up.textContent="Published "+d.updated_utc+" UTC from "+d.source+(lh?"; last confirmed hourly candle "+lh+" UTC":"")+".";
+  var age=Date.now()-Date.parse(d.updated_utc.replace(" ","T")+":00Z");
+  if(age>6*3600*1000){var w=document.createElement("p");w.className="warn";w.textContent="These figures are more than 6 hours old: the regular update is late. Check prices on the exchange before using them.";up.parentNode.insertBefore(w,up.nextSibling);}
   var tb=document.querySelector("#mk tbody");
   d.coins.forEach(function(c){
-    tb.insertAdjacentHTML("beforeend","<tr><td>"+c.coin+'</td><td class="num">'+price(c.price)+'</td><td class="num '+(c.change24h_pct>0?"pos":c.change24h_pct<0?"neg":"")+'">'+sg(c.change24h_pct,2)+' %</td><td class="num">'+f(c.atr14_pct,1)+' %</td><td class="num">'+f(c.atr1h_pct,2)+' %</td><td class="num">'+f(c.stop2atr1h_pct,2)+' %</td><td class="num">'+f(c.costs_share_1h_pct,0)+' % of risk</td><td class="num">'+f(c.vol30_pct,0)+' %</td><td class="num">'+sg(c.funding_pct,4)+" % / "+f(c.funding_interval_h,0)+" h<br><span class=\"mut\">"+sg(c.funding_annual_pct,1)+" % a year</span></td></tr>");
+    var stop=c.price*(1-c.stop2atr1h_pct/100);
+    var href="../tools/?coin="+encodeURIComponent(c.coin)+"&entry="+c.price+"&stop="+(+stop.toPrecision(6))+"&fee=0.05&slip=0.03";
+    tb.insertAdjacentHTML("beforeend","<tr><td>"+c.coin+'</td><td class="num">'+price(c.price)+'</td><td class="num '+(c.change24h_pct>0?"pos":c.change24h_pct<0?"neg":"")+'">'+sg(c.change24h_pct,2)+' %</td><td class="num">'+f(c.atr14_pct,1)+' %</td><td class="num">'+f(c.atr1h_pct,2)+' %</td><td class="num">'+f(c.stop2atr1h_pct,2)+' %</td><td class="num">'+f(c.costs_share_1h_pct,0)+' % of risk</td><td class="num">'+f(c.vol30_pct,0)+' %</td><td class="num">'+sg(c.funding_pct,4)+" % / "+f(c.funding_interval_h,0)+" h<br><span class=\"mut\">"+sg(c.funding_annual_pct,1)+' % a year</span></td><td><a class="sizeit" href="'+href+'">Size it</a></td></tr>');
   });
   document.getElementById("note").textContent="Costs assume "+d.cost_per_side_pct+" % per side (taker fee plus slippage), the calculator default."+(d.errors&&d.errors.length?" Not shown this time: "+d.errors.map(function(e){return e.split(":")[0];}).join(", ")+".":"");
 });

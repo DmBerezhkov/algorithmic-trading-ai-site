@@ -83,6 +83,7 @@ leverage needed = position value ÷ balance</div>
 exit at stop: 190 × 0.08 % = 0.152 USDT
 real loss at the stop = 10 + 0.312 = 10.312 USDT (1.03 % of the account)</div>
 <p>Three hundredths of a percent sounds like nothing. It stops being nothing when the stop is tight.</p>
+<div class="note">The free calculator handles this by default: its risk limit includes fees and slippage. With the numbers above it sizes the trade at 1.94 coins instead of 2, so the whole loss at the stop, costs included, is exactly 10 USDT. Untick “Include fees and slippage in the risk limit” to size on the price move alone, as many exchange calculators do.</div>
 
 <h2>Tight stops multiply the cost</h2>
 <p>Same account and risk, but the stop is now at 99.5, only 0.5 % away. To lose 10 USDT over a 0.5-point move you need 20 coins, a 2,000 USDT position and 2× leverage.</p>
