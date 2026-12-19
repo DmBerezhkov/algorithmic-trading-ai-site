@@ -1,4 +1,4 @@
-/* Trading Platform V2 — MVP UI. Depends on i18n.js (TPI18n) and core.js (TPCore). */
+/* Algorithmic Trading AI — Tools UI. Depends on i18n.js (TPI18n) and core.js (TPCore). */
 (function () {
   "use strict";
   var C = window.TPCore;
@@ -39,6 +39,7 @@
     document.documentElement.dir = info.dir || "ltr";
     $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
     $all("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.dataset.i18nPh); });
+    $all("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
     $("#saveTrade").textContent = tradeForm.elements.id.value ? t("btn.save") : t("btn.add");
   }
 

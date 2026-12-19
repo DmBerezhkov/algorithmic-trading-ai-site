@@ -3,12 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="app.title">Trading Platform V2 — risk, journal, statistics</title>
+  <title data-i18n="app.title">Free crypto risk calculator and trade journal — Algorithmic Trading AI</title>
+  <meta name="description" content="Free position-size calculator with fees and slippage, a private trade journal stored only in your browser, and statistics that refuse to call noise an edge. No signals, no exchange keys.">
+  <link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/tools/">
+  <link rel="icon" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free crypto risk calculator and trade journal — Algorithmic Trading AI">
+  <meta property="og:description" content="Position sizing with fees and slippage, a private trade journal and honest statistics. No signals, no keys.">
+  <meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/tools/">
+  <meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand">Trading Platform V2 <span class="tag">MVP</span></div>
+    <div class="brand">Algorithmic Trading AI <span class="tag" data-i18n="brand.tools">Tools</span></div>
+    <!-- Links back to the public site. The page is published at <site>/tools/,
+         so the other sections are one level up. -->
+    <nav class="site-nav" data-i18n-aria="nav.label">
+      <a href="../" data-i18n="nav.overview">Overview</a>
+      <a href="../research/" data-i18n="nav.research">Research</a>
+      <a href="../#support" data-i18n="nav.support">Support</a>
+    </nav>
     <nav class="tabs" role="tablist">
       <button class="tab active" data-tab="risk" role="tab" data-i18n="tab.risk"></button>
       <button class="tab" data-tab="journal" role="tab" data-i18n="tab.journal"></button>

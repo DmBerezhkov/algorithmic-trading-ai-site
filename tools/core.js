@@ -1,5 +1,5 @@
 /*
- * Trading Platform V2 — MVP core logic (no DOM, no network).
+ * Algorithmic Trading AI — Tools core logic (no DOM, no network).
  * Risk calculator, trade journal normalisation, CSV import/export and
  * honest statistics. Works in the browser (window.TPCore) and in Node
  * (require('./core.js')) so the same formulas are covered by tests.
