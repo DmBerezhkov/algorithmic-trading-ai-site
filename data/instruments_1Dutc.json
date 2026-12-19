@@ -1,0 +1,2016 @@
+{
+ "downloaded_utc": "2026-12-19 19:18",
+ "bar": "1Dutc",
+ "instruments": [
+  {
+   "instId": "0G-USDT-SWAP",
+   "listTime": "1758537000238",
+   "first_ts": 1758499200000,
+   "rows": 453,
+   "instCategory": "1"
+  },
+  {
+   "instId": "1INCH-USDT-SWAP",
+   "listTime": "1608863400000",
+   "first_ts": 1608940800000,
+   "rows": 2184,
+   "instCategory": "1"
+  },
+  {
+   "instId": "2Z-USDT-SWAP",
+   "listTime": "1759410600649",
+   "first_ts": 1759363200000,
+   "rows": 443,
+   "instCategory": "1"
+  },
+  {
+   "instId": "A-USDT-SWAP",
+   "listTime": "1748514600412",
+   "first_ts": 1748476800000,
+   "rows": 569,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AAVE-USDT-SWAP",
+   "listTime": "1607580000000",
+   "first_ts": 1607644800000,
+   "rows": 2199,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ACH-USDT-SWAP",
+   "listTime": "1708590301084",
+   "first_ts": 1708560000000,
+   "rows": 1031,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ACT-USDT-SWAP",
+   "listTime": "1731582000644",
+   "first_ts": 1731542400000,
+   "rows": 765,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ACU-USDT-SWAP",
+   "listTime": "1769151600000",
+   "first_ts": 1769126400000,
+   "rows": 330,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ADA-USDT-SWAP",
+   "listTime": "1582888608000",
+   "first_ts": 1583884800000,
+   "rows": 2474,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AEON-USDT-SWAP",
+   "listTime": "1785151800000",
+   "first_ts": 1785110400000,
+   "rows": 145,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AERO-USDT-SWAP",
+   "listTime": "1751523300260",
+   "first_ts": 1751500800000,
+   "rows": 534,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AEVO-USDT-SWAP",
+   "listTime": "1710325520298",
+   "first_ts": 1710288000000,
+   "rows": 1011,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AGLD-USDT-SWAP",
+   "listTime": "1631008650016",
+   "first_ts": 1630972800000,
+   "rows": 1929,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AI-USDT-SWAP",
+   "listTime": "1777464000000",
+   "first_ts": 1777420800000,
+   "rows": 234,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AIXBT-USDT-SWAP",
+   "listTime": "1735887600188",
+   "first_ts": 1735862400000,
+   "rows": 715,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AKE-USDT-SWAP",
+   "listTime": "1789542000000",
+   "first_ts": 1789516800000,
+   "rows": 94,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ALGO-USDT-SWAP",
+   "listTime": "1587463971000",
+   "first_ts": 1589414400000,
+   "rows": 2410,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ALLO-USDT-SWAP",
+   "listTime": "1762879500659",
+   "first_ts": 1762819200000,
+   "rows": 403,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ANIME-USDT-SWAP",
+   "listTime": "1737644401356",
+   "first_ts": 1737590400000,
+   "rows": 695,
+   "instCategory": "1"
+  },
+  {
+   "instId": "APE-USDT-SWAP",
+   "listTime": "1647522059555",
+   "first_ts": 1647475200000,
+   "rows": 1738,
+   "instCategory": "1"
+  },
+  {
+   "instId": "API3-USDT-SWAP",
+   "listTime": "1646297716213",
+   "first_ts": 1646265600000,
+   "rows": 1752,
+   "instCategory": "1"
+  },
+  {
+   "instId": "APR-USDT-SWAP",
+   "listTime": "1761285601180",
+   "first_ts": 1761264000000,
+   "rows": 421,
+   "instCategory": "1"
+  },
+  {
+   "instId": "APT-USDT-SWAP",
+   "listTime": "1666142328522",
+   "first_ts": 1666137600000,
+   "rows": 1522,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AR-USDT-SWAP",
+   "listTime": "1676357700186",
+   "first_ts": 1676332800000,
+   "rows": 1404,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ARB-USDT-SWAP",
+   "listTime": "1679580094937",
+   "first_ts": 1679529600000,
+   "rows": 1367,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ARKM-USDT-SWAP",
+   "listTime": "1732177800122",
+   "first_ts": 1732147200000,
+   "rows": 758,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ARX-USDT-SWAP",
+   "listTime": "1782131400000",
+   "first_ts": 1782086400000,
+   "rows": 180,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ASTER-USDT-SWAP",
+   "listTime": "1758517200313",
+   "first_ts": 1758499200000,
+   "rows": 453,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AT-USDT-SWAP",
+   "listTime": "1761818401453",
+   "first_ts": 1761782400000,
+   "rows": 415,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ATH-USDT-SWAP",
+   "listTime": "1718250900308",
+   "first_ts": 1718236800000,
+   "rows": 919,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ATOM-USDT-SWAP",
+   "listTime": "1573557408000",
+   "first_ts": 1588809600000,
+   "rows": 2417,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AUCTION-USDT-SWAP",
+   "listTime": "1701417300613",
+   "first_ts": 1701388800000,
+   "rows": 1114,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AVAX-USDT-SWAP",
+   "listTime": "1600840800000",
+   "first_ts": 1600905600000,
+   "rows": 2277,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AVNT-USDT-SWAP",
+   "listTime": "1758555000222",
+   "first_ts": 1758499200000,
+   "rows": 453,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AXIS-USDT-SWAP",
+   "listTime": "1792591200000",
+   "first_ts": 1792540800000,
+   "rows": 59,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AXS-USDT-SWAP",
+   "listTime": "1627462800000",
+   "first_ts": 1627430400000,
+   "rows": 1970,
+   "instCategory": "1"
+  },
+  {
+   "instId": "AZTEC-USDT-SWAP",
+   "listTime": "1770805800000",
+   "first_ts": 1770768000000,
+   "rows": 311,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BABY-USDT-SWAP",
+   "listTime": "1744282800387",
+   "first_ts": 1744243200000,
+   "rows": 618,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BAND-USDT-SWAP",
+   "listTime": "1599473571000",
+   "first_ts": 1599523200000,
+   "rows": 2293,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BARD-USDT-SWAP",
+   "listTime": "1758196800496",
+   "first_ts": 1758153600000,
+   "rows": 457,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BASED-USDT-SWAP",
+   "listTime": "1774866600000",
+   "first_ts": 1774828800000,
+   "rows": 264,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BAT-USDT-SWAP",
+   "listTime": "1598609571000",
+   "first_ts": 1598659200000,
+   "rows": 2303,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BCH-USDT-SWAP",
+   "listTime": "1573557408000",
+   "first_ts": 1577836800000,
+   "rows": 2544,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BEAT-USDT-SWAP",
+   "listTime": "1762964100610",
+   "first_ts": 1762905600000,
+   "rows": 402,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BERA-USDT-SWAP",
+   "listTime": "1738850401850",
+   "first_ts": 1738800000000,
+   "rows": 681,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BICO-USDT-SWAP",
+   "listTime": "1639032617371",
+   "first_ts": 1639008000000,
+   "rows": 1836,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BIGTIME-USDT-SWAP",
+   "listTime": "1697115300862",
+   "first_ts": 1697068800000,
+   "rows": 1164,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BILL-USDT-SWAP",
+   "listTime": "1778054400000",
+   "first_ts": 1778025600000,
+   "rows": 227,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BIO-USDT-SWAP",
+   "listTime": "1735901100474",
+   "first_ts": 1735862400000,
+   "rows": 715,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BLEND-USDT-SWAP",
+   "listTime": "1777456800000",
+   "first_ts": 1777420800000,
+   "rows": 234,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BLUR-USDT-SWAP",
+   "listTime": "1676429700181",
+   "first_ts": 1676419200000,
+   "rows": 1403,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BNB-USDT-SWAP",
+   "listTime": "1671778428049",
+   "first_ts": 1671753600000,
+   "rows": 1457,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BOME-USDT-SWAP",
+   "listTime": "1723717202042",
+   "first_ts": 1723680000000,
+   "rows": 856,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BONK-USDT-SWAP",
+   "listTime": "1704695217299",
+   "first_ts": 1704672000000,
+   "rows": 1076,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BRETT-USDT-SWAP",
+   "listTime": "1725617701730",
+   "first_ts": 1725580800000,
+   "rows": 834,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BREV-USDT-SWAP",
+   "listTime": "1767099600000",
+   "first_ts": 1767052800000,
+   "rows": 354,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BSB-USDT-SWAP",
+   "listTime": "1775124000000",
+   "first_ts": 1775088000000,
+   "rows": 261,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BTC-USDT-SWAP",
+   "listTime": "1573557408000",
+   "first_ts": 1577836800000,
+   "rows": 2544,
+   "instCategory": "1"
+  },
+  {
+   "instId": "BTW-USDT-SWAP",
+   "listTime": "1792656000000",
+   "first_ts": 1792627200000,
+   "rows": 58,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CAP-USDT-SWAP",
+   "listTime": "1782477000000",
+   "first_ts": 1782432000000,
+   "rows": 176,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CASHCAT-USDT-SWAP",
+   "listTime": "1788406200000",
+   "first_ts": 1788393600000,
+   "rows": 107,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CC-USDT-SWAP",
+   "listTime": "1761919200291",
+   "first_ts": 1761868800000,
+   "rows": 414,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CELO-USDT-SWAP",
+   "listTime": "1632477785202",
+   "first_ts": 1632441600000,
+   "rows": 1912,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CFX-USDT-SWAP",
+   "listTime": "1615539600000",
+   "first_ts": 1615593600000,
+   "rows": 2107,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CHIP-USDT-SWAP",
+   "listTime": "1776780000000",
+   "first_ts": 1776729600000,
+   "rows": 242,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CHZ-USDT-SWAP",
+   "listTime": "1615539600000",
+   "first_ts": 1615593600000,
+   "rows": 2107,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CNPY-USDT-SWAP",
+   "listTime": "1788786000000",
+   "first_ts": 1788739200000,
+   "rows": 103,
+   "instCategory": "1"
+  },
+  {
+   "instId": "COAI-USDT-SWAP",
+   "listTime": "1760538601123",
+   "first_ts": 1760486400000,
+   "rows": 430,
+   "instCategory": "1"
+  },
+  {
+   "instId": "COMP-USDT-SWAP",
+   "listTime": "1587463971000",
+   "first_ts": 1593648000000,
+   "rows": 2361,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CORE-USDT-SWAP",
+   "listTime": "1675864514708",
+   "first_ts": 1675814400000,
+   "rows": 1410,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CP-USDT-SWAP",
+   "listTime": "1788363600000",
+   "first_ts": 1788307200000,
+   "rows": 108,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CRO-USDT-SWAP",
+   "listTime": "1617872400000",
+   "first_ts": 1617926400000,
+   "rows": 2080,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CRV-USDT-SWAP",
+   "listTime": "1599214371000",
+   "first_ts": 1599264000000,
+   "rows": 2296,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CT-USDT-SWAP",
+   "listTime": "1790766000000",
+   "first_ts": 1790726400000,
+   "rows": 80,
+   "instCategory": "1"
+  },
+  {
+   "instId": "CVX-USDT-SWAP",
+   "listTime": "1719303900750",
+   "first_ts": 1719273600000,
+   "rows": 907,
+   "instCategory": "1"
+  },
+  {
+   "instId": "DASH-USDT-SWAP",
+   "listTime": "1762398000994",
+   "first_ts": 1762387200000,
+   "rows": 408,
+   "instCategory": "1"
+  },
+  {
+   "instId": "DATA-USDT-SWAP",
+   "listTime": "1782995400000",
+   "first_ts": 1782950400000,
+   "rows": 170,
+   "instCategory": "1"
+  },
+  {
+   "instId": "DGAI-USDT-SWAP",
+   "listTime": "1788404400000",
+   "first_ts": 1788393600000,
+   "rows": 107,
+   "instCategory": "1"
+  },
+  {
+   "instId": "DNA-USDT-SWAP",
+   "listTime": "1792152000000",
+   "first_ts": 1792108800000,
+   "rows": 64,
+   "instCategory": "1"
+  },
+  {
+   "instId": "DOGE-USDT-SWAP",
+   "listTime": "1587463971000",
+   "first_ts": 1594425600000,
+   "rows": 2352,
+   "instCategory": "1"
+  },
+  {
+   "instId": "DOOD-USDT-SWAP",
+   "listTime": "1747051200521",
+   "first_ts": 1747008000000,
+   "rows": 586,
+   "instCategory": "1"
+  },
+  {
+   "instId": "DOS-USDT-SWAP",
+   "listTime": "1786363200000",
+   "first_ts": 1786320000000,
+   "rows": 131,
+   "instCategory": "1"
+  },
+  {
+   "instId": "DOT-USDT-SWAP",
+   "listTime": "1598350371000",
+   "first_ts": 1598400000000,
+   "rows": 2306,
+   "instCategory": "1"
+  },
+  {
+   "instId": "DYDX-USDT-SWAP",
+   "listTime": "1631117510421",
+   "first_ts": 1631059200000,
+   "rows": 1928,
+   "instCategory": "1"
+  },
+  {
+   "instId": "EDEN-USDT-SWAP",
+   "listTime": "1759231801710",
+   "first_ts": 1759190400000,
+   "rows": 445,
+   "instCategory": "1"
+  },
+  {
+   "instId": "EDGE-USDT-SWAP",
+   "listTime": "1775050200000",
+   "first_ts": 1775001600000,
+   "rows": 262,
+   "instCategory": "1"
+  },
+  {
+   "instId": "EGLD-USDT-SWAP",
+   "listTime": "1608620400000",
+   "first_ts": 1608681600000,
+   "rows": 2187,
+   "instCategory": "1"
+  },
+  {
+   "instId": "EIGEN-USDT-SWAP",
+   "listTime": "1727764200682",
+   "first_ts": 1727740800000,
+   "rows": 809,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ENA-USDT-SWAP",
+   "listTime": "1758094200364",
+   "first_ts": 1758067200000,
+   "rows": 458,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ENJ-USDT-SWAP",
+   "listTime": "1709288701407",
+   "first_ts": 1709251200000,
+   "rows": 1023,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ENS-USDT-SWAP",
+   "listTime": "1636623946265",
+   "first_ts": 1636588800000,
+   "rows": 1864,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ENSO-USDT-SWAP",
+   "listTime": "1761732001294",
+   "first_ts": 1761696000000,
+   "rows": 416,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ESP-USDT-SWAP",
+   "listTime": "1770739200000",
+   "first_ts": 1770681600000,
+   "rows": 312,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ETC-USDT-SWAP",
+   "listTime": "1573557408000",
+   "first_ts": 1577836800000,
+   "rows": 2544,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ETH-USDT-SWAP",
+   "listTime": "1573557408000",
+   "first_ts": 1577836800000,
+   "rows": 2544,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ETHFI-USDT-SWAP",
+   "listTime": "1710764700945",
+   "first_ts": 1710720000000,
+   "rows": 1006,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ETHW-USDT-SWAP",
+   "listTime": "1663311331635",
+   "first_ts": 1663286400000,
+   "rows": 1555,
+   "instCategory": "1"
+  },
+  {
+   "instId": "F-USDT-SWAP",
+   "listTime": "1761379201201",
+   "first_ts": 1761350400000,
+   "rows": 420,
+   "instCategory": "1"
+  },
+  {
+   "instId": "FARTCOIN-USDT-SWAP",
+   "listTime": "1734685200393",
+   "first_ts": 1734652800000,
+   "rows": 729,
+   "instCategory": "1"
+  },
+  {
+   "instId": "FET-USDT-SWAP",
+   "listTime": "1788579000000",
+   "first_ts": 1788566400000,
+   "rows": 105,
+   "instCategory": "1"
+  },
+  {
+   "instId": "FIL-USDT-SWAP",
+   "listTime": "1565431971000",
+   "first_ts": 1595376000000,
+   "rows": 2341,
+   "instCategory": "1"
+  },
+  {
+   "instId": "FLOCK-USDT-SWAP",
+   "listTime": "1789207200000",
+   "first_ts": 1789171200000,
+   "rows": 98,
+   "instCategory": "1"
+  },
+  {
+   "instId": "FLOKI-USDT-SWAP",
+   "listTime": "1676876100607",
+   "first_ts": 1676851200000,
+   "rows": 1398,
+   "instCategory": "1"
+  },
+  {
+   "instId": "FLOW-USDT-SWAP",
+   "listTime": "1699350900756",
+   "first_ts": 1699315200000,
+   "rows": 1138,
+   "instCategory": "1"
+  },
+  {
+   "instId": "FOGO-USDT-SWAP",
+   "listTime": "1768059900000",
+   "first_ts": 1768003200000,
+   "rows": 343,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GALA-USDT-SWAP",
+   "listTime": "1632477789599",
+   "first_ts": 1632441600000,
+   "rows": 1912,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GAS-USDT-SWAP",
+   "listTime": "1698141300695",
+   "first_ts": 1698105600000,
+   "rows": 1152,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GIGGLE-USDT-SWAP",
+   "listTime": "1761375601708",
+   "first_ts": 1761350400000,
+   "rows": 420,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GLM-USDT-SWAP",
+   "listTime": "1715329501418",
+   "first_ts": 1715299200000,
+   "rows": 953,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GMT-USDT-SWAP",
+   "listTime": "1648803369890",
+   "first_ts": 1648771200000,
+   "rows": 1723,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GMX-USDT-SWAP",
+   "listTime": "1675321542847",
+   "first_ts": 1675296000000,
+   "rows": 1416,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GPS-USDT-SWAP",
+   "listTime": "1741089600468",
+   "first_ts": 1741046400000,
+   "rows": 655,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GRAM-USDT-SWAP",
+   "listTime": "1781692200000",
+   "first_ts": 1781654400000,
+   "rows": 185,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GRASS-USDT-SWAP",
+   "listTime": "1730125800597",
+   "first_ts": 1730073600000,
+   "rows": 782,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GRT-USDT-SWAP",
+   "listTime": "1608458400000",
+   "first_ts": 1608508800000,
+   "rows": 2189,
+   "instCategory": "1"
+  },
+  {
+   "instId": "GRVT-USDT-SWAP",
+   "listTime": "1785423600000",
+   "first_ts": 1785369600000,
+   "rows": 142,
+   "instCategory": "1"
+  },
+  {
+   "instId": "H-USDT-SWAP",
+   "listTime": "1751522400413",
+   "first_ts": 1751500800000,
+   "rows": 534,
+   "instCategory": "1"
+  },
+  {
+   "instId": "HBAR-USDT-SWAP",
+   "listTime": "1692165300823",
+   "first_ts": 1692144000000,
+   "rows": 1221,
+   "instCategory": "1"
+  },
+  {
+   "instId": "HMSTR-USDT-SWAP",
+   "listTime": "1727353800176",
+   "first_ts": 1727308800000,
+   "rows": 814,
+   "instCategory": "1"
+  },
+  {
+   "instId": "HOME-USDT-SWAP",
+   "listTime": "1749809700256",
+   "first_ts": 1749772800000,
+   "rows": 554,
+   "instCategory": "1"
+  },
+  {
+   "instId": "HUMA-USDT-SWAP",
+   "listTime": "1748266200433",
+   "first_ts": 1748217600000,
+   "rows": 572,
+   "instCategory": "1"
+  },
+  {
+   "instId": "HYPE-USDT-SWAP",
+   "listTime": "1740121200506",
+   "first_ts": 1740096000000,
+   "rows": 666,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ICP-USDT-SWAP",
+   "listTime": "1620982800000",
+   "first_ts": 1621036800000,
+   "rows": 2044,
+   "instCategory": "1"
+  },
+  {
+   "instId": "IMX-USDT-SWAP",
+   "listTime": "1637218222034",
+   "first_ts": 1637193600000,
+   "rows": 1857,
+   "instCategory": "1"
+  },
+  {
+   "instId": "INIT-USDT-SWAP",
+   "listTime": "1745494200437",
+   "first_ts": 1745452800000,
+   "rows": 604,
+   "instCategory": "1"
+  },
+  {
+   "instId": "INJ-USDT-SWAP",
+   "listTime": "1701345300667",
+   "first_ts": 1701302400000,
+   "rows": 1115,
+   "instCategory": "1"
+  },
+  {
+   "instId": "IOST-USDT-SWAP",
+   "listTime": "1587463971000",
+   "first_ts": 1589414400000,
+   "rows": 2410,
+   "instCategory": "1"
+  },
+  {
+   "instId": "IOTA-USDT-SWAP",
+   "listTime": "1587463971000",
+   "first_ts": 1589846400000,
+   "rows": 2405,
+   "instCategory": "1"
+  },
+  {
+   "instId": "IRYS-USDT-SWAP",
+   "listTime": "1779880500000",
+   "first_ts": 1779840000000,
+   "rows": 206,
+   "instCategory": "1"
+  },
+  {
+   "instId": "JCT-USDT-SWAP",
+   "listTime": "1794826800000",
+   "first_ts": 1794787200000,
+   "rows": 33,
+   "instCategory": "1"
+  },
+  {
+   "instId": "JELLYJELLY-USDT-SWAP",
+   "listTime": "1743004470352",
+   "first_ts": 1742947200000,
+   "rows": 633,
+   "instCategory": "1"
+  },
+  {
+   "instId": "JTO-USDT-SWAP",
+   "listTime": "1704696900623",
+   "first_ts": 1704672000000,
+   "rows": 1076,
+   "instCategory": "1"
+  },
+  {
+   "instId": "JUP-USDT-SWAP",
+   "listTime": "1706717100211",
+   "first_ts": 1706659200000,
+   "rows": 1053,
+   "instCategory": "1"
+  },
+  {
+   "instId": "KAITO-USDT-SWAP",
+   "listTime": "1740060000331",
+   "first_ts": 1740009600000,
+   "rows": 667,
+   "instCategory": "1"
+  },
+  {
+   "instId": "KAT-USDT-SWAP",
+   "listTime": "1772451000000",
+   "first_ts": 1772409600000,
+   "rows": 292,
+   "instCategory": "1"
+  },
+  {
+   "instId": "KGEN-USDT-SWAP",
+   "listTime": "1760761801014",
+   "first_ts": 1760745600000,
+   "rows": 427,
+   "instCategory": "1"
+  },
+  {
+   "instId": "KII-USDT-SWAP",
+   "listTime": "1790247600000",
+   "first_ts": 1790208000000,
+   "rows": 86,
+   "instCategory": "1"
+  },
+  {
+   "instId": "KITE-USDT-SWAP",
+   "listTime": "1775703600000",
+   "first_ts": 1775692800000,
+   "rows": 254,
+   "instCategory": "1"
+  },
+  {
+   "instId": "KMNO-USDT-SWAP",
+   "listTime": "1748575800335",
+   "first_ts": 1748563200000,
+   "rows": 568,
+   "instCategory": "1"
+  },
+  {
+   "instId": "KSM-USDT-SWAP",
+   "listTime": "1599559971000",
+   "first_ts": 1599609600000,
+   "rows": 2292,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LA-USDT-SWAP",
+   "listTime": "1749808800320",
+   "first_ts": 1749772800000,
+   "rows": 554,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LAB-USDT-SWAP",
+   "listTime": "1761998401879",
+   "first_ts": 1761955200000,
+   "rows": 413,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LAYER-USDT-SWAP",
+   "listTime": "1739284200817",
+   "first_ts": 1739232000000,
+   "rows": 676,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LDO-USDT-SWAP",
+   "listTime": "1675321369323",
+   "first_ts": 1675296000000,
+   "rows": 1416,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LIGHT-USDT-SWAP",
+   "listTime": "1765872000000",
+   "first_ts": 1765843200000,
+   "rows": 368,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LINEA-USDT-SWAP",
+   "listTime": "1756735200376",
+   "first_ts": 1756684800000,
+   "rows": 474,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LINK-USDT-SWAP",
+   "listTime": "1582888608000",
+   "first_ts": 1583539200000,
+   "rows": 2478,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LIT-USDT-SWAP",
+   "listTime": "1766547000000",
+   "first_ts": 1766534400000,
+   "rows": 360,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LPT-USDT-SWAP",
+   "listTime": "1619161200000",
+   "first_ts": 1619222400000,
+   "rows": 2065,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LQTY-USDT-SWAP",
+   "listTime": "1705053300717",
+   "first_ts": 1705017600000,
+   "rows": 1072,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LTC-USDT-SWAP",
+   "listTime": "1573557408000",
+   "first_ts": 1577836800000,
+   "rows": 2544,
+   "instCategory": "1"
+  },
+  {
+   "instId": "LUNA-USDT-SWAP",
+   "listTime": "1653746082125",
+   "first_ts": 1653696000000,
+   "rows": 1666,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MAGIC-USDT-SWAP",
+   "listTime": "1675321549791",
+   "first_ts": 1675296000000,
+   "rows": 1416,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MANA-USDT-SWAP",
+   "listTime": "1615539600000",
+   "first_ts": 1615593600000,
+   "rows": 2107,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MASK-USDT-SWAP",
+   "listTime": "1614841200000",
+   "first_ts": 1614902400000,
+   "rows": 2115,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ME-USDT-SWAP",
+   "listTime": "1733844600107",
+   "first_ts": 1733788800000,
+   "rows": 739,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MEGA-USDT-SWAP",
+   "listTime": "1777550400000",
+   "first_ts": 1777507200000,
+   "rows": 233,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MEME-USDT-SWAP",
+   "listTime": "1699001700715",
+   "first_ts": 1698969600000,
+   "rows": 1142,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MERL-USDT-SWAP",
+   "listTime": "1713522300606",
+   "first_ts": 1713484800000,
+   "rows": 974,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MET-USDT-SWAP",
+   "listTime": "1760084100254",
+   "first_ts": 1760054400000,
+   "rows": 435,
+   "instCategory": "1"
+  },
+  {
+   "instId": "METIS-USDT-SWAP",
+   "listTime": "1703757300614",
+   "first_ts": 1703721600000,
+   "rows": 1087,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MEW-USDT-SWAP",
+   "listTime": "1713169500531",
+   "first_ts": 1713139200000,
+   "rows": 978,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MINA-USDT-SWAP",
+   "listTime": "1623229200000",
+   "first_ts": 1623283200000,
+   "rows": 2018,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MMT-USDT-SWAP",
+   "listTime": "1762259401259",
+   "first_ts": 1762214400000,
+   "rows": 410,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MON-USDT-SWAP",
+   "listTime": "1760083200427",
+   "first_ts": 1760054400000,
+   "rows": 435,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MOODENG-USDT-SWAP",
+   "listTime": "1727938802849",
+   "first_ts": 1727913600000,
+   "rows": 807,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MORPHO-USDT-SWAP",
+   "listTime": "1732528800980",
+   "first_ts": 1732492800000,
+   "rows": 754,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MOVE-USDT-SWAP",
+   "listTime": "1733749202646",
+   "first_ts": 1733702400000,
+   "rows": 740,
+   "instCategory": "1"
+  },
+  {
+   "instId": "MUBARAK-USDT-SWAP",
+   "listTime": "1748946600286",
+   "first_ts": 1748908800000,
+   "rows": 564,
+   "instCategory": "1"
+  },
+  {
+   "instId": "NEAR-USDT-SWAP",
+   "listTime": "1608544800000",
+   "first_ts": 1608595200000,
+   "rows": 2188,
+   "instCategory": "1"
+  },
+  {
+   "instId": "NEIRO-USDT-SWAP",
+   "listTime": "1727939701217",
+   "first_ts": 1727913600000,
+   "rows": 807,
+   "instCategory": "1"
+  },
+  {
+   "instId": "NEO-USDT-SWAP",
+   "listTime": "1582888608000",
+   "first_ts": 1583020800000,
+   "rows": 2484,
+   "instCategory": "1"
+  },
+  {
+   "instId": "NES-USDT-SWAP",
+   "listTime": "1782307800000",
+   "first_ts": 1782259200000,
+   "rows": 178,
+   "instCategory": "1"
+  },
+  {
+   "instId": "NIGHT-USDT-SWAP",
+   "listTime": "1765279800000",
+   "first_ts": 1765238400000,
+   "rows": 375,
+   "instCategory": "1"
+  },
+  {
+   "instId": "NMR-USDT-SWAP",
+   "listTime": "1704959700642",
+   "first_ts": 1704931200000,
+   "rows": 1073,
+   "instCategory": "1"
+  },
+  {
+   "instId": "NOT-USDT-SWAP",
+   "listTime": "1715862465350",
+   "first_ts": 1715817600000,
+   "rows": 947,
+   "instCategory": "1"
+  },
+  {
+   "instId": "O-USDT-SWAP",
+   "listTime": "1781713800000",
+   "first_ts": 1781654400000,
+   "rows": 185,
+   "instCategory": "1"
+  },
+  {
+   "instId": "OFC-USDT-SWAP",
+   "listTime": "1775732400000",
+   "first_ts": 1775692800000,
+   "rows": 254,
+   "instCategory": "1"
+  },
+  {
+   "instId": "OKB-USDT-SWAP",
+   "listTime": "1756951200395",
+   "first_ts": 1756944000000,
+   "rows": 471,
+   "instCategory": "1"
+  },
+  {
+   "instId": "OL-USDT-SWAP",
+   "listTime": "1761732900938",
+   "first_ts": 1761696000000,
+   "rows": 416,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ONDO-USDT-SWAP",
+   "listTime": "1722940203957",
+   "first_ts": 1722902400000,
+   "rows": 865,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ONE-USDT-SWAP",
+   "listTime": "1708426039038",
+   "first_ts": 1708387200000,
+   "rows": 1033,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ONT-USDT-SWAP",
+   "listTime": "1587463971000",
+   "first_ts": 1588809600000,
+   "rows": 2417,
+   "instCategory": "1"
+  },
+  {
+   "instId": "OP-USDT-SWAP",
+   "listTime": "1654055717137",
+   "first_ts": 1654041600000,
+   "rows": 1662,
+   "instCategory": "1"
+  },
+  {
+   "instId": "OPG-USDT-SWAP",
+   "listTime": "1776934800000",
+   "first_ts": 1776902400000,
+   "rows": 240,
+   "instCategory": "1"
+  },
+  {
+   "instId": "OPN-USDT-SWAP",
+   "listTime": "1771847700000",
+   "first_ts": 1771804800000,
+   "rows": 299,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ORDER-USDT-SWAP",
+   "listTime": "1759245300953",
+   "first_ts": 1759190400000,
+   "rows": 445,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ORDI-USDT-SWAP",
+   "listTime": "1684662900862",
+   "first_ts": 1684627200000,
+   "rows": 1308,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PARTI-USDT-SWAP",
+   "listTime": "1742909400471",
+   "first_ts": 1742860800000,
+   "rows": 634,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PENDLE-USDT-SWAP",
+   "listTime": "1758093984811",
+   "first_ts": 1758067200000,
+   "rows": 458,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PENGU-USDT-SWAP",
+   "listTime": "1734450902264",
+   "first_ts": 1734393600000,
+   "rows": 732,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PEOPLE-USDT-SWAP",
+   "listTime": "1638427889758",
+   "first_ts": 1638403200000,
+   "rows": 1843,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PEPE-USDT-SWAP",
+   "listTime": "1683086101049",
+   "first_ts": 1683072000000,
+   "rows": 1326,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PI-USDT-SWAP",
+   "listTime": "1740042000388",
+   "first_ts": 1740009600000,
+   "rows": 667,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PIEVERSE-USDT-SWAP",
+   "listTime": "1763263801177",
+   "first_ts": 1763251200000,
+   "rows": 398,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PIPPIN-USDT-SWAP",
+   "listTime": "1764687600000",
+   "first_ts": 1764633600000,
+   "rows": 382,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PLUME-USDT-SWAP",
+   "listTime": "1746689400330",
+   "first_ts": 1746662400000,
+   "rows": 590,
+   "instCategory": "1"
+  },
+  {
+   "instId": "POL-USDT-SWAP",
+   "listTime": "1727166600128",
+   "first_ts": 1727136000000,
+   "rows": 816,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PONS-USDT-SWAP",
+   "listTime": "1788577200000",
+   "first_ts": 1788566400000,
+   "rows": 105,
+   "instCategory": "1"
+  },
+  {
+   "instId": "POPCAT-USDT-SWAP",
+   "listTime": "1724922000651",
+   "first_ts": 1724889600000,
+   "rows": 842,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PROS-USDT-SWAP",
+   "listTime": "1777384800000",
+   "first_ts": 1777334400000,
+   "rows": 235,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PROVE-USDT-SWAP",
+   "listTime": "1760700601003",
+   "first_ts": 1760659200000,
+   "rows": 428,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PUMP-USDT-SWAP",
+   "listTime": "1752514200381",
+   "first_ts": 1752451200000,
+   "rows": 523,
+   "instCategory": "1"
+  },
+  {
+   "instId": "PYTH-USDT-SWAP",
+   "listTime": "1700492100712",
+   "first_ts": 1700438400000,
+   "rows": 1125,
+   "instCategory": "1"
+  },
+  {
+   "instId": "QTUM-USDT-SWAP",
+   "listTime": "1587463971000",
+   "first_ts": 1589241600000,
+   "rows": 2412,
+   "instCategory": "1"
+  },
+  {
+   "instId": "QUANT-USDT-SWAP",
+   "listTime": "1790841600000",
+   "first_ts": 1790812800000,
+   "rows": 79,
+   "instCategory": "1"
+  },
+  {
+   "instId": "RAVE-USDT-SWAP",
+   "listTime": "1765785600000",
+   "first_ts": 1765756800000,
+   "rows": 369,
+   "instCategory": "1"
+  },
+  {
+   "instId": "RAY-USDT-SWAP",
+   "listTime": "1710239100609",
+   "first_ts": 1710201600000,
+   "rows": 1012,
+   "instCategory": "1"
+  },
+  {
+   "instId": "RE-USDT-SWAP",
+   "listTime": "1781692200000",
+   "first_ts": 1781654400000,
+   "rows": 185,
+   "instCategory": "1"
+  },
+  {
+   "instId": "RECALL-USDT-SWAP",
+   "listTime": "1761819300976",
+   "first_ts": 1761782400000,
+   "rows": 415,
+   "instCategory": "1"
+  },
+  {
+   "instId": "RENDER-USDT-SWAP",
+   "listTime": "1723105800136",
+   "first_ts": 1723075200000,
+   "rows": 863,
+   "instCategory": "1"
+  },
+  {
+   "instId": "RESOLV-USDT-SWAP",
+   "listTime": "1749565800438",
+   "first_ts": 1749513600000,
+   "rows": 557,
+   "instCategory": "1"
+  },
+  {
+   "instId": "RIVER-USDT-SWAP",
+   "listTime": "1767942000000",
+   "first_ts": 1767916800000,
+   "rows": 344,
+   "instCategory": "1"
+  },
+  {
+   "instId": "RLS-USDT-SWAP",
+   "listTime": "1764688500000",
+   "first_ts": 1764633600000,
+   "rows": 382,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ROBO-USDT-SWAP",
+   "listTime": "1772206200000",
+   "first_ts": 1772150400000,
+   "rows": 295,
+   "instCategory": "1"
+  },
+  {
+   "instId": "RSR-USDT-SWAP",
+   "listTime": "1599646371000",
+   "first_ts": 1599696000000,
+   "rows": 2291,
+   "instCategory": "1"
+  },
+  {
+   "instId": "S-USDT-SWAP",
+   "listTime": "1737450000523",
+   "first_ts": 1737417600000,
+   "rows": 697,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SAHARA-USDT-SWAP",
+   "listTime": "1750941000359",
+   "first_ts": 1750896000000,
+   "rows": 541,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SAND-USDT-SWAP",
+   "listTime": "1617354000000",
+   "first_ts": 1617408000000,
+   "rows": 2086,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SAPIEN-USDT-SWAP",
+   "listTime": "1762429500524",
+   "first_ts": 1762387200000,
+   "rows": 408,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SATS-USDT-SWAP",
+   "listTime": "1702889700612",
+   "first_ts": 1702857600000,
+   "rows": 1097,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SEI-USDT-SWAP",
+   "listTime": "1763105401238",
+   "first_ts": 1763078400000,
+   "rows": 400,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SENT-USDT-SWAP",
+   "listTime": "1763132401716",
+   "first_ts": 1763078400000,
+   "rows": 400,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SHELL-USDT-SWAP",
+   "listTime": "1740657600557",
+   "first_ts": 1740614400000,
+   "rows": 660,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SHIB-USDT-SWAP",
+   "listTime": "1620550800000",
+   "first_ts": 1620604800000,
+   "rows": 2049,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SIGN-USDT-SWAP",
+   "listTime": "1745839800340",
+   "first_ts": 1745798400000,
+   "rows": 600,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SKY-USDT-SWAP",
+   "listTime": "1757590200404",
+   "first_ts": 1757548800000,
+   "rows": 464,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SLX-USDT-SWAP",
+   "listTime": "1780291800000",
+   "first_ts": 1780272000000,
+   "rows": 201,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SNX-USDT-SWAP",
+   "listTime": "1598004771000",
+   "first_ts": 1598054400000,
+   "rows": 2310,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SOL-USDT-SWAP",
+   "listTime": "1611298800000",
+   "first_ts": 1611360000000,
+   "rows": 2156,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SOON-USDT-SWAP",
+   "listTime": "1747999800456",
+   "first_ts": 1747958400000,
+   "rows": 575,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SPACE-USDT-SWAP",
+   "listTime": "1769173200000",
+   "first_ts": 1769126400000,
+   "rows": 330,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SPK-USDT-SWAP",
+   "listTime": "1750156200346",
+   "first_ts": 1750118400000,
+   "rows": 550,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SPX-USDT-SWAP",
+   "listTime": "1752728400453",
+   "first_ts": 1752710400000,
+   "rows": 520,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SSV-USDT-SWAP",
+   "listTime": "1700711700717",
+   "first_ts": 1700697600000,
+   "rows": 1122,
+   "instCategory": "1"
+  },
+  {
+   "instId": "STABLE-USDT-SWAP",
+   "listTime": "1765200600000",
+   "first_ts": 1765152000000,
+   "rows": 376,
+   "instCategory": "1"
+  },
+  {
+   "instId": "STRK-USDT-SWAP",
+   "listTime": "1708433700141",
+   "first_ts": 1708387200000,
+   "rows": 1033,
+   "instCategory": "1"
+  },
+  {
+   "instId": "STRN-USDT-SWAP",
+   "listTime": "1796821200000",
+   "first_ts": 1796774400000,
+   "rows": 10,
+   "instCategory": "1"
+  },
+  {
+   "instId": "STX-USDT-SWAP",
+   "listTime": "1676969758164",
+   "first_ts": 1676937600000,
+   "rows": 1397,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SUI-USDT-SWAP",
+   "listTime": "1683258900891",
+   "first_ts": 1683244800000,
+   "rows": 1324,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SUSHI-USDT-SWAP",
+   "listTime": "1599041571000",
+   "first_ts": 1599177600000,
+   "rows": 2297,
+   "instCategory": "1"
+  },
+  {
+   "instId": "SYRUP-USDT-SWAP",
+   "listTime": "1751524200291",
+   "first_ts": 1751500800000,
+   "rows": 534,
+   "instCategory": "1"
+  },
+  {
+   "instId": "TAO-USDT-SWAP",
+   "listTime": "1726808400182",
+   "first_ts": 1726790400000,
+   "rows": 820,
+   "instCategory": "1"
+  },
+  {
+   "instId": "THETA-USDT-SWAP",
+   "listTime": "1587463971000",
+   "first_ts": 1592265600000,
+   "rows": 2377,
+   "instCategory": "1"
+  },
+  {
+   "instId": "TIA-USDT-SWAP",
+   "listTime": "1698776700675",
+   "first_ts": 1698710400000,
+   "rows": 1145,
+   "instCategory": "1"
+  },
+  {
+   "instId": "TRB-USDT-SWAP",
+   "listTime": "1599559971000",
+   "first_ts": 1599609600000,
+   "rows": 2292,
+   "instCategory": "1"
+  },
+  {
+   "instId": "TRIA-USDT-SWAP",
+   "listTime": "1770276600000",
+   "first_ts": 1770249600000,
+   "rows": 317,
+   "instCategory": "1"
+  },
+  {
+   "instId": "TRUMP-USDT-SWAP",
+   "listTime": "1737264604112",
+   "first_ts": 1737244800000,
+   "rows": 699,
+   "instCategory": "1"
+  },
+  {
+   "instId": "TRUST-USDT-SWAP",
+   "listTime": "1762342200957",
+   "first_ts": 1762300800000,
+   "rows": 409,
+   "instCategory": "1"
+  },
+  {
+   "instId": "TRUTH-USDT-SWAP",
+   "listTime": "1764329400000",
+   "first_ts": 1764288000000,
+   "rows": 386,
+   "instCategory": "1"
+  },
+  {
+   "instId": "TRX-USDT-SWAP",
+   "listTime": "1573557408000",
+   "first_ts": 1577836800000,
+   "rows": 2544,
+   "instCategory": "1"
+  },
+  {
+   "instId": "TURBO-USDT-SWAP",
+   "listTime": "1702547700612",
+   "first_ts": 1702512000000,
+   "rows": 1101,
+   "instCategory": "1"
+  },
+  {
+   "instId": "UB-USDT-SWAP",
+   "listTime": "1777383000000",
+   "first_ts": 1777334400000,
+   "rows": 235,
+   "instCategory": "1"
+  },
+  {
+   "instId": "UMA-USDT-SWAP",
+   "listTime": "1599214371000",
+   "first_ts": 1599264000000,
+   "rows": 2296,
+   "instCategory": "1"
+  },
+  {
+   "instId": "UNI-USDT-SWAP",
+   "listTime": "1600317000000",
+   "first_ts": 1600387200000,
+   "rows": 2283,
+   "instCategory": "1"
+  },
+  {
+   "instId": "UP-USDT-SWAP",
+   "listTime": "1775646000000",
+   "first_ts": 1775606400000,
+   "rows": 255,
+   "instCategory": "1"
+  },
+  {
+   "instId": "USELESS-USDT-SWAP",
+   "listTime": "1753437600380",
+   "first_ts": 1753401600000,
+   "rows": 512,
+   "instCategory": "1"
+  },
+  {
+   "instId": "VANA-USDT-SWAP",
+   "listTime": "1734408000582",
+   "first_ts": 1734393600000,
+   "rows": 732,
+   "instCategory": "1"
+  },
+  {
+   "instId": "VIRTUAL-USDT-SWAP",
+   "listTime": "1733911200140",
+   "first_ts": 1733875200000,
+   "rows": 738,
+   "instCategory": "1"
+  },
+  {
+   "instId": "VVV-USDT-SWAP",
+   "listTime": "1783058400000",
+   "first_ts": 1783036800000,
+   "rows": 169,
+   "instCategory": "1"
+  },
+  {
+   "instId": "W-USDT-SWAP",
+   "listTime": "1712147100572",
+   "first_ts": 1712102400000,
+   "rows": 990,
+   "instCategory": "1"
+  },
+  {
+   "instId": "WAL-USDT-SWAP",
+   "listTime": "1746687600526",
+   "first_ts": 1746662400000,
+   "rows": 590,
+   "instCategory": "1"
+  },
+  {
+   "instId": "WCT-USDT-SWAP",
+   "listTime": "1744716600433",
+   "first_ts": 1744675200000,
+   "rows": 613,
+   "instCategory": "1"
+  },
+  {
+   "instId": "WET-USDT-SWAP",
+   "listTime": "1765296000000",
+   "first_ts": 1765238400000,
+   "rows": 375,
+   "instCategory": "1"
+  },
+  {
+   "instId": "WIF-USDT-SWAP",
+   "listTime": "1713173100603",
+   "first_ts": 1713139200000,
+   "rows": 978,
+   "instCategory": "1"
+  },
+  {
+   "instId": "WLD-USDT-SWAP",
+   "listTime": "1690199721595",
+   "first_ts": 1690156800000,
+   "rows": 1244,
+   "instCategory": "1"
+  },
+  {
+   "instId": "WLFI-USDT-SWAP",
+   "listTime": "1755954000424",
+   "first_ts": 1755907200000,
+   "rows": 483,
+   "instCategory": "1"
+  },
+  {
+   "instId": "WOO-USDT-SWAP",
+   "listTime": "1676357700337",
+   "first_ts": 1676332800000,
+   "rows": 1404,
+   "instCategory": "1"
+  },
+  {
+   "instId": "XDP-USDT-SWAP",
+   "listTime": "1790604000000",
+   "first_ts": 1790553600000,
+   "rows": 82,
+   "instCategory": "1"
+  },
+  {
+   "instId": "XLM-USDT-SWAP",
+   "listTime": "1587463971000",
+   "first_ts": 1589241600000,
+   "rows": 2412,
+   "instCategory": "1"
+  },
+  {
+   "instId": "XPL-USDT-SWAP",
+   "listTime": "1756378800384",
+   "first_ts": 1756339200000,
+   "rows": 478,
+   "instCategory": "1"
+  },
+  {
+   "instId": "XRP-USDT-SWAP",
+   "listTime": "1573557408000",
+   "first_ts": 1577836800000,
+   "rows": 2544,
+   "instCategory": "1"
+  },
+  {
+   "instId": "XTZ-USDT-SWAP",
+   "listTime": "1587463971000",
+   "first_ts": 1587600000000,
+   "rows": 2431,
+   "instCategory": "1"
+  },
+  {
+   "instId": "YB-USDT-SWAP",
+   "listTime": "1760252400368",
+   "first_ts": 1760227200000,
+   "rows": 433,
+   "instCategory": "1"
+  },
+  {
+   "instId": "YFI-USDT-SWAP",
+   "listTime": "1599041571000",
+   "first_ts": 1599091200000,
+   "rows": 2298,
+   "instCategory": "1"
+  },
+  {
+   "instId": "YGG-USDT-SWAP",
+   "listTime": "1628240400000",
+   "first_ts": 1628208000000,
+   "rows": 1961,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZAMA-USDT-SWAP",
+   "listTime": "1767969000000",
+   "first_ts": 1767916800000,
+   "rows": 344,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZBT-USDT-SWAP",
+   "listTime": "1760700600342",
+   "first_ts": 1760659200000,
+   "rows": 428,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZEC-USDT-SWAP",
+   "listTime": "1762398900578",
+   "first_ts": 1762387200000,
+   "rows": 408,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZEN-USDT-SWAP",
+   "listTime": "1762149601773",
+   "first_ts": 1762128000000,
+   "rows": 411,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZETA-USDT-SWAP",
+   "listTime": "1706757900607",
+   "first_ts": 1706745600000,
+   "rows": 1052,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZIL-USDT-SWAP",
+   "listTime": "1599646371000",
+   "first_ts": 1599696000000,
+   "rows": 2291,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZK-USDT-SWAP",
+   "listTime": "1718699100579",
+   "first_ts": 1718668800000,
+   "rows": 914,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZKP-USDT-SWAP",
+   "listTime": "1767793500000",
+   "first_ts": 1767744000000,
+   "rows": 346,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZORA-USDT-SWAP",
+   "listTime": "1760095801229",
+   "first_ts": 1760054400000,
+   "rows": 435,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZRO-USDT-SWAP",
+   "listTime": "1718886300653",
+   "first_ts": 1718841600000,
+   "rows": 912,
+   "instCategory": "1"
+  },
+  {
+   "instId": "ZRX-USDT-SWAP",
+   "listTime": "1598004771000",
+   "first_ts": 1598054400000,
+   "rows": 2310,
+   "instCategory": "1"
+  }
+ ],
+ "errors": []
+}
