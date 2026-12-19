@@ -1,0 +1,359 @@
+/* Trading Platform V2 — MVP UI. Depends on i18n.js (TPI18n) and core.js (TPCore). */
+(function () {
+  "use strict";
+  var C = window.TPCore;
+  var I = window.TPI18n;
+  var STORE_KEY = "tpv2.journal.v1";
+  var RISK_KEY = "tpv2.risk.v1";
+  var LANG_KEY = "tpv2.lang";
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // ------------------------------------------------------------ language
+  var lang = (function () {
+    var saved = null;
+    try { saved = localStorage.getItem(LANG_KEY); } catch (e) { /* ignore */ }
+    if (saved && I.CODES.indexOf(saved) !== -1) return saved;
+    return I.normalise(navigator.language || "en");
+  })();
+
+  function t(key, params) { return I.translate(lang, key, params); }
+  function tm(m) { return t(m.code, m.params); }
+
+  function fmt(v, d) {
+    if (v === null || v === undefined || (typeof v === "number" && isNaN(v))) return "—";
+    if (v === Infinity) return "∞";
+    return Number(v).toLocaleString(I.info(lang).locale, { maximumFractionDigits: d === undefined ? 2 : d });
+  }
+  function signCls(v) { return v > 0 ? "pos" : v < 0 ? "neg" : ""; }
+
+  function applyStaticText() {
+    var info = I.info(lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = info.dir || "ltr";
+    $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+    $all("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.dataset.i18nPh); });
+    $("#saveTrade").textContent = tradeForm.elements.id.value ? t("btn.save") : t("btn.add");
+  }
+
+  var langSelect = $("#langSelect");
+  I.LANGUAGES.forEach(function (l) {
+    var o = document.createElement("option");
+    o.value = l.code;
+    o.textContent = l.name;
+    langSelect.appendChild(o);
+  });
+  langSelect.value = lang;
+  langSelect.addEventListener("change", function () {
+    lang = langSelect.value;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+    applyStaticText();
+    renderRisk();
+    renderAll();
+    if ($("#tab-stats").classList.contains("active")) renderStats();
+  });
+
+  // ------------------------------------------------------------ storage
+  // Costs used to estimate fees when a trade has none: the calculator's
+  // fee and slippage settings (defaults 0.05 % + 0.03 % per side).
+  function currentCosts() {
+    var f = $("#riskForm").elements;
+    return { feePct: f.feePct.value, slippagePct: f.slippagePct.value };
+  }
+  function costsLabel() {
+    var c = currentCosts();
+    return t("costs.label", { fee: c.feePct, slip: c.slippagePct });
+  }
+
+  function loadTrades() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+      return raw.map(function (x) { return C.normaliseTrade(x); }).filter(function (r) { return r.ok; }).map(function (r) { return r.trade; });
+    } catch (e) { return []; }
+  }
+  function saveTrades(list) { localStorage.setItem(STORE_KEY, JSON.stringify(list)); }
+  var trades = loadTrades();
+
+  // --------------------------------------------------------------- tabs
+  $all(".tab").forEach(function (b) {
+    b.addEventListener("click", function () { showTab(b.dataset.tab); });
+  });
+  function showTab(name) {
+    $all(".tab").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === name); });
+    $all(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "tab-" + name); });
+    if (name === "stats") renderStats();
+    if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  }
+
+  // --------------------------------------------------------------- risk
+  var riskForm = $("#riskForm");
+  try {
+    var saved = JSON.parse(localStorage.getItem(RISK_KEY) || "{}");
+    Object.keys(saved).forEach(function (k) { if (riskForm.elements[k]) riskForm.elements[k].value = saved[k]; });
+  } catch (e) { /* ignore */ }
+
+  function riskInput() {
+    var o = {};
+    ["balance", "riskPct", "entry", "stop", "take", "feePct", "slippagePct"].forEach(function (k) { o[k] = riskForm.elements[k].value; });
+    return o;
+  }
+
+  function renderRisk() {
+    var input = riskInput();
+    localStorage.setItem(RISK_KEY, JSON.stringify({ balance: input.balance, riskPct: input.riskPct, feePct: input.feePct, slippagePct: input.slippagePct }));
+    var box = $("#riskResult");
+    if (!input.entry || !input.stop) { box.innerHTML = '<p class="muted">' + esc(t("risk.enter")) + "</p>"; return; }
+    var p = C.buildPositionPlan(input);
+    if (!p.ok) { box.innerHTML = '<ul class="error">' + p.errors.map(function (e) { return "<li>" + esc(tm(e)) + "</li>"; }).join("") + "</ul>"; return; }
+    var rows = [
+      [t("res.side"), esc(t(p.side === "long" ? "side.long" : "side.short"))],
+      [t("res.riskAmount"), fmt(p.riskAmount, 4) + " USDT (" + fmt(p.riskPct) + "%)"],
+      [t("res.size"), "<b>" + fmt(p.size, 6) + "</b> " + esc(t("res.coins"))],
+      [t("res.notional"), fmt(p.notional) + " USDT"],
+      [t("res.leverage"), fmt(p.leverageExact) + "x (" + esc(t("res.leverageBot", { x: p.leverage })) + ")"],
+      [t("res.stopDist"), fmt(p.stopDistancePct, 3) + "%"],
+      [t("res.costsStop"), fmt(p.costsAtStop, 4) + " USDT"],
+      [t("res.lossStop"), '<span class="neg">' + fmt(p.lossAtStop, 4) + " USDT (" + fmt(p.lossAtStopPct, 3) + "%)</span>"]
+    ];
+    if (p.rr !== undefined) {
+      rows.push([t("res.rr"), fmt(p.rr) + " (" + esc(t("res.rrNet", { x: fmt(p.netRR) })) + ")"]);
+      rows.push([t("res.netProfit"), '<span class="' + signCls(p.netProfit) + '">' + fmt(p.netProfit, 4) + " USDT</span>"]);
+      rows.push([t("res.beWin"), fmt(p.breakevenWinRate, 1) + "%"]);
+    }
+    box.innerHTML = '<table class="kv">' + rows.map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
+      (p.warnings.length ? '<ul class="warn">' + p.warnings.map(function (w) { return "<li>" + esc(tm(w)) + "</li>"; }).join("") + "</ul>" : "");
+  }
+  riskForm.addEventListener("input", function () { renderRisk(); });
+
+  $("#riskToJournal").addEventListener("click", function () {
+    var input = riskInput();
+    var p = C.buildPositionPlan(input);
+    if (!p.ok) { renderRisk(); return; }
+    resetTradeForm();
+    var f = tradeForm.elements;
+    f.date.value = new Date().toISOString().slice(0, 10);
+    f.side.value = p.side;
+    f.entry.value = input.entry;
+    f.stop.value = input.stop;
+    f.size.value = p.size;
+    showTab("journal");
+    f.exit.focus();
+  });
+
+  // ------------------------------------------------------------ journal
+  var tradeForm = $("#tradeForm");
+  var FORM_FIELDS = ["id", "date", "symbol", "side", "entry", "stop", "exit", "size", "fees", "setup", "note"];
+
+  function resetTradeForm() {
+    tradeForm.reset();
+    tradeForm.elements.id.value = "";
+    tradeForm.elements.fees.value = "";
+    $("#saveTrade").textContent = t("btn.add");
+    $("#cancelEdit").hidden = true;
+    $("#tradeErrors").textContent = "";
+  }
+
+  function tradeErrorList(codes) {
+    return codes.map(function (c) { return t("tf." + c); }).join(", ");
+  }
+
+  tradeForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = tradeForm.elements;
+    var raw = {};
+    FORM_FIELDS.forEach(function (k) { raw[k] = f[k].value; });
+    if (!raw.id) delete raw.id;
+    var res = C.normaliseTrade(raw, currentCosts());
+    if (!res.ok) { $("#tradeErrors").textContent = t("form.check", { list: tradeErrorList(res.errors) }); return; }
+    var i = trades.findIndex(function (x) { return x.id === res.trade.id; });
+    if (i >= 0) trades[i] = res.trade; else trades.push(res.trade);
+    saveTrades(trades);
+    resetTradeForm();
+    renderAll();
+  });
+  $("#cancelEdit").addEventListener("click", resetTradeForm);
+
+  function renderJournal() {
+    var tbody = $("#tradesTable tbody");
+    var sorted = trades.slice().sort(function (a, b) { return Date.parse(b.date) - Date.parse(a.date); });
+    tbody.innerHTML = sorted.map(function (x) {
+      return '<tr class="' + (x.demo ? "is-demo" : "") + '">' +
+        "<td>" + esc(x.date.replace("T", " ")) + (x.demo ? ' <span class="tag demo">' + esc(t("tag.demo")) + "</span>" : "") + "</td>" +
+        "<td>" + esc(x.symbol) + "</td>" +
+        "<td>" + esc(t(x.side === "long" ? "side.long" : "side.short")) + "</td>" +
+        "<td>" + fmt(x.entry, 8) + "</td>" +
+        "<td>" + fmt(x.stop, 8) + "</td>" +
+        "<td>" + fmt(x.exit, 8) + "</td>" +
+        "<td>" + fmt(x.size, 8) + "</td>" +
+        "<td>" + fmt(x.fees, 4) + (x.feesEstimated ? ' <span class="tag est" title="' + esc(t("tag.estTitle")) + '">' + esc(t("tag.est")) + "</span>" : "") + "</td>" +
+        '<td class="' + signCls(x.netPnl) + '">' + fmt(x.netPnl, 4) + "</td>" +
+        '<td class="' + signCls(x.r) + '">' + fmt(x.r, 2) + "</td>" +
+        "<td>" + esc(x.setup) + (x.note ? ' <span class="muted" title="' + esc(x.note) + '">✎</span>' : "") + "</td>" +
+        '<td class="rowact"><button class="link" data-edit="' + esc(x.id) + '">' + esc(t("row.edit")) + "</button> " +
+        '<button class="link danger" data-del="' + esc(x.id) + '">' + esc(t("row.delete")) + "</button></td></tr>";
+    }).join("");
+    $("#emptyJournal").hidden = trades.length > 0;
+  }
+
+  $("#tradesTable").addEventListener("click", function (ev) {
+    var el = ev.target;
+    if (el.dataset.del) {
+      trades = trades.filter(function (x) { return x.id !== el.dataset.del; });
+      saveTrades(trades);
+      renderAll();
+    } else if (el.dataset.edit) {
+      var tr = trades.find(function (x) { return x.id === el.dataset.edit; });
+      if (!tr) return;
+      var f = tradeForm.elements;
+      FORM_FIELDS.forEach(function (k) { f[k].value = tr[k] === null || tr[k] === undefined ? "" : tr[k]; });
+      // the date input takes YYYY-MM-DD only; an estimated fee is left blank so it is re-estimated
+      f.date.value = String(tr.date).slice(0, 10);
+      if (tr.feesEstimated) f.fees.value = "";
+      $("#saveTrade").textContent = t("btn.save");
+      $("#cancelEdit").hidden = false;
+      if (tradeForm.scrollIntoView) tradeForm.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+
+  function columnName(c) { return c === "empty" ? t("col.empty") : c; }
+
+  $("#importFile").addEventListener("change", function (ev) {
+    var file = ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var res = C.importTradesCSV(reader.result, currentCosts());
+      var box = $("#importReport");
+      box.hidden = false;
+      if (res.missingColumns.length) {
+        box.innerHTML = '<p class="error">' + esc(t("imp.missing", { cols: res.missingColumns.map(columnName).join(", ") })) + "</p>";
+      } else {
+        // skip exact duplicates already in the journal
+        var keyOf = function (x) { return [x.date, x.symbol, x.side, x.entry, x.exit, x.size].join("|"); };
+        var have = {};
+        trades.forEach(function (x) { have[keyOf(x)] = true; });
+        var added = res.trades.filter(function (x) { return !have[keyOf(x)]; });
+        trades = trades.concat(added);
+        saveTrades(trades);
+        box.innerHTML = "<p>" + esc(t("imp.summary", { added: added.length, dup: res.trades.length - added.length, bad: res.rejected.length })) + "</p>" +
+          (res.feesEstimated ? '<p class="warn-text">' +
+            esc((res.feesColumn ? t("imp.someFees", { n: res.feesEstimated }) : t("imp.noFeeCol")) + t("imp.feesTail", { costs: costsLabel() })) + "</p>" : "") +
+          (res.rejected.length ? '<ul class="error">' + res.rejected.slice(0, 10).map(function (r) {
+            return "<li>" + esc(t("imp.row", { line: r.line, errors: tradeErrorList(r.errors) })) + "</li>";
+          }).join("") + "</ul>" : "");
+        renderAll();
+      }
+      ev.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  $("#exportCsv").addEventListener("click", function () {
+    var real = trades.filter(function (x) { return !x.demo; });
+    var blob = new Blob(["\ufeff" + C.exportTradesCSV(real)], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "journal_" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  $("#loadDemo").addEventListener("click", function () {
+    trades = trades.filter(function (x) { return !x.demo; }).concat(C.demoTrades());
+    saveTrades(trades);
+    renderAll();
+  });
+  $("#clearDemo").addEventListener("click", function () {
+    trades = trades.filter(function (x) { return !x.demo; });
+    saveTrades(trades);
+    renderAll();
+  });
+  $("#clearAll").addEventListener("click", function () {
+    if (!trades.length) return;
+    if (!confirm(t("confirm.clear"))) return;
+    trades = [];
+    saveTrades(trades);
+    renderAll();
+  });
+
+  // -------------------------------------------------------------- stats
+  function groupTable(groups) {
+    if (!groups.length) return '<p class="muted">' + esc(t("stats.noData")) + "</p>";
+    return '<table class="small"><thead><tr><th></th><th>' + esc(t("g.trades")) + "</th><th>" + esc(t("g.wins")) + "</th><th>" +
+      esc(t("g.net")) + "</th><th>" + esc(t("g.avgR")) + "</th><th>" + esc(t("g.pf")) + "</th></tr></thead><tbody>" +
+      groups.map(function (g) {
+        return "<tr><td>" + esc(g.key) + "</td><td>" + g.n + "</td><td>" + fmt(g.winRate, 1) + "%</td>" +
+          '<td class="' + signCls(g.netPnl) + '">' + fmt(g.netPnl) + "</td>" +
+          '<td class="' + signCls(g.avgR) + '">' + fmt(g.avgR, 2) + "</td><td>" + fmt(g.profitFactor) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+  }
+
+  function equitySvg(points) {
+    if (points.length < 2) return '<p class="muted">' + esc(t("stats.needTwo")) + "</p>";
+    var W = 640, H = 180, P = 8;
+    var ys = points.map(function (p) { return p.equity; }).concat([0]);
+    var min = Math.min.apply(null, ys), max = Math.max.apply(null, ys);
+    if (max === min) max = min + 1;
+    var x = function (i) { return P + i * (W - 2 * P) / (points.length - 1); };
+    var y = function (v) { return H - P - (v - min) * (H - 2 * P) / (max - min); };
+    var d = points.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.equity).toFixed(1); }).join(" ");
+    var last = points[points.length - 1].equity;
+    return '<svg viewBox="0 0 ' + W + " " + H + '" class="equity" role="img" aria-label="' + esc(t("stats.equity")) + '">' +
+      '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" class="zero"/>' +
+      '<path d="' + d + '" class="' + (last >= 0 ? "up" : "down") + '"/></svg>' +
+      '<p class="muted small"><bdi>' + esc(points[0].date.slice(0, 10)) + " — " + esc(points[points.length - 1].date.slice(0, 10)) + "</bdi>, " +
+      esc(t("stats.total", { x: fmt(last) })) + "</p>";
+  }
+
+  function renderStats() {
+    var s = C.summarise(trades);
+    var v = C.verdict(s);
+    $("#statsDemoNote").hidden = !trades.some(function (x) { return x.demo; });
+    var est = $("#statsFeesNote");
+    est.hidden = !s.feesEstimatedCount;
+    est.textContent = s.feesEstimatedCount ? t("stats.feesNote", { n: s.feesEstimatedCount, total: s.n, costs: costsLabel() }) : "";
+    $("#verdict").className = "card verdict " + v.level;
+    $("#verdict").textContent = t("v." + v.level, v.params);
+    if (!s.n) {
+      $("#kpis").innerHTML = "";
+      ["#equity", "#byYear", "#byMonth", "#bySetup", "#bySymbol"].forEach(function (id) { $(id).innerHTML = '<p class="muted">' + esc(t("stats.noData")) + "</p>"; });
+      return;
+    }
+    var k = [
+      [t("k.trades"), s.n],
+      [t("k.net"), '<span class="' + signCls(s.netPnl) + '">' + fmt(s.netPnl) + " USDT</span>"],
+      [t("k.fees"), fmt(s.fees) + " USDT" + (s.feesEstimatedCount ? '<br><span class="muted small">' + esc(t("k.feesPart")) + "</span>" : "")],
+      [t("k.winRate"), fmt(s.winRate, 1) + "%"],
+      [t("k.avgWL"), fmt(s.avgWin) + " / " + fmt(s.avgLoss)],
+      [t("k.pf"), fmt(s.profitFactor)],
+      [t("k.exp"), '<span class="' + signCls(s.expectancy) + '">' + fmt(s.expectancy, 4) + " USDT</span>"],
+      [t("k.avgR"), s.rCount ? fmt(s.avgR, 3) + (s.avgRLow !== undefined ? '<br><span class="muted small">' + esc(t("k.ci", { lo: fmt(s.avgRLow, 2), hi: fmt(s.avgRHigh, 2) })) + "</span>" : "") : '<span class="muted small">' + esc(t("k.noStops")) + "</span>"],
+      [t("k.dd"), '<span class="neg">' + fmt(s.maxDrawdown) + " USDT</span>"],
+      [t("k.streak"), s.maxLosingStreak]
+    ];
+    $("#kpis").innerHTML = k.map(function (x) { return '<div class="kpi"><div class="k">' + esc(x[0]) + '</div><div class="v">' + x[1] + "</div></div>"; }).join("");
+    $("#equity").innerHTML = equitySvg(s.equity);
+    $("#byYear").innerHTML = groupTable(C.byYear(trades));
+    $("#byMonth").innerHTML = groupTable(C.byMonth(trades));
+    $("#bySetup").innerHTML = groupTable(C.bySetup(trades));
+    $("#bySymbol").innerHTML = groupTable(C.bySymbol(trades));
+  }
+
+  function renderAll() {
+    $("#demoBanner").hidden = !trades.some(function (x) { return x.demo; });
+    renderJournal();
+    if ($("#tab-stats").classList.contains("active")) renderStats();
+  }
+
+  applyStaticText();
+  renderRisk();
+  renderAll();
+  var start = (location.hash || "").slice(1);
+  if (["risk", "journal", "stats"].indexOf(start) !== -1) showTab(start);
+})();

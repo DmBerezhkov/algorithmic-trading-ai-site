@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strategy research log — Algorithmic Trading AI</title>
+<meta name="description" content="Every strategy we tested, with costs and out-of-sample results, including the ones that failed.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#141a22;--mut:#556070;--bd:#dce1e8;--ac:#0b62c4;--ban:#fff4d6;--bt:#5c4300;--pos:#0f7a3d;--neg:#b42318;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161c24;--tx:#e6ebf2;--mut:#9aa6b4;--bd:#2a3340;--ac:#5aa2ff;--ban:#3a2f0b;--bt:#f2d98a;--pos:#3fbf75;--neg:#ff7b72;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 18px 40px;display:grid;gap:16px}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);text-decoration:none}nav a[aria-current]{color:var(--tx);font-weight:600}
+h1{font-size:28px;line-height:1.2;margin:0}h2{font-size:19px;margin:0 0 8px}p{margin:0 0 10px}
+.lead{font-size:17px;color:var(--mut)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--ban);color:var(--bt);border:1px solid var(--bt)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.mut{color:var(--mut);font-size:14px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mut);font-weight:600;white-space:nowrap}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pass{color:var(--pos);font-weight:600}.fail{color:var(--neg);font-weight:600}.wait{color:var(--bt);font-weight:600}
+footer{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">Overview</a><a href="../tools/">Free tools</a><a href="./" aria-current="page">Research log</a></nav>
+
+<header>
+<span class="badge">Updated 19 Dec 2026 · No strategy has passed yet</span>
+<h1>Strategy research log</h1>
+<p class="lead">Every trading idea we test is listed here with costs included and results on data it was not tuned on — including the ones that failed. We publish this so nobody has to take a backtest screenshot on trust.</p>
+</header>
+
+<section class="card">
+<h2>How we test</h2>
+<ul>
+<li><b>Tune on the past, judge on the future.</b> Parameters are chosen on 2021–2023 (2022–2023 for intraday ideas). Results are reported on 2024–2026, which the tuning never saw.</li>
+<li><b>Costs included.</b> Taker fee 0.05 % per side plus slippage of 0.02–0.04 % per side; daily holds also pay an estimate of funding.</li>
+<li><b>Results in R.</b> 1R is the amount risked on a trade (entry to stop). +0.10R per trade means the average trade returned a tenth of its risk after costs.</li>
+<li><b>Robustness checks.</b> A result must survive doubled costs and must not depend on one or two coins.</li>
+<li><b>Bar to pass.</b> At least 180 trades out of sample, six months of stable results and a maximum drawdown of 5 % or less. Until then a strategy is a candidate, not a product.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Results</h2>
+<p class="mut">Data: OKX USDT perpetual swaps BTC, ETH, SOL, SUI, NEAR, AVAX (27 coins for the breakout check), public candles. "Out of sample" = 2024-01 to 2026-12.</p>
+<div class="tw"><table>
+<thead><tr><th>Idea</th><th>Out-of-sample result</th><th>Robustness</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Daily rotation into the 7-day leader, stop 2×ATR (the strategy running in Demo)</td><td class="n">354 trades since 2023-05<br>+0.024R / trade, PF 1.11</td><td>2024 and 2025 negative; costs absorb most of the edge</td><td class="fail">No edge</td></tr>
+<tr><td>Rotation variant: 14-day leader, hold ≥ 7 days, only when BTC is above its 50-day average</td><td class="n">73 trades<br>+0.30R / trade, PF 1.82</td><td>Holds with doubled costs (+0.26R), but without NEAR and SUI falls to +0.03R</td><td class="fail">Not robust</td></tr>
+<tr><td>1-hour channel breakout (55 bars), stop 2×ATR, long and short</td><td class="n">2 166 trades<br>+0.07R / trade, PF 1.09</td><td>About zero with doubled costs; without NEAR and SUI 2025 is negative; does not generalise to 27 coins</td><td class="fail">Not robust</td></tr>
+<tr><td>5-minute and 15-minute breakout, trend pullback and mean reversion (48 variants)</td><td class="n">−0.07R to −0.49R / trade</td><td>Negative already in the tuning period</td><td class="fail">Rejected</td></tr>
+<tr><td>Trend filter + ADX + RSI pullback (the logic behind many "signal" bots), 5 m to 1 h</td><td class="n">−0.04R to −0.49R / trade</td><td>Negative on every timeframe tested</td><td class="fail">Rejected</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="card">
+<h2>What is running now</h2>
+<ul>
+<li><b>Live paper record</b> since 19 Dec 2026: the two variants above that came closest are tracked every hour on public OKX data, with the same costs, no orders and no keys. Results will be published here as they accumulate; with fewer than 30 trades no conclusion is drawn.</li>
+<li><b>Execution test in OKX Demo Trading</b>: the daily rotation runs with fake money to prove the plumbing — sizing, protective stops, exits, fee and funding accounting, recovery after faults. It measures reliability, not profitability.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Why publish failures</h2>
+<p>Most of the ideas traders are sold look good only before costs, only on the period they were fitted to, or only on one lucky coin. Showing what fails under fair testing is more useful than another curve that only goes up. The <a href="../tools/">free tools</a> apply the same rules to your own trades: costs are always included, and the statistics refuse to call anything an edge on fewer than 30 trades or when the result cannot be told apart from zero.</p>
+</section>
+
+<section class="card">
+<h2>Disclosures</h2>
+<p>This is a research log of a software project, not investment advice, not a signal service and not an offer to manage funds. Backtests and paper or Demo results do not predict future results. Trading crypto derivatives involves a high risk of loss.</p>
+</section>
+
+<footer>© Algorithmic Trading AI.</footer>
+</main>
+</body>
+</html>

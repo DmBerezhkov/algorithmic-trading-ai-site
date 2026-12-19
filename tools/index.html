@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="app.title">Trading Platform V2 — risk, journal, statistics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Trading Platform V2 <span class="tag">MVP</span></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="risk" role="tab" data-i18n="tab.risk"></button>
+      <button class="tab" data-tab="journal" role="tab" data-i18n="tab.journal"></button>
+      <button class="tab" data-tab="stats" role="tab" data-i18n="tab.stats"></button>
+    </nav>
+    <label class="lang"><span data-i18n="lang.label"></span> <select id="langSelect"></select></label>
+  </header>
+
+  <div id="demoBanner" class="banner demo" hidden>
+    <span data-i18n="demo.banner"></span>
+    <button id="clearDemo" class="link" data-i18n="demo.clear"></button>
+  </div>
+
+  <main>
+    <!-- ======================= RISK ======================= -->
+    <section id="tab-risk" class="panel active">
+      <h1 data-i18n="risk.title"></h1>
+      <p class="muted" data-i18n="risk.intro"></p>
+      <div class="grid2">
+        <form id="riskForm" class="card" autocomplete="off">
+          <label><span data-i18n="risk.balance"></span> <input name="balance" inputmode="decimal" value="1000"></label>
+          <label><span data-i18n="risk.riskPct"></span> <input name="riskPct" inputmode="decimal" value="1"></label>
+          <label><span data-i18n="risk.entry"></span> <input name="entry" inputmode="decimal" data-i18n-ph="risk.entryPh"></label>
+          <label><span data-i18n="risk.stop"></span> <input name="stop" inputmode="decimal" data-i18n-ph="risk.stopPh"></label>
+          <label><span data-i18n="risk.take"></span> <input name="take" inputmode="decimal"></label>
+          <div class="row2">
+            <label><span data-i18n="risk.fee"></span> <input name="feePct" inputmode="decimal" value="0.05"></label>
+            <label><span data-i18n="risk.slip"></span> <input name="slippagePct" inputmode="decimal" value="0.03"></label>
+          </div>
+          <button type="button" id="riskToJournal" class="secondary" data-i18n="risk.toJournal"></button>
+        </form>
+        <div class="card" id="riskResult"></div>
+      </div>
+    </section>
+
+    <!-- ======================= JOURNAL ======================= -->
+    <section id="tab-journal" class="panel">
+      <h1 data-i18n="journal.title"></h1>
+      <p class="muted" data-i18n="journal.intro"></p>
+
+      <form id="tradeForm" class="card trade-form" autocomplete="off">
+        <input type="hidden" name="id">
+        <label><span data-i18n="f.date"></span> <input name="date" type="date" required></label>
+        <label><span data-i18n="f.symbol"></span> <input name="symbol" placeholder="BTC-USDT" required></label>
+        <label><span data-i18n="f.side"></span>
+          <select name="side"><option value="long" data-i18n="side.long"></option><option value="short" data-i18n="side.short"></option></select>
+        </label>
+        <label><span data-i18n="f.entry"></span> <input name="entry" inputmode="decimal" required></label>
+        <label><span data-i18n="f.stop"></span> <input name="stop" inputmode="decimal" data-i18n-ph="f.stopPh"></label>
+        <label><span data-i18n="f.exit"></span> <input name="exit" inputmode="decimal" required></label>
+        <label><span data-i18n="f.size"></span> <input name="size" inputmode="decimal" required></label>
+        <label><span data-i18n="f.fees"></span> <input name="fees" inputmode="decimal" data-i18n-ph="f.feesPh"></label>
+        <label><span data-i18n="f.setup"></span> <input name="setup" data-i18n-ph="f.setupPh"></label>
+        <label class="wide"><span data-i18n="f.note"></span> <input name="note"></label>
+        <div class="actions wide">
+          <button type="submit" id="saveTrade" data-i18n="btn.add"></button>
+          <button type="button" id="cancelEdit" class="secondary" hidden data-i18n="btn.cancel"></button>
+          <span id="tradeErrors" class="error"></span>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <label class="file"><span data-i18n="tb.import"></span> <input type="file" id="importFile" accept=".csv,text/csv,text/plain"></label>
+        <button id="exportCsv" class="secondary" data-i18n="tb.export"></button>
+        <a href="samples/journal_template.csv" download class="secondary btnlink" data-i18n="tb.template"></a>
+        <button id="loadDemo" class="secondary" data-i18n="tb.demo"></button>
+        <button id="clearAll" class="danger" data-i18n="tb.clear"></button>
+      </div>
+      <div id="importReport" class="card" hidden></div>
+
+      <div class="tablewrap">
+        <table id="tradesTable">
+          <thead><tr>
+            <th data-i18n="th.date"></th><th data-i18n="th.symbol"></th><th data-i18n="th.side"></th>
+            <th data-i18n="th.entry"></th><th data-i18n="th.stop"></th><th data-i18n="th.exit"></th>
+            <th data-i18n="th.size"></th><th data-i18n="th.fees"></th><th data-i18n="th.pnl"></th>
+            <th data-i18n="th.r"></th><th data-i18n="th.setup"></th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="emptyJournal" class="muted" data-i18n="journal.empty"></p>
+      </div>
+    </section>
+
+    <!-- ======================= STATS ======================= -->
+    <section id="tab-stats" class="panel">
+      <h1 data-i18n="stats.title"></h1>
+      <p class="muted" data-i18n="stats.intro"></p>
+      <div id="statsDemoNote" class="banner demo" hidden data-i18n="stats.demoNote"></div>
+      <div id="statsFeesNote" class="banner est" hidden></div>
+      <div id="verdict" class="card verdict"></div>
+      <div id="kpis" class="kpis"></div>
+      <div class="card"><h2 data-i18n="stats.equity"></h2><div id="equity"></div></div>
+      <div class="grid2">
+        <div class="card"><h2 data-i18n="stats.byYear"></h2><div id="byYear"></div></div>
+        <div class="card"><h2 data-i18n="stats.byMonth"></h2><div id="byMonth"></div></div>
+        <div class="card"><h2 data-i18n="stats.bySetup"></h2><div id="bySetup"></div></div>
+        <div class="card"><h2 data-i18n="stats.bySymbol"></h2><div id="bySymbol"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted" data-i18n="footer"></footer>
+
+  <script src="i18n.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

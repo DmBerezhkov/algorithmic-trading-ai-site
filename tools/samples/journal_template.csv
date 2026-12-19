@@ -1,0 +1,2 @@
+date,symbol,side,entry,stop,exit,size,fees,setup,note
+2026-12-01,BTC-USDT,long,95000,94000,96500,0.01,0.95,breakout,example row - replace with your trades

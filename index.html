@@ -21,20 +21,25 @@ ul{margin:0;padding-left:20px}li{margin:4px 0}
 .row{display:flex;gap:10px;align-items:baseline}.row b{min-width:150px}
 @media (max-width:560px){.row{flex-direction:column;gap:0}.row b{min-width:0}}
 footer{color:var(--mut);font-size:13px}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);text-decoration:none}nav a[aria-current]{color:var(--tx);font-weight:600}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cta a{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--ac);color:var(--ac);text-decoration:none;font-weight:600}.cta a.pri{background:var(--ac);color:#fff}
 </style>
 </head>
 <body>
 <main>
+<nav><a href="./" aria-current="page">Overview</a><a href="tools/">Free tools</a><a href="research/">Research log</a></nav>
 <header>
 <span class="badge">Early-stage project · Demo environment only</span>
 <h1>Algorithmic Trading AI</h1>
 <p class="lead">An analytics and algorithmic trading platform under development, built around a risk-first research engine and clearly labelled AI analytics. No real user trading, no custody of funds.</p>
+<div class="cta"><a class="pri" href="tools/">Open the free tools</a><a href="research/">See what we tested</a></div>
 </header>
 
 <section class="card">
 <h2>Where the project stands</h2>
 <div class="st">
-<div class="row"><b>Web prototype</b><span>Private, read-only market and risk tools for six USDT perpetual swaps (BTC, ETH, SOL, SUI, NEAR, AVAX).</span></div>
+<div class="row"><b>Free tools</b><span>Public: a position-size and risk calculator with fees and slippage, a private trade journal (manual entry or CSV, stored only in your browser, no exchange keys) and statistics that include costs and refuse to claim an edge on too few trades. Seven languages.</span></div>
+<div class="row"><b>Research log</b><span>Public: every strategy tested, with costs and out-of-sample results, including failures. No strategy has passed our bar yet.</span></div>
 <div class="row"><b>Research engine</b><span>A daily rotation strategy (long-only, one position) tested only in OKX Demo Trading, with fail-closed risk limits and full audit logging.</span></div>
 <div class="row"><b>Execution for others</b><span>Not offered. A future, optional, user-authorized module is planned and would start in Demo Trading only.</span></div>
 <div class="row"><b>Performance</b><span>Not established. No returns are claimed or implied.</span></div>
@@ -61,7 +66,7 @@ footer{color:var(--mut);font-size:13px}
 <section class="card">
 <h2>Roadmap</h2>
 <ul>
-<li><b>Now:</b> complete and verify the research engine in OKX Demo Trading; private analytics prototype.</li>
+<li><b>Now:</b> free risk calculator, trade journal and honest statistics; research engine verified in OKX Demo Trading; live paper record of strategy candidates.</li>
 <li><b>Next:</b> read-only analytics reports and AI briefings built only from verified data.</li>
 <li><b>Later, subject to approvals:</b> an optional, user-authorized execution module using an exchange-approved integration, tested in Demo Trading first.</li>
 </ul>
