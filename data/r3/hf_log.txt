@@ -1,0 +1,15 @@
+hf_funding.csv.gz files 413 rows 149505 columns ['file', 'date', 'open', 'high', 'low', 'close', 'volume']
+                                file                      date      open  high  low  close  volume
+0  0G_USDT_USDT-funding_rate.parquet 2026-04-13 08:00:00+00:00 -0.000944   0.0  0.0    0.0     0.0
+1  0G_USDT_USDT-funding_rate.parquet 2026-04-13 12:00:00+00:00 -0.000673   0.0  0.0    0.0     0.0
+2  0G_USDT_USDT-funding_rate.parquet 2026-04-13 16:00:00+00:00 -0.001252   0.0  0.0    0.0     0.0
+hf_futures_1d.csv.gz files 411 rows 315992 columns ['file', 'date', 'open', 'high', 'low', 'close', 'volume']
+                   file                      date    open    high     low   close      volume
+0  0G_USDT_USDT.parquet 2025-09-22 00:00:00+00:00  3.2610  6.5499  3.1201  4.7624  81779712.0
+1  0G_USDT_USDT.parquet 2025-09-23 00:00:00+00:00  4.7645  7.0935  4.5319  5.7844  85785247.0
+2  0G_USDT_USDT.parquet 2025-09-24 00:00:00+00:00  5.7799  5.8213  4.8306  5.0012  40667594.0
+hf_spot_1d.csv.gz files 349 rows 409347 columns ['file', 'date', 'open', 'high', 'low', 'close', 'volume']
+                 file                      date   open   high    low  close        volume
+0  1INCH_USDT.parquet 2020-12-26 00:00:00+00:00  2.292  2.450  1.573  1.596  5.507800e+06
+1  1INCH_USDT.parquet 2020-12-27 00:00:00+00:00  1.597  1.648  1.044  1.060  5.858077e+06
+2  1INCH_USDT.parquet 2020-12-28 00:00:00+00:00  1.060  1.270  1.042  1.115  3.580984e+06
