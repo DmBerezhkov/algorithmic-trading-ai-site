@@ -1,0 +1,78 @@
+hf files 5265 total bytes 17035099186
+hf dir .gitattributes 1 2504
+hf dir README.md 1 2133
+hf dir futures 8 0
+hf dir futures/15m 411 707695652
+hf dir futures/1d 411 13754167
+hf dir futures/1h 1237 401224843
+hf dir futures/1m 148 2598780681
+hf dir futures/3m 410 2721031829
+hf dir futures/4h 411 65174730
+hf dir futures/5m 410 1744677264
+hf dir spot 8 0
+hf dir spot/15m 300 606805636
+hf dir spot/1d 349 17910882
+hf dir spot/1h 347 215070122
+hf dir spot/1m 131 4835969875
+hf dir spot/3m 174 1832504585
+hf dir spot/4h 333 89664052
+hf dir spot/5m 175 1184830231
+binance symbols funding 931 klines 930
+funding 0 931
+funding 50 931
+funding 100 931
+funding 150 931
+funding 200 931
+funding 250 931
+funding 300 931
+funding 350 931
+funding 400 931
+funding 450 931
+funding 500 931
+funding 550 931
+funding 600 931
+funding 650 931
+funding 700 931
+funding 750 931
+funding 800 931
+funding 850 931
+funding 900 931
+klines 0 930
+klines 50 930
+klines 100 930
+klines 150 930
+klines 200 930
+klines 250 930
+klines 300 930
+klines 350 930
+klines 400 930
+klines 450 930
+klines 500 930
+klines 550 930
+klines 600 930
+klines 650 930
+klines 700 930
+klines 750 930
+klines 800 930
+klines 850 930
+klines 900 930
+spot 0 930
+spot 50 930
+spot 100 930
+spot 150 930
+spot 200 930
+spot 250 930
+spot 300 930
+spot 350 930
+spot 400 930
+spot 450 930
+spot 500 930
+spot 550 930
+spot 600 930
+spot 650 930
+spot 700 930
+spot 750 930
+spot 800 930
+spot 850 930
+spot 900 930
+binance done
