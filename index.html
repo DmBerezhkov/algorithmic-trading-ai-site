@@ -21,6 +21,10 @@ ul{margin:0;padding-left:20px}li{margin:4px 0}
 .row{display:flex;gap:10px;align-items:baseline}.row b{min-width:150px}
 @media (max-width:560px){.row{flex-direction:column;gap:0}.row b{min-width:0}}
 footer{color:var(--mut);font-size:13px}
+.sup{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center}.sup img{width:160px;height:160px;border-radius:8px;border:1px solid var(--bd);background:#fff}
+.addr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}.addr code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;word-break:break-all;background:var(--bg)}
+.addr button{font:inherit;font-size:14px;padding:6px 12px;border-radius:6px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer}
+@media (max-width:560px){.sup{grid-template-columns:1fr}}
 nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);text-decoration:none}nav a[aria-current]{color:var(--tx);font-weight:600}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cta a{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--ac);color:var(--ac);text-decoration:none;font-weight:600}.cta a.pri{background:var(--ac);color:#fff}
 </style>
@@ -32,7 +36,7 @@ nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);te
 <span class="badge">Early-stage project · Demo environment only</span>
 <h1>Algorithmic Trading AI</h1>
 <p class="lead">An analytics and algorithmic trading platform under development, built around a risk-first research engine and clearly labelled AI analytics. No real user trading, no custody of funds.</p>
-<div class="cta"><a class="pri" href="tools/">Open the free tools</a><a href="research/">See what we tested</a></div>
+<div class="cta"><a class="pri" href="tools/">Open the free tools</a><a href="research/">See what we tested</a><a href="#support">Support the project</a></div>
 </header>
 
 <section class="card">
@@ -72,6 +76,19 @@ nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);te
 </ul>
 </section>
 
+<section class="card" id="support">
+<h2>Support the project</h2>
+<div class="sup">
+<img src="assets/usdt-trc20-qr.svg" alt="QR code of the USDT (TRC20) donation address">
+<div>
+<p>The tools are free and stay free. If they help you, you can support development with a voluntary donation.</p>
+<p class="mut" style="margin:0">USDT on the TRON network (TRC20) only</p>
+<div class="addr"><code id="wallet">TEtgFNHxWk7AxHyXz5CAgB5QEBaw6YJHY1</code><button type="button" id="copyWallet">Copy</button></div>
+<p class="mut">Send only USDT via TRC20 to this address: other tokens or networks may be lost permanently. A donation is a gift: it buys no product, access, returns or share in any profit, and it cannot be refunded.</p>
+</div>
+</div>
+</section>
+
 <section class="card">
 <h2>Disclosures</h2>
 <p>This page describes a software project and is not investment advice, a trading signal service or an offer to manage funds. Trading crypto derivatives involves a high risk of loss. Past or Demo results do not indicate future results.</p>
@@ -81,5 +98,23 @@ nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);te
 
 <footer>Contact details are provided in the application. © Algorithmic Trading AI.</footer>
 </main>
+<script>
+(function () {
+  var b = document.getElementById("copyWallet");
+  if (!b) return;
+  b.addEventListener("click", function () {
+    var t = document.getElementById("wallet").textContent.trim();
+    var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 2000); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(t).then(done, function () { fallback(t); done(); });
+    } else { fallback(t); done(); }
+  });
+  function fallback(t) {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById("wallet"));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { document.execCommand("copy"); } catch (e) {}
+  }
+})();
+</script>
 </body>
 </html>
