@@ -1,5 +1,5 @@
 /*
- * Trading Platform V2 — MVP interface strings.
+ * Algorithmic Trading AI — Tools: interface strings.
  * The same 7 languages as the Telegram bot's locales/ (English is the
  * default and the fallback for any missing key). Arabic is right-to-left.
  * Terms follow the bot's locale files (Stop Loss, leverage, win rate…).
@@ -20,7 +20,12 @@
   var S = {};
 
   S.en = {
-    "app.title": "Trading Platform V2 — risk, journal, statistics",
+    "app.title": "Free crypto risk calculator and trade journal — Algorithmic Trading AI",
+    "brand.tools": "Tools",
+    "nav.label": "Site sections",
+    "nav.overview": "Overview",
+    "nav.research": "Research",
+    "nav.support": "Support",
     "lang.label": "Language",
     "tab.risk": "Risk calculator",
     "tab.journal": "Trade journal",
@@ -166,7 +171,12 @@
   };
 
   S.es = {
-    "app.title": "Trading Platform V2 — riesgo, diario, estadísticas",
+    "app.title": "Calculadora de riesgo cripto y diario de operaciones gratis — Algorithmic Trading AI",
+    "brand.tools": "Herramientas",
+    "nav.label": "Secciones del sitio",
+    "nav.overview": "Inicio",
+    "nav.research": "Investigación",
+    "nav.support": "Apoyo",
     "lang.label": "Idioma",
     "tab.risk": "Calculadora de riesgo",
     "tab.journal": "Diario de operaciones",
@@ -312,7 +322,12 @@
   };
 
   S["pt-BR"] = {
-    "app.title": "Trading Platform V2 — risco, diário, estatísticas",
+    "app.title": "Calculadora de risco cripto e diário de operações grátis — Algorithmic Trading AI",
+    "brand.tools": "Ferramentas",
+    "nav.label": "Seções do site",
+    "nav.overview": "Visão geral",
+    "nav.research": "Pesquisa",
+    "nav.support": "Apoiar",
     "lang.label": "Idioma",
     "tab.risk": "Calculadora de risco",
     "tab.journal": "Diário de operações",
@@ -458,7 +473,12 @@
   };
 
   S.tr = {
-    "app.title": "Trading Platform V2 — risk, işlem günlüğü, istatistik",
+    "app.title": "Ücretsiz kripto risk hesaplayıcı ve işlem günlüğü — Algorithmic Trading AI",
+    "brand.tools": "Araçlar",
+    "nav.label": "Site bölümleri",
+    "nav.overview": "Genel bakış",
+    "nav.research": "Araştırma",
+    "nav.support": "Destek",
     "lang.label": "Dil",
     "tab.risk": "Risk hesaplayıcı",
     "tab.journal": "İşlem günlüğü",
@@ -604,7 +624,12 @@
   };
 
   S.vi = {
-    "app.title": "Trading Platform V2 — rủi ro, nhật ký, thống kê",
+    "app.title": "Máy tính rủi ro crypto và nhật ký giao dịch miễn phí — Algorithmic Trading AI",
+    "brand.tools": "Công cụ",
+    "nav.label": "Các mục của trang",
+    "nav.overview": "Tổng quan",
+    "nav.research": "Nghiên cứu",
+    "nav.support": "Ủng hộ",
     "lang.label": "Ngôn ngữ",
     "tab.risk": "Máy tính rủi ro",
     "tab.journal": "Nhật ký giao dịch",
@@ -750,7 +775,12 @@
   };
 
   S.id = {
-    "app.title": "Trading Platform V2 — risiko, jurnal, statistik",
+    "app.title": "Kalkulator risiko kripto dan jurnal trading gratis — Algorithmic Trading AI",
+    "brand.tools": "Alat",
+    "nav.label": "Bagian situs",
+    "nav.overview": "Ikhtisar",
+    "nav.research": "Riset",
+    "nav.support": "Dukung",
     "lang.label": "Bahasa",
     "tab.risk": "Kalkulator risiko",
     "tab.journal": "Jurnal trading",
@@ -896,7 +926,12 @@
   };
 
   S.ar = {
-    "app.title": "Trading Platform V2 — المخاطرة والسجل والإحصاءات",
+    "app.title": "حاسبة مخاطر العملات الرقمية وسجل الصفقات مجانًا — Algorithmic Trading AI",
+    "brand.tools": "الأدوات",
+    "nav.label": "أقسام الموقع",
+    "nav.overview": "نظرة عامة",
+    "nav.research": "الأبحاث",
+    "nav.support": "الدعم",
     "lang.label": "اللغة",
     "tab.risk": "حاسبة المخاطرة",
     "tab.journal": "سجل الصفقات",
