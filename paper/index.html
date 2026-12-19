@@ -54,6 +54,8 @@ nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!importan
 .pending{border-inline-start:4px solid var(--ac)}
 .badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--heart);color:var(--heart);vertical-align:3px;margin-inline-start:6px}
 details summary{cursor:pointer;color:var(--ac);margin:8px 0}
+.warn{border-inline-start:4px solid var(--heart);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
+.kinds{grid-template-columns:minmax(110px,auto) 1fr}.kinds span:nth-child(odd){font-weight:600;color:var(--tx)}
 </style>
 </head>
 <body>
@@ -63,7 +65,17 @@ details summary{cursor:pointer;color:var(--ac);margin:8px 0}
 <h1>Live paper record</h1>
 <p class="lead">The two candidates that came closest in our <a href="../research/">research</a> are now tracked forward in time, on prices nobody has seen yet. Every hypothetical trade is listed here with fees and slippage, whether it wins or loses.</p>
 <p class="mut" id="updated">Loading the latest record…</p>
+<p class="warn" id="dataWarn" hidden></p>
 </header>
+
+<section class="card">
+<h2>Three different things, kept apart</h2>
+<div class="kv kinds">
+<span>Historical test</span><span>Rules run on past prices, on the <a href="../research/">Research</a> page. Useful for rejecting ideas, easy to fool yourself with.</span>
+<span>Paper record</span><span>This page. The same rules run forward on new prices as they arrive, with costs. No money, no orders: hypothetical trades only.</span>
+<span>OKX Demo</span><span>A separate test of order execution on OKX's demo account with simulated funds. It checks that the software trades reliably, not that a strategy earns money.</span>
+</div>
+</section>
 
 <section class="card pending" id="pending" hidden>
 <h2>The record has just started</h2>
@@ -185,6 +197,13 @@ Promise.all([fetch("data/state.json",{cache:"no-store"}).then(function(r){return
              fetch("data/trades.csv",{cache:"no-store"}).then(function(r){return r.ok?r.text():"";})]).catch(function(){return [null,""];}).then(function(res){
   var st=res[0],trades=res[1]?parseCsv(res[1]):[];
   var up=document.getElementById("updated");
+  fetch("data/status.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(ss){
+    var w=document.getElementById("dataWarn"),msg="";
+    if(ss&&ss.ok===false)msg="The last update ("+ss.utc+" UTC) failed. The figures below are from the previous successful update.";
+    else if(st&&st.updated_utc&&(Date.now()-Date.parse(st.updated_utc.replace(" ","T")+":00Z"))>30*3600*1000)msg="The record has not been updated for more than 30 hours; the figures below may be out of date.";
+    if(st&&st.data_gaps&&st.data_gaps.length)msg+=(msg?" ":"")+"Some candles were missing: "+st.data_gaps.join(", ")+". Affected days are recalculated when the data arrives.";
+    if(msg){w.textContent=msg;w.hidden=false;}
+  });
   if(!st){up.textContent="Record started 19 Dec 2026 00:00 UTC.";document.getElementById("pending").hidden=false;return;}
   up.textContent="Record since "+st.paper_start_utc+" UTC · last update "+st.updated_utc+" UTC"+(st.data_gaps&&st.data_gaps.length?" · data gaps: "+st.data_gaps.join(", "):"");
   if(!trades.length)document.getElementById("pending").hidden=false;
@@ -216,8 +235,12 @@ Promise.all([fetch("data/state.json",{cache:"no-store"}).then(function(r){return
 function pct(v){return (v>0?"+":"")+(v*100).toFixed(2)+" %";}
 fetch("data/xmom_state.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(st){
   var box=document.getElementById("xmomStats");
-  if(!st||!st.history.length){box.innerHTML="<span>Status</span><span>Starts on 20 Dec 2026; the first result appears after the next daily update.</span>";return;}
+  if(!st||!st.history.length){box.innerHTML="<span>Status</span><span>Starts on 20 Dec 2026; the first result appears after the next daily update."+(st&&st.last_error?" The last update failed and will be retried.":"")+"</span>";return;}
   var last=st.history[st.history.length-1],rb=st.rebalances[st.rebalances.length-1]||{long:[],short:[]};
+  var note=[];
+  if(st.incomplete)note.push("Waiting for complete data for "+st.incomplete.day+(st.incomplete.missing.length?" (missing: "+st.incomplete.missing.join(", ")+")":"")+"; that day is closed only when the candles arrive.");
+  if(st.last_error)note.push("The last update ("+st.last_error.utc+" UTC) failed; the record shows the previous successful update.");
+  if(note.length){var nw=document.createElement("p");nw.className="warn";nw.textContent=note.join(" ");box.parentNode.insertBefore(nw,box);}
   box.innerHTML="<span>Tracking since</span><span>"+st.start+"</span><span>Days</span><span>"+st.history.length+"</span>"+
     '<span>Result so far</span><span class="'+(st.equity>1?"pos":st.equity<1?"neg":"")+'">'+pct(st.equity-1)+"</span>"+
     "<span>Last update</span><span>"+last[0]+"</span>";

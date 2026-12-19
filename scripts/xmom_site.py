@@ -101,12 +101,26 @@ def advance(state, closes, turn, list_ms, last_confirmed):
     start = day_ms(state["start"])
     t = day_ms(state["last_day"]) + DAY if state.get("last_day") else start
     w, eq = state["w"], state["equity"]
+    state.pop("incomplete", None)
     while t <= last_confirmed:
+        # A day is closed only when every coin held has its confirmed candle for t and t-1.
+        # Otherwise the record stops at the last complete day and retries on the next run.
+        missing = [c for c in w if c in list_ms and not (t in closes.get(c, {}) and (t - DAY) in closes.get(c, {}))]
+        had_prev = [c for c, cl in closes.items() if (t - DAY) in cl]
+        have_now = [c for c in had_prev if t in closes[c]]
+        if missing or (had_prev and len(have_now) < 0.9 * len(had_prev)):
+            state["incomplete"] = {"day": iso(t), "missing": sorted(missing)[:20],
+                                   "coins_with_candle": len(have_now), "coins_expected": len(had_prev)}
+            break
         # P&L of day t on weights held since the close of day t-1
         pnl = 0.0; rets = {}
         for c, wc in w.items():
             cl = closes.get(c, {})
-            r = cl[t] / cl[t - DAY] - 1 if (t in cl and (t - DAY) in cl) else 0.0
+            if c in list_ms:
+                r = cl[t] / cl[t - DAY] - 1
+            else:  # contract delisted while held: closed at its last known price
+                r = 0.0
+                state.setdefault("notes", []).append(f"{iso(t)}: {c} no longer listed, position closed at last price")
             rets[c] = r; pnl += wc * r
         fund = -(sum(x for x in w.values() if x > 0) * FUND_LONG + sum(-x for x in w.values() if x < 0) * FUND_SHORT)
         eq_new = eq * (1 + pnl + fund)
@@ -133,10 +147,17 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     state = json.loads(STATE.read_text()) if STATE.exists() else \
         {"start": START, "last_day": None, "equity": 1.0, "w": {}, "history": [], "rebalances": []}
-    closes, turn, list_ms = fetch_market()
-    last_confirmed = max(max(v) for v in closes.values() if v)
-    state = advance(state, closes, turn, list_ms, last_confirmed)
-    state["updated_utc"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime())
+    now = time.strftime("%Y-%m-%d %H:%M", time.gmtime())
+    try:
+        closes, turn, list_ms = fetch_market()
+        last_confirmed = max(max(v) for v in closes.values() if v)
+        state = advance(state, closes, turn, list_ms, last_confirmed)
+    except Exception as e:  # keep the last good record, say that this update failed
+        state["last_error"] = {"utc": now, "error": str(e)[:300]}
+        STATE.write_text(json.dumps(state, indent=1))
+        return 1
+    state.pop("last_error", None)
+    state["updated_utc"] = now
     state["rebalances"] = state["rebalances"][-400:]
     STATE.write_text(json.dumps(state, indent=1))
     return 0

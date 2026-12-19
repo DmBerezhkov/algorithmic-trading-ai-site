@@ -19,10 +19,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Rebuild the paper record
-        run: python3 scripts/paper_site.py || true
-      - name: Advance the momentum hypothesis record
-        run: python3 scripts/xmom_site.py || true
+      - name: Rebuild the paper record and advance the hypothesis record
+        id: build
+        run: |
+          rc=0
+          python3 scripts/paper_site.py || rc=1
+          python3 scripts/xmom_site.py || rc=1
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
       - name: Commit if changed
         run: |
           git config user.name "paper-record-bot"
@@ -31,3 +34,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Paper record: update $(date -u +%Y-%m-%d)"
           git pull --rebase origin main && git push
+      - name: Fail visibly if a calculation failed
+        if: steps.build.outputs.rc != '0'
+        run: |
+          echo "A calculation failed; the status file on the site says which. The last good data was kept."
+          exit 1

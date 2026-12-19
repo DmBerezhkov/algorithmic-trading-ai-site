@@ -20,7 +20,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Rebuild the market summary
-        run: python3 scripts/market_site.py || true
+        id: build
+        run: |
+          rc=0
+          python3 scripts/market_site.py || rc=1
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
       - name: Commit if changed
         run: |
           git config user.name "site-data-bot"
@@ -29,3 +33,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Market summary: update $(date -u +%Y-%m-%d\ %H:%M)"
           git pull --rebase origin main && git push
+      - name: Fail visibly if a calculation failed
+        if: steps.build.outputs.rc != '0'
+        run: |
+          echo "A calculation failed; the status file on the site says which. The last good data was kept."
+          exit 1
