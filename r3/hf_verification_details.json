@@ -1,0 +1,42 @@
+{
+ "futures_1d": {
+  "common_coins": 267,
+  "matched_days": 278520,
+  "days_with_any_difference": 0,
+  "days_diff_gt_0.1pct": 0,
+  "max_rel_diff": 0.0,
+  "worst": [],
+  "hf_days_missing_in_okx_within_okx_range": 0,
+  "okx_days_missing_in_hf_within_hf_range": 0,
+  "examples_missing_in_hf": [],
+  "examples_missing_in_okx": [],
+  "hf_last_date": "2026-12-12",
+  "okx_last_date": "2026-12-18"
+ },
+ "spot_1d": {
+  "common_coins": 153,
+  "matched_days": 244197,
+  "days_with_any_difference": 0,
+  "days_diff_gt_0.1pct": 0,
+  "max_rel_diff": 0.0,
+  "worst": [],
+  "hf_days_missing_in_okx_within_okx_range": 0,
+  "okx_days_missing_in_hf_within_hf_range": 0,
+  "examples_missing_in_hf": [],
+  "examples_missing_in_okx": [],
+  "hf_last_date": "2026-12-12",
+  "okx_last_date": "2026-12-18"
+ },
+ "funding": {
+  "hf_range": [
+   "2026-04-13 08:00:00+00:00",
+   "2026-07-28 00:00:00+00:00"
+  ],
+  "okx_archive_end": "2025-09-07 22:00:00+00:00",
+  "okx_api_range": [
+   "2026-09-15 08:00:00+00:00",
+   "2026-12-19 20:00:00+00:00"
+  ],
+  "common_settlements": 0
+ }
+}
