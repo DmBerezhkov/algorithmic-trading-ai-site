@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/paper_registrar.py", "scripts/paper_site.py", ".github/workflows/paper-record.yml"]
+    paths: ["scripts/paper_registrar.py", "scripts/paper_site.py", "scripts/xmom_site.py", ".github/workflows/paper-record.yml"]
 permissions:
   contents: write
 concurrency: site-data
@@ -21,6 +21,8 @@ jobs:
           python-version: "3.12"
       - name: Rebuild the paper record
         run: python3 scripts/paper_site.py || true
+      - name: Advance the momentum hypothesis record
+        run: python3 scripts/xmom_site.py || true
       - name: Commit if changed
         run: |
           git config user.name "paper-record-bot"
