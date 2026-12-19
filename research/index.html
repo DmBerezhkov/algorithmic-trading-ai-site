@@ -100,6 +100,7 @@ nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!importan
 <tr><td>1-hour channel breakout (55 bars), stop 2×ATR, long and short</td><td class="n">2 166 trades<br>+0.07R / trade, PF 1.09</td><td>About zero with doubled costs; without NEAR and SUI 2025 is negative; does not generalise to 27 coins</td><td class="fail">Not robust</td></tr>
 <tr><td>21 pre-registered daily strategies on the whole market: channel trend, momentum portfolios, BTC-regime leaders, short-term reversal (<a href="#search-2026-12">details</a>)</td><td class="n">Best: 20-day breakout, 992 trades, +0.29R / trade, p = 0.006</td><td>All profit in 2024; 2025 and 2026 negative; not significant on 270 coins</td><td class="fail">No strategy passed</td></tr>
 <tr><td>Market-wide momentum, long/short: top and bottom fifth of the 100 most traded perpetuals by 30-day return, rebalanced every 3 days (found after the fact by a second agent, re-implemented here)</td><td class="n">2024–2026: +11 %, +62 %, +74 %</td><td>2021–2023 lost (−35 % in 2022); not significant after 33 variants; 2025–2026 positive across nearby settings</td><td>Hypothesis, <a href="../paper/#xmom">tracked forward</a> from 20 Dec 2026</td></tr>
+<tr><td>15 pre-registered intraday strategies on hourly data: intraday momentum, volatility breakout, time-of-day and weekday seasonality (<a href="#search-2026-12-hourly">details</a>)</td><td class="n">Every variant negative, −0.03 % to −1.4 % per trade or day</td><td>Round-trip costs (~0.2 %) exceed what any rule earned</td><td class="fail">No strategy passed</td></tr>
 <tr><td>5-minute and 15-minute breakout, trend pullback and mean reversion (48 variants)</td><td class="n">−0.07R to −0.49R / trade</td><td>Negative already in the tuning period</td><td class="fail">Rejected</td></tr>
 <tr><td>Trend filter + ADX + RSI pullback (the logic behind many "signal" bots), 5 m to 1 h</td><td class="n">−0.04R to −0.49R / trade</td><td>Negative on every timeframe tested</td><td class="fail">Rejected</td></tr>
 </tbody>
@@ -140,6 +141,35 @@ nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!importan
 <tr><td>L=7 weekly</td><td class="n">-20.0 % a year</td><td class="n">2024: -37 %, 2025: -33 %, 2026: +11 %</td></tr>
 </tbody></table></div>
 <p class="mut">Chosen on 2021–2023 by the pre-registered rule: A N=20 long only, B L=90 long only, C L=30 BTC>SMA50, D L=7 weekly. Portfolio returns are at gross exposure 1 before any risk scaling. Full results, including the 270-coin run, and the code: <a href="data/search-2026-12-U22.json">U22 results</a>, <a href="data/search-2026-12-ALL.json">all coins</a>, <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/tree/main/scripts/research">engine and runner</a>.</p>
+</section>
+
+<section class="card" id="search-2026-12-hourly">
+<h2>December 2026, round 2: 15 intraday strategies on hourly data</h2>
+<p>Second <a href="protocol-2026-12-hourly.md">protocol</a>, again committed before the data was downloaded: hourly candles of the same 63 coins from 2021, three families, 15 variants, the same strict costs (0.05 % fee and 0.05 % slippage per side), tuning on 2021–2023 and one look at 2024–2026.</p>
+<p><b>Result: no strategy passed, and none came close.</b> Every variant lost money out of sample, most of them heavily. Intraday moves on hourly bars are real, but a round trip costs about 0.2 % of the position, and that is more than any of these rules earned per trade. Before costs the best variants earned about 0.1–0.2 % per trade (the 1-hour intraday momentum and the widest volatility breakout); after costs nothing was left. This is the reason we warn against tight stops and frequent trading in the <a href="../guides/break-even-win-rate/">guides</a>.</p>
+<div class="tw"><table>
+<thead><tr><th>Variant (63 coins)</th><th>Trades / days, 2024–2026</th><th>Average after costs</th><th>Positive years</th></tr></thead>
+<tbody>
+<tr><th colspan="4">E. Intraday momentum (per coin, closed at 00:00 UTC)</th></tr>
+<tr><td>H=6 long+short</td><td class="n">67,764</td><td class="n">-0.22 % per trade</td><td class="n">0 of 3</td></tr>
+<tr><td>H=6 long only</td><td class="n">33,927</td><td class="n">-0.27 % per trade</td><td class="n">0 of 3</td></tr>
+<tr><td>H=12 long+short</td><td class="n">67,909</td><td class="n">-0.11 % per trade</td><td class="n">1 of 3</td></tr>
+<tr><td>H=12 long only</td><td class="n">33,569</td><td class="n">-0.12 % per trade</td><td class="n">0 of 3</td></tr>
+<tr><td>H=18 long+short</td><td class="n">67,968</td><td class="n">-0.12 % per trade</td><td class="n">0 of 3</td></tr>
+<tr><td>H=18 long only</td><td class="n">32,120</td><td class="n">-0.09 % per trade</td><td class="n">1 of 3</td></tr>
+<tr><th colspan="4">F. Volatility breakout (per coin, closed at 00:00 UTC)</th></tr>
+<tr><td>k=0.3 long only</td><td class="n">40,221</td><td class="n">-0.21 % per trade</td><td class="n">0 of 3</td></tr>
+<tr><td>k=0.3 long+short</td><td class="n">63,933</td><td class="n">-0.32 % per trade</td><td class="n">0 of 3</td></tr>
+<tr><td>k=0.5 long only</td><td class="n">27,238</td><td class="n">-0.15 % per trade</td><td class="n">0 of 3</td></tr>
+<tr><td>k=0.5 long+short</td><td class="n">50,599</td><td class="n">-0.27 % per trade</td><td class="n">0 of 3</td></tr>
+<tr><td>k=0.8 long only</td><td class="n">15,060</td><td class="n">-0.03 % per trade</td><td class="n">0 of 3</td></tr>
+<tr><td>k=0.8 long+short</td><td class="n">30,630</td><td class="n">-0.26 % per trade</td><td class="n">0 of 3</td></tr>
+<tr><th colspan="4">G. Time-of-day and weekday seasonality (basket of all coins)</th></tr>
+<tr><td>top-4 hours long <span class="mut">(hours long [4, 5, 7, 23])</span></td><td class="n">1,084</td><td class="n">-0.57 % per day</td><td class="n">0 of 3</td></tr>
+<tr><td>top-4 long / bottom-4 short <span class="mut">(hours long [4, 5, 7, 23], short [9, 14, 17, 19])</span></td><td class="n">1,084</td><td class="n">-1.39 % per day</td><td class="n">0 of 3</td></tr>
+<tr><td>best 2 weekdays long <span class="mut">(weekdays long [1, 5] (0=Mon))</span></td><td class="n">1,084</td><td class="n">-0.10 % per day</td><td class="n">0 of 3</td></tr>
+</tbody></table></div>
+<p class="mut">Chosen on 2021–2023 by the pre-registered rule: E H=18 long only, F k=0.8 long only, G best 2 weekdays long; none significant (Holm, 5 %). Full results: <a href="data/search-2026-12-hourly-U22.json">JSON</a>; code: <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/blob/main/scripts/research/hourly.py">hourly.py</a>.</p>
 </section>
 
 <section class="card" id="curves">
