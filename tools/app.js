@@ -122,7 +122,10 @@
     localStorage.setItem(RISK_KEY, JSON.stringify({ balance: input.balance, riskPct: input.riskPct, feePct: input.feePct, slippagePct: input.slippagePct }));
     var box = $("#riskResult"), peek = $("#riskPeek");
     peek.hidden = true;
-    if (!input.entry || !input.stop) { box.innerHTML = '<p class="muted">' + esc(t("risk.enter")) + "</p>"; return; }
+    // No prices yet: show a worked example with the visitor's own balance, risk and
+    // costs, clearly labelled, instead of an empty card.
+    var example = !input.entry || !input.stop;
+    if (example) input = Object.assign({}, input, { entry: "100", stop: "95", take: "110" });
     var p = C.buildPositionPlan(input);
     if (!p.ok) { box.innerHTML = '<ul class="error">' + p.errors.map(function (e) { return "<li>" + esc(tm(e)) + "</li>"; }).join("") + "</ul>"; return; }
     var rows = [
@@ -142,8 +145,9 @@
       '<div class="ticket-k">' + esc(t("res.size")) + '</div>' +
       '<div class="ticket-v">' + fmt(p.size, 6) + ' <span>' + esc(t("res.coins")) + '</span></div>' +
       '<div class="ticket-sub">' + esc(t("res.notional")) + ': ' + fmt(p.notional) + ' USDT</div></div>';
+    if (example) head = '<p class="example-note">' + esc(t("risk.example")) + '</p>' + head;
     peek.innerHTML = '<span>' + esc(t("res.size")) + '</span><b>' + fmt(p.size, 6) + ' ' + esc(t("res.coins")) + '</b>';
-    peek.hidden = false;
+    peek.hidden = example;
     box.innerHTML = head + '<table class="kv">' + rows.map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
       (p.warnings.length ? '<ul class="warn">' + p.warnings.map(function (w) { return "<li>" + esc(tm(w)) + "</li>"; }).join("") + "</ul>" : "");
   }

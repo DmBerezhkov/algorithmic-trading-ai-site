@@ -146,3 +146,4 @@ footer p { margin: 10px 0 0; }
 .support-btn:hover, .support-btn:focus-visible { background: var(--heart); color: var(--panel); }
 .foot-nav a[href$="#support"], .site-nav a[href$="#support"] { color: var(--heart); }
 @media (max-width: 560px) { .support-card { flex-direction: column; align-items: stretch; } .support-btn { justify-content: center; } }
+.example-note { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--raise); color: var(--muted); font-size: 13px; }
