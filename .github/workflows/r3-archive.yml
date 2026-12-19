@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [research-data]
-    paths: [".github/workflows/r3-archive.yml", "r3/fetch_archive_r3.py"]
+    paths: [".github/workflows/r3-archive.yml", "r3/fetch_archive_r3.py", "r3/fetch_hf_r3.py"]
 permissions:
   contents: write
 concurrency: research-archive-r3
@@ -20,8 +20,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Download archives
-        run: python3 r3/fetch_archive_r3.py /tmp/r3
+      - name: Download Hugging Face parts (step 2; Binance already in data/r3)
+        run: |
+          mkdir -p /tmp/r3 && pip install --quiet pandas pyarrow
+          python3 r3/fetch_hf_r3.py data/r3/hf_listing.json /tmp/r3 2>&1 | tee /tmp/r3/hf_log.txt || true
       - name: Commit to research-data (data/r3 only)
         run: |
           git config user.name "research-data-bot"
