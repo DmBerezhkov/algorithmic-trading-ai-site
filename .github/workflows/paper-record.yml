@@ -1,0 +1,29 @@
+name: Paper record
+# Rebuilds paper/data/ once a day from OKX public candles. No keys, no orders.
+on:
+  schedule:
+    - cron: "25 1 * * *"   # 01:25 UTC, after the daily candle is confirmed
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/paper_registrar.py", "scripts/paper_site.py", ".github/workflows/paper-record.yml"]
+permissions:
+  contents: write
+concurrency: paper-record
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the paper record
+        run: python3 scripts/paper_site.py || true
+      - name: Commit if changed
+        run: |
+          git config user.name "paper-record-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add paper/data
+          git diff --cached --quiet || (git commit -m "Paper record: update $(date -u +%Y-%m-%d)" && git push)

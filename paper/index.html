@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live paper record of two crypto strategy candidates — Algorithmic Trading AI</title>
+<meta name="description" content="Hypothetical trades of two strategy candidates, recorded every day since 19 Dec 2026 on public OKX data with fees and slippage. No orders, no keys, results published as they come, losses included.">
+<link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/paper/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Algorithmic Trading AI">
+<meta property="og:title" content="Live paper record of two crypto strategy candidates">
+<meta property="og:description" content="Every hypothetical trade since 19 Dec 2026, with costs, updated daily. Losses included.">
+<meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/paper/">
+<meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#141a22;--mut:#556070;--bd:#dce1e8;--ac:#0b62c4;--ban:#fff4d6;--bt:#5c4300;--pos:#0f7a3d;--neg:#b42318;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161c24;--tx:#e6ebf2;--mut:#9aa6b4;--bd:#2a3340;--ac:#5aa2ff;--ban:#3a2f0b;--bt:#f2d98a;--pos:#3fbf75;--neg:#ff7b72;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);text-decoration:none}nav a[aria-current]{color:var(--tx);font-weight:600}
+h1{font-size:28px;line-height:1.2;margin:0}h2{font-size:19px;margin:0 0 8px}p{margin:0 0 10px}
+.lead{font-size:17px;color:var(--mut)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--ban);color:var(--bt);border:1px solid var(--bt)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.mut{color:var(--mut);font-size:14px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mut);font-weight:600;white-space:nowrap}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pass{color:var(--pos);font-weight:600}.fail{color:var(--neg);font-weight:600}.wait{color:var(--bt);font-weight:600}
+footer{color:var(--mut);font-size:13px}
+.nav-sup{margin-inline-start:auto;font-weight:600}@media (max-width:560px){.nav-sup{margin-inline-start:0}}
+.support{border:2px solid var(--ac)}.support a{color:var(--ac);font-weight:600}
+:root{--heart:#c2410c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--heart:#ff8f6b}}:root[data-theme="dark"]{--heart:#ff8f6b}
+nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!important}
+.ch{margin:18px 0 0}.ch figcaption{font-size:15px;margin:0 0 6px}
+.ch .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:2px 0 4px}.ch .lg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+.ch .plot{position:relative}.ch svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.ch svg text{fill:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.ch .tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 9px;font-size:13px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.15);white-space:nowrap;display:none;font-variant-numeric:tabular-nums}
+.ch .tip b{font-weight:600}
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme:dark){:root{--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.kv{display:grid;grid-template-columns:auto auto;gap:4px 16px;font-variant-numeric:tabular-nums;margin:8px 0}
+.kv span:nth-child(odd){color:var(--mut)}
+.bar{height:8px;border-radius:99px;background:var(--bd);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.pending{border-inline-start:4px solid var(--ac)}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">Overview</a><a href="../tools/">Free tools</a><a href="../guides/">Guides</a><a href="../research/">Research log</a><a href="./" aria-current="page">Paper record</a><a class="nav-sup" href="../#support">Support the project</a></nav>
+<header>
+<h1>Live paper record</h1>
+<p class="lead">The two candidates that came closest in our <a href="../research/">research</a> are now tracked forward in time, on prices nobody has seen yet. Every hypothetical trade is listed here with fees and slippage, whether it wins or loses.</p>
+<p class="mut" id="updated">Loading the latest record…</p>
+</header>
+
+<section class="card pending" id="pending" hidden>
+<h2>The record has just started</h2>
+<p>Tracking began on 19 December 2026 at 00:00 UTC. The page is rebuilt every day at about 01:25 UTC from public OKX candles; the first trades will appear here after the first update.</p>
+</section>
+
+<div class="stats" id="stats"></div>
+
+<section class="card" id="curveCard" hidden>
+<h2>Running total in R</h2>
+<p class="mut">Each line adds up the result of every closed trade, after costs, in the order the trades closed.</p>
+<figure class="ch" data-chart="paper"></figure>
+</section>
+
+<section class="card" id="tradesCard" hidden>
+<h2>Latest closed trades</h2>
+<div class="tw"><table id="trades"><thead><tr><th>Strategy</th><th>Coin</th><th>Side</th><th>Entry (UTC)</th><th>Exit (UTC)</th><th>Result</th><th>Exit</th></tr></thead><tbody></tbody></table></div>
+<p class="mut"><a href="data/trades.csv" download>Download every trade (CSV)</a></p>
+</section>
+
+<section class="card">
+<h2>How the record works</h2>
+<ul>
+<li><b>ROT14</b>: once a day, buy the coin with the best 14-day return among BTC, ETH, SOL, SUI, NEAR and AVAX, only when it is positive and BTC is above its 50-day average; hold at least 7 days; stop at 2 × ATR. Long only, one position.</li>
+<li><b>BRK55</b>: on each coin, enter when the hourly close breaks the previous 55-hour high (long) or low (short); stop at 2 × ATR; exit after 96 hours at the latest.</li>
+<li>Costs: taker fee 0.05 % and slippage 0.02 % per side; ROT14 also pays an estimate of funding. Results are in R, the amount risked per trade.</li>
+<li>Nothing is sent to an exchange: no orders, no API keys, only public candles. The same program runs on our server; its source is <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/blob/main/scripts/paper_registrar.py">published here</a>.</li>
+<li>With fewer than 30 trades no conclusion is drawn. A candidate passes only after 180 trades, six months of stable results and a drawdown of 5 % or less.</li>
+</ul>
+</section>
+
+<section class="card support">
+<h2>Keep the record running</h2>
+<p>The record, the server and the data are paid for by voluntary donations. <a href="../#support">Support the project</a>.</p>
+</section>
+<p class="mut">Hypothetical results, not investment advice. Paper trades do not include every real-world cost and do not predict future results. Trading crypto derivatives involves a high risk of loss.</p>
+<footer>© Algorithmic Trading AI.</footer>
+</main>
+<script>
+(function(){
+var DATA=window.PAPER_CHARTS||{};
+var COLORS=["var(--s1)","var(--s2)","var(--s3)"];
+function ns(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+function ts(d){return Date.parse(d+"T00:00:00Z");}
+function fmtR(v){return (v>0?"+":"")+v.toFixed(1)+"R";}
+function niceStep(range,n){var raw=range/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p;}
+function valueAt(pts,t){var v=null;for(var i=0;i<pts.length;i++){if(pts[i][2]<=t)v=pts[i][1];else break;}return v;}
+function draw(fig){
+  var c=DATA[fig.dataset.chart];if(!c)return;
+  var old=fig.querySelector(".body");if(old)old.remove();
+  var body=document.createElement("div");body.className="body";fig.appendChild(body);
+  c.series.forEach(function(s){s.pts.forEach(function(p){p[2]=ts(p[0]);});});
+  if(c.series.length>1){var lg=document.createElement("div");lg.className="lg";
+    c.series.forEach(function(s,i){var sp=document.createElement("span");sp.innerHTML='<i style="background:'+COLORS[i]+'"></i>'+s.name;lg.appendChild(sp);});body.appendChild(lg);}
+  var plot=document.createElement("div");plot.className="plot";body.appendChild(plot);
+  var W=Math.max(300,plot.clientWidth||body.clientWidth||600),H=W<500?220:260,ml=44,mr=12,mt=10,mb=24;
+  var t0=Infinity,t1=-Infinity,v0=0,v1=0;
+  c.series.forEach(function(s){s.pts.forEach(function(p){t0=Math.min(t0,p[2]);t1=Math.max(t1,p[2]);v0=Math.min(v0,p[1]);v1=Math.max(v1,p[1]);});});
+  var step=niceStep(v1-v0||1,4);v0=Math.floor(v0/step)*step;v1=Math.ceil(v1/step)*step;
+  var x=function(t){return ml+(t-t0)/(t1-t0)*(W-ml-mr);},y=function(v){return mt+(v1-v)/(v1-v0)*(H-mt-mb);};
+  var svg=ns("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":c.title});
+  for(var v=v0;v<=v1+1e-9;v+=step){svg.appendChild(ns("line",{x1:ml,x2:W-mr,y1:y(v),y2:y(v),stroke:"var(--bd)","stroke-width":v===0?1.5:1}));
+    var tx=ns("text",{x:ml-6,y:y(v)+4,"text-anchor":"end"});tx.textContent=(v>0?"+":"")+Math.round(v)+"R";svg.appendChild(tx);}
+  var y0=new Date(t0).getUTCFullYear(),y1=new Date(t1).getUTCFullYear();
+  for(var yr=y0;yr<=y1+1;yr++){var tt=Date.UTC(yr,0,1);if(tt<t0||tt>t1)continue;
+    svg.appendChild(ns("line",{x1:x(tt),x2:x(tt),y1:H-mb,y2:H-mb+4,stroke:"var(--mut)"}));
+    var lb=ns("text",{x:x(tt),y:H-6,"text-anchor":"middle"});lb.textContent=yr;svg.appendChild(lb);}
+  c.series.forEach(function(s,i){var d="";s.pts.forEach(function(p,k){d+=(k?"L":"M")+x(p[2]).toFixed(1)+" "+y(p[1]).toFixed(1);});
+    svg.appendChild(ns("path",{d:d,fill:"none",stroke:COLORS[i],"stroke-width":2,"stroke-linejoin":"round"}));});
+  var cross=ns("line",{y1:mt,y2:H-mb,stroke:"var(--mut)","stroke-dasharray":"3 3",visibility:"hidden"});svg.appendChild(cross);
+  var dots=c.series.map(function(s,i){var d=ns("circle",{r:4,fill:COLORS[i],stroke:"var(--card)","stroke-width":2,visibility:"hidden"});svg.appendChild(d);return d;});
+  plot.appendChild(svg);
+  var tip=document.createElement("div");tip.className="tip";plot.appendChild(tip);
+  function move(ev){var r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;
+    var t=t0+(Math.min(Math.max(px,ml),W-mr)-ml)/(W-ml-mr)*(t1-t0);
+    cross.setAttribute("x1",x(t));cross.setAttribute("x2",x(t));cross.setAttribute("visibility","visible");
+    var html='<b>'+new Date(t).toISOString().slice(0,10)+'</b>';
+    c.series.forEach(function(s,i){var v=valueAt(s.pts,t);if(v===null){dots[i].setAttribute("visibility","hidden");return;}
+      dots[i].setAttribute("cx",x(t));dots[i].setAttribute("cy",y(v));dots[i].setAttribute("visibility","visible");
+      html+='<br><span style="color:'+COLORS[i]+'">●</span> '+(c.series.length>1?s.name+': ':'')+fmtR(v);});
+    tip.innerHTML=html;tip.style.display="block";
+    var left=(x(t)*r.width/W)+12;if(left+tip.offsetWidth>r.width)left=x(t)*r.width/W-tip.offsetWidth-12;tip.style.left=Math.max(0,left)+"px";}
+  function leave(){cross.setAttribute("visibility","hidden");dots.forEach(function(d){d.setAttribute("visibility","hidden");});tip.style.display="none";}
+  svg.addEventListener("pointermove",move);svg.addEventListener("pointerdown",move);svg.addEventListener("pointerleave",leave);
+}
+window.drawCharts=function(){DATA=window.PAPER_CHARTS;var figs=[].slice.call(document.querySelectorAll(".ch"));figs.forEach(draw);};var figs=[];
+var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){window.drawCharts();},150);});
+})();
+</script>
+<script>
+(function(){
+var NAMES={ROT14:"ROT14 · daily rotation",BRK55:"BRK55 · 1-hour breakout"};
+function sgn(v,d){return (v>0?"+":"")+v.toFixed(d);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});}
+function parseCsv(t){var L=t.trim().split(/\r?\n/),h=L.shift().split(",");return L.filter(Boolean).map(function(l){var v=l.split(","),o={};h.forEach(function(k,i){o[k]=v[i];});o.R=parseFloat(o.R);return o;});}
+Promise.all([fetch("data/state.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}),
+             fetch("data/trades.csv",{cache:"no-store"}).then(function(r){return r.ok?r.text():"";})]).catch(function(){return [null,""];}).then(function(res){
+  var st=res[0],trades=res[1]?parseCsv(res[1]):[];
+  var up=document.getElementById("updated");
+  if(!st){up.textContent="Record started 19 Dec 2026 00:00 UTC.";document.getElementById("pending").hidden=false;return;}
+  up.textContent="Record since "+st.paper_start_utc+" UTC · last update "+st.updated_utc+" UTC"+(st.data_gaps&&st.data_gaps.length?" · data gaps: "+st.data_gaps.join(", "):"");
+  if(!trades.length)document.getElementById("pending").hidden=false;
+  var box=document.getElementById("stats");
+  ["ROT14","BRK55"].forEach(function(k){var s=st[k]||{trades:0},n=s.trades||0;
+    var h='<section class="card"><h2>'+NAMES[k]+'</h2><div class="kv">'+
+      '<span>Closed trades</span><span>'+n+'</span>'+
+      '<span>Total</span><span class="'+(s.sum_R>0?"pos":s.sum_R<0?"neg":"")+'">'+(n?sgn(s.sum_R,2)+"R":"—")+'</span>'+
+      '<span>Average per trade</span><span>'+(n?sgn(s.avg_R,3)+"R":"—")+'</span>'+
+      '<span>Winning trades</span><span>'+(n?s.win_pct+" %":"—")+'</span>'+
+      '<span>Profit factor</span><span>'+(n&&s.pf!==null?s.pf:"—")+'</span></div>'+
+      '<div class="bar" role="img" aria-label="'+n+' of 180 trades"><i style="width:'+Math.min(100,n/180*100)+'%"></i></div>'+
+      '<p class="mut">'+n+' of 180 trades needed to judge. '+(n<30?"Too few trades for any conclusion.":"Still a candidate, not a proven strategy.")+'</p></section>';
+    box.insertAdjacentHTML("beforeend",h);});
+  if(trades.length){
+    var series=["ROT14","BRK55"].map(function(k){var t=trades.filter(function(x){return x.strategy===k;}).sort(function(a,b){return a.exit_utc<b.exit_utc?-1:1;});
+      var c=0,pts=[[st.paper_start_utc.slice(0,10),0]];t.forEach(function(x){c+=x.R;pts.push([x.exit_utc.slice(0,10),Math.round(c*100)/100]);});return {name:NAMES[k],pts:pts};});
+    window.PAPER_CHARTS={paper:{title:"Running total in R",series:series}};
+    document.getElementById("curveCard").hidden=false;window.drawCharts();
+    var tb=document.querySelector("#trades tbody");
+    trades.slice().sort(function(a,b){return a.exit_utc<b.exit_utc?1:-1;}).slice(0,25).forEach(function(x){
+      tb.insertAdjacentHTML("beforeend","<tr><td>"+esc(x.strategy)+"</td><td>"+esc(x.asset)+"</td><td>"+esc(x.side)+"</td><td>"+esc(x.entry_utc)+"</td><td>"+esc(x.exit_utc)+'</td><td class="'+(x.R>0?"pos":"neg")+'">'+sgn(x.R,2)+"R</td><td>"+esc(x.reason)+"</td></tr>");});
+    document.getElementById("tradesCard").hidden=false;}
+});
+})();
+</script>
+</body>
+</html>
