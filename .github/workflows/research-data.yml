@@ -1,0 +1,37 @@
+name: Research data
+# Downloads OKX public candles for strategy research into the research-data branch.
+# Never touches main or the published site. No keys.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_research_data.py", ".github/workflows/research-data.yml"]
+permissions:
+  contents: write
+concurrency: research-data
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download daily candles
+        run: python3 scripts/fetch_research_data.py /tmp/data 1Dutc
+      - name: Commit to research-data
+        run: |
+          git config user.name "research-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin research-data || true
+          if git rev-parse --verify origin/research-data >/dev/null 2>&1; then
+            git checkout -B research-data origin/research-data
+          else
+            git checkout --orphan research-data && git rm -rf --quiet . && git clean -fdq
+          fi
+          mkdir -p data && cp -r /tmp/data/. data/
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Research data: daily candles $(date -u +%Y-%m-%d)"
+          git push origin research-data
