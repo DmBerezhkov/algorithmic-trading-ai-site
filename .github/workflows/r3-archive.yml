@@ -1,0 +1,33 @@
+name: Research archive R3
+# Downloads public archives (Hugging Face listing, Binance USDT-M funding and daily candles) for strategy research.
+# Runs only on the research-data branch, writes only to data/r3/. Never touches main, the site or any server. No keys.
+on:
+  workflow_dispatch:
+  push:
+    branches: [research-data]
+    paths: [".github/workflows/r3-archive.yml", "r3/fetch_archive_r3.py"]
+permissions:
+  contents: write
+concurrency: research-archive-r3
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download archives
+        run: python3 r3/fetch_archive_r3.py /tmp/r3
+      - name: Commit to research-data (data/r3 only)
+        run: |
+          git config user.name "research-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p data/r3 && cp -r /tmp/r3/. data/r3/
+          git add data/r3
+          git diff --cached --quiet && exit 0
+          git commit -m "Research data: R3 archives $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull --rebase origin research-data && git push origin research-data && break; sleep 20; done
