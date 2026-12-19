@@ -223,6 +223,7 @@
         '<button class="link danger" data-del="' + esc(x.id) + '">' + esc(t("row.delete")) + "</button></td></tr>";
     }).join("");
     $("#emptyJournal").hidden = trades.length > 0;
+    $("#tradesTable").hidden = !trades.length;
   }
 
   $("#tradesTable").addEventListener("click", function (ev) {
@@ -288,11 +289,16 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });
 
-  $("#loadDemo").addEventListener("click", function () {
+  function loadDemo() {
     trades = trades.filter(function (x) { return !x.demo; }).concat(C.demoTrades());
     saveTrades(trades);
     renderAll();
-  });
+  }
+  $("#loadDemo").addEventListener("click", loadDemo);
+  // Buttons in the empty journal / empty statistics blocks.
+  $all(".js-demo").forEach(function (b) { b.addEventListener("click", loadDemo); });
+  $all(".js-import").forEach(function (b) { b.addEventListener("click", function () { $("#importFile").click(); }); });
+  $all(".js-tojournal").forEach(function (b) { b.addEventListener("click", function () { showTab("journal"); window.scrollTo(0, 0); }); });
   $("#clearDemo").addEventListener("click", function () {
     trades = trades.filter(function (x) { return !x.demo; });
     saveTrades(trades);
@@ -344,6 +350,8 @@
     est.textContent = s.feesEstimatedCount ? t("stats.feesNote", { n: s.feesEstimatedCount, total: s.n, costs: costsLabel() }) : "";
     $("#verdict").className = "card verdict " + v.level;
     $("#verdict").textContent = t("v." + v.level, v.params);
+    $("#statsEmpty").hidden = s.n > 0;
+    $("#statsBody").hidden = !s.n;
     if (!s.n) {
       $("#kpis").innerHTML = "";
       ["#equity", "#byYear", "#byMonth", "#bySetup", "#bySymbol"].forEach(function (id) { $(id).innerHTML = '<p class="muted">' + esc(t("stats.noData")) + "</p>"; });

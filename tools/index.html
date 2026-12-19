@@ -13,7 +13,8 @@
   <meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/tools/">
   <meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#121a25">
+  <meta name="theme-color" content="#1a2433" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -116,7 +117,14 @@
           </tr></thead>
           <tbody></tbody>
         </table>
-        <p id="emptyJournal" class="muted" data-i18n="journal.empty"></p>
+      </div>
+      <div id="emptyJournal" class="empty">
+        <h2 data-i18n="journal.empty"></h2>
+        <p data-i18n="empty.journal"></p>
+        <div class="actions">
+          <button type="button" class="js-demo" data-i18n="tb.demo"></button>
+          <button type="button" class="secondary js-import" data-i18n="tb.import"></button>
+        </div>
       </div>
     </section>
 
@@ -126,6 +134,15 @@
       <p class="muted" data-i18n="stats.intro"></p>
       <div id="statsDemoNote" class="banner demo" hidden data-i18n="stats.demoNote"></div>
       <div id="statsFeesNote" class="banner est" hidden></div>
+      <div id="statsEmpty" class="empty" hidden>
+        <h2 data-i18n="journal.empty"></h2>
+        <p data-i18n="empty.stats"></p>
+        <div class="actions">
+          <button type="button" class="js-demo" data-i18n="tb.demo"></button>
+          <button type="button" class="secondary js-tojournal" data-i18n="empty.toJournal"></button>
+        </div>
+      </div>
+      <div id="statsBody">
       <div id="verdict" class="card verdict"></div>
       <div id="kpis" class="kpis"></div>
       <div class="card"><h2 data-i18n="stats.equity"></h2><div id="equity"></div></div>
@@ -134,6 +151,7 @@
         <div class="card"><h2 data-i18n="stats.byMonth"></h2><div id="byMonth"></div></div>
         <div class="card"><h2 data-i18n="stats.bySetup"></h2><div id="bySetup"></div></div>
         <div class="card"><h2 data-i18n="stats.bySymbol"></h2><div id="bySymbol"></div></div>
+      </div>
       </div>
     </section>
   </main>
