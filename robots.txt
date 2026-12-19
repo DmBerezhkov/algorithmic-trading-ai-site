@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dmberezhkov.github.io/algorithmic-trading-ai-site/sitemap.xml
