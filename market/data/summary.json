@@ -1,12 +1,12 @@
 {
- "updated_utc": "2026-12-19 15:42",
+ "updated_utc": "2026-12-19 15:44",
  "source": "OKX public API",
  "cost_per_side_pct": 0.08,
  "coins": [
   {
    "coin": "BTC",
-   "price": 47345.5,
-   "change24h_pct": 5.47,
+   "price": 47368.4,
+   "change24h_pct": 5.45,
    "atr14_pct": 6.83,
    "stop2atr_pct": 13.65,
    "costs_share_pct": 1.2,
@@ -21,8 +21,8 @@
   },
   {
    "coin": "ETH",
-   "price": 1563.38,
-   "change24h_pct": 6.13,
+   "price": 1563.53,
+   "change24h_pct": 6.11,
    "atr14_pct": 7.02,
    "stop2atr_pct": 14.05,
    "costs_share_pct": 1.1,
@@ -30,15 +30,15 @@
    "stop2atr1h_pct": 2.33,
    "costs_share_1h_pct": 6.9,
    "vol30_pct": 79.7,
-   "funding_pct": 0.007,
+   "funding_pct": 0.0069,
    "funding_interval_h": 8.0,
-   "funding_annual_pct": 7.6,
+   "funding_annual_pct": 7.5,
    "last_daily_close_utc": "2026-12-18"
   },
   {
    "coin": "SOL",
    "price": 60.35,
-   "change24h_pct": 8.13,
+   "change24h_pct": 8.12,
    "atr14_pct": 7.27,
    "stop2atr_pct": 14.54,
    "costs_share_pct": 1.1,
@@ -46,7 +46,7 @@
    "stop2atr1h_pct": 2.13,
    "costs_share_1h_pct": 7.5,
    "vol30_pct": 83.8,
-   "funding_pct": 0.0049,
+   "funding_pct": 0.0048,
    "funding_interval_h": 8.0,
    "funding_annual_pct": 5.3,
    "last_daily_close_utc": "2026-12-18"
@@ -54,7 +54,7 @@
   {
    "coin": "XRP",
    "price": 0.7976,
-   "change24h_pct": 5.18,
+   "change24h_pct": 5.1,
    "atr14_pct": 6.35,
    "stop2atr_pct": 12.7,
    "costs_share_pct": 1.3,
@@ -69,8 +69,8 @@
   },
   {
    "coin": "BNB",
-   "price": 456.17,
-   "change24h_pct": 4.18,
+   "price": 456.27,
+   "change24h_pct": 4.1,
    "atr14_pct": 5.83,
    "stop2atr_pct": 11.66,
    "costs_share_pct": 1.4,
@@ -85,8 +85,8 @@
   },
   {
    "coin": "DOGE",
-   "price": 0.05018,
-   "change24h_pct": 8.45,
+   "price": 0.05024,
+   "change24h_pct": 8.46,
    "atr14_pct": 7.03,
    "stop2atr_pct": 14.05,
    "costs_share_pct": 1.1,
@@ -102,7 +102,7 @@
   {
    "coin": "ADA",
    "price": 0.1341,
-   "change24h_pct": 4.85,
+   "change24h_pct": 4.77,
    "atr14_pct": 6.67,
    "stop2atr_pct": 13.35,
    "costs_share_pct": 1.2,
@@ -116,9 +116,25 @@
    "last_daily_close_utc": "2026-12-18"
   },
   {
+   "coin": "LTC",
+   "price": 43.0,
+   "change24h_pct": 6.25,
+   "atr14_pct": 6.27,
+   "stop2atr_pct": 12.55,
+   "costs_share_pct": 1.3,
+   "atr1h_pct": 1.132,
+   "stop2atr1h_pct": 2.26,
+   "costs_share_1h_pct": 7.1,
+   "vol30_pct": 85.9,
+   "funding_pct": 0.01,
+   "funding_interval_h": 8.0,
+   "funding_annual_pct": 10.9,
+   "last_daily_close_utc": "2026-12-18"
+  },
+  {
    "coin": "LINK",
-   "price": 7.975,
-   "change24h_pct": 3.56,
+   "price": 7.977,
+   "change24h_pct": 3.6,
    "atr14_pct": 6.69,
    "stop2atr_pct": 13.37,
    "costs_share_pct": 1.2,
@@ -126,15 +142,15 @@
    "stop2atr1h_pct": 2.01,
    "costs_share_1h_pct": 8.0,
    "vol30_pct": 72.7,
-   "funding_pct": 0.008,
+   "funding_pct": 0.0079,
    "funding_interval_h": 8.0,
    "funding_annual_pct": 8.7,
    "last_daily_close_utc": "2026-12-18"
   },
   {
    "coin": "AVAX",
-   "price": 6.137,
-   "change24h_pct": 3.26,
+   "price": 6.14,
+   "change24h_pct": 3.25,
    "atr14_pct": 6.2,
    "stop2atr_pct": 12.41,
    "costs_share_pct": 1.3,
@@ -142,15 +158,15 @@
    "stop2atr1h_pct": 1.51,
    "costs_share_1h_pct": 10.6,
    "vol30_pct": 68.8,
-   "funding_pct": 0.0043,
+   "funding_pct": 0.0041,
    "funding_interval_h": 8.0,
-   "funding_annual_pct": 4.7,
+   "funding_annual_pct": 4.5,
    "last_daily_close_utc": "2026-12-18"
   },
   {
    "coin": "SUI",
-   "price": 0.6024,
-   "change24h_pct": 5.76,
+   "price": 0.6032,
+   "change24h_pct": 5.73,
    "atr14_pct": 7.19,
    "stop2atr_pct": 14.38,
    "costs_share_pct": 1.1,
@@ -165,8 +181,8 @@
   },
   {
    "coin": "NEAR",
-   "price": 2.387,
-   "change24h_pct": 4.42,
+   "price": 2.39,
+   "change24h_pct": 4.46,
    "atr14_pct": 11.06,
    "stop2atr_pct": 22.12,
    "costs_share_pct": 0.7,
@@ -174,13 +190,11 @@
    "stop2atr1h_pct": 2.45,
    "costs_share_1h_pct": 6.5,
    "vol30_pct": 102.3,
-   "funding_pct": 0.0075,
+   "funding_pct": 0.0074,
    "funding_interval_h": 8.0,
-   "funding_annual_pct": 8.2,
+   "funding_annual_pct": 8.1,
    "last_daily_close_utc": "2026-12-18"
   }
  ],
- "errors": [
-  "TON: market/ticker: 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
- ]
+ "errors": []
 }

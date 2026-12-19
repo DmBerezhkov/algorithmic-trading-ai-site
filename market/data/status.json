@@ -1,7 +1,5 @@
 {
  "ok": true,
- "utc": "2026-12-19 15:42",
- "errors": [
-  "TON: market/ticker: 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
- ]
+ "utc": "2026-12-19 15:44",
+ "errors": []
 }
