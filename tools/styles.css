@@ -1,7 +1,7 @@
 :root {
   --bg: #1a2433; --panel: #212d3f; --raise: #2a3850; --line: #35455c; --text: #eef2f7; --muted: #a5b2c4;
   --accent: #6aa6ff; --pos: #45cf94; --neg: #ff7f77; --warn: #f5c060; --demo: #a98bff;
-  --glass: rgba(26, 36, 51, .92); --ph: #6d7c91; --demo-tx: #d9cdff; --warn-tx: #fbe3a6; --on-accent: #0b1a33;
+  --glass: rgba(26, 36, 51, .92); --ph: #6d7c91; --demo-tx: #d9cdff; --warn-tx: #fbe3a6; --on-accent: #0b1a33; --heart: #ff8f6b;
   color-scheme: dark;
 }
 /* Phones and computers set to a light appearance get a light page. */
@@ -9,7 +9,7 @@
   :root {
     --bg: #f3f5f9; --panel: #ffffff; --raise: #e8edf5; --line: #d5dce7; --text: #142033; --muted: #586679;
     --accent: #1f6fe0; --pos: #10805a; --neg: #cc3d33; --warn: #9a6400; --demo: #6e4fd8;
-    --glass: rgba(243, 245, 249, .92); --ph: #8e9aab; --demo-tx: #4f35b0; --warn-tx: #6e4800; --on-accent: #fff;
+    --glass: rgba(243, 245, 249, .92); --ph: #8e9aab; --demo-tx: #4f35b0; --warn-tx: #6e4800; --on-accent: #fff; --heart: #c2410c;
     color-scheme: light;
   }
 }
@@ -138,3 +138,11 @@ footer p { margin: 10px 0 0; }
 .empty h2 { font-size: 18px; margin: 0 0 6px; }
 .empty p { color: var(--muted); max-width: 46ch; margin: 0 auto 16px; }
 .empty .actions { justify-content: center; }
+/* Donation card: visible, but never in the way of the calculator. */
+.support-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 28px 0 0; padding: 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); border-inline-start: 4px solid var(--heart); }
+.support-card h2 { font-size: 16px; margin: 0 0 4px; }
+.support-card p { margin: 0; color: var(--muted); max-width: 60ch; }
+.support-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--heart); color: var(--heart); font-weight: 600; text-decoration: none; }
+.support-btn:hover, .support-btn:focus-visible { background: var(--heart); color: var(--panel); }
+.foot-nav a[href$="#support"], .site-nav a[href$="#support"] { color: var(--heart); }
+@media (max-width: 560px) { .support-card { flex-direction: column; align-items: stretch; } .support-btn { justify-content: center; } }

@@ -44,16 +44,23 @@ footer{color:var(--mut);font-size:13px}
 @media (max-width:560px){.sup{grid-template-columns:1fr}}
 nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);text-decoration:none}nav a[aria-current]{color:var(--tx);font-weight:600}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cta a{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--ac);color:var(--ac);text-decoration:none;font-weight:600}.cta a.pri{background:var(--ac);color:#fff}
+.nav-sup{margin-inline-start:auto;font-weight:600}
+.sup-btn{border-color:var(--heart)!important;color:var(--heart)!important}
+.support{border:2px solid var(--ac)}
+.support a{color:var(--ac)}
+@media (max-width:560px){.nav-sup{margin-inline-start:0}}
+:root{--heart:#c2410c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--heart:#ff8f6b}}:root[data-theme="dark"]{--heart:#ff8f6b}
+nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!important}
 </style>
 </head>
 <body>
 <main>
-<nav><a href="./" aria-current="page">Overview</a><a href="tools/">Free tools</a><a href="research/">Research log</a></nav>
+<nav><a href="./" aria-current="page">Overview</a><a href="tools/">Free tools</a><a href="research/">Research log</a><a class="nav-sup" href="#support">Support the project</a></nav>
 <header>
 <span class="badge">Early-stage project · Demo environment only</span>
 <h1>Algorithmic Trading AI</h1>
 <p class="lead">An analytics and algorithmic trading platform under development, built around a risk-first research engine and clearly labelled AI analytics. No real user trading, no custody of funds.</p>
-<div class="cta"><a class="pri" href="tools/">Open the free tools</a><a href="research/">See what we tested</a><a href="#support">Support the project</a></div>
+<div class="cta"><a class="pri" href="tools/">Open the free tools</a><a href="research/">See what we tested</a><a class="sup-btn" href="#support"><span aria-hidden="true">♥</span> Support the project</a></div>
 </header>
 
 <section class="card">
@@ -64,6 +71,21 @@ nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);te
 <div class="row"><b>Research engine</b><span>A daily rotation strategy (long-only, one position) tested only in OKX Demo Trading, with fail-closed risk limits and full audit logging.</span></div>
 <div class="row"><b>Execution for others</b><span>Not offered. A future, optional, user-authorized module is planned and would start in Demo Trading only.</span></div>
 <div class="row"><b>Performance</b><span>Not established. No returns are claimed or implied.</span></div>
+</div>
+</section>
+
+<section class="card support" id="support">
+<h2>Support the project</h2>
+<p>The tools and the research log are free, with no ads, no sign-up and no tracking. The project runs on voluntary donations. If a tool saved you time or a costly mistake, you can help keep it going.</p>
+<div class="sup">
+<img src="assets/usdt-trc20-qr.svg" alt="QR code of the USDT (TRC20) donation address">
+<div>
+<p class="mut" style="margin:0">USDT on the TRON network (TRC20) only</p>
+<div class="addr"><code id="wallet">TEtgFNHxWk7AxHyXz5CAgB5QEBaw6YJHY1</code><button type="button" id="copyWallet">Copy</button></div>
+<p><b>What donations pay for:</b> the server that runs the strategy tests and the live paper record, market data, new free tools and translations.</p>
+<p>Every donation is public on the blockchain. <a href="https://tronscan.org/#/address/TEtgFNHxWk7AxHyXz5CAgB5QEBaw6YJHY1" rel="noopener" target="_blank">See all incoming transfers on Tronscan</a>.</p>
+<p class="mut">Send only USDT via TRC20 to this address: other tokens or networks may be lost permanently. A donation is a gift: it buys no product, access, returns or share in any profit, and it cannot be refunded.</p>
+</div>
 </div>
 </section>
 
@@ -93,18 +115,7 @@ nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);te
 </ul>
 </section>
 
-<section class="card" id="support">
-<h2>Support the project</h2>
-<div class="sup">
-<img src="assets/usdt-trc20-qr.svg" alt="QR code of the USDT (TRC20) donation address">
-<div>
-<p>The tools are free and stay free. If they help you, you can support development with a voluntary donation.</p>
-<p class="mut" style="margin:0">USDT on the TRON network (TRC20) only</p>
-<div class="addr"><code id="wallet">TEtgFNHxWk7AxHyXz5CAgB5QEBaw6YJHY1</code><button type="button" id="copyWallet">Copy</button></div>
-<p class="mut">Send only USDT via TRC20 to this address: other tokens or networks may be lost permanently. A donation is a gift: it buys no product, access, returns or share in any profit, and it cannot be refunded.</p>
-</div>
-</div>
-</section>
+
 
 <section class="card">
 <h2>Disclosures</h2>
