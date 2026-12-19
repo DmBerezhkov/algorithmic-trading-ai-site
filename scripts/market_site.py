@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "market" / "data"
 API = "https://www.okx.com/api/v5/"
-COINS = ["BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "ADA", "TON", "LINK", "AVAX", "SUI", "NEAR"]
+COINS = ["BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "ADA", "LTC", "LINK", "AVAX", "SUI", "NEAR"]
 COST_PER_SIDE = 0.0005 + 0.0003  # taker fee + slippage, as in the free calculator defaults
 
 
