@@ -5,6 +5,7 @@ Public files only, no keys. Writes to OUT_DIR:
   binance_symbols.json       USDT-M futures symbols found in the Binance public archive (incl. delisted)
   binance_funding.csv.gz     symbol,calc_time_ms,interval_h,funding_rate
   binance_klines_1d.csv.gz   symbol,date,open,high,low,close,quote_volume
+  binance_spot_1d.csv.gz     symbol,date,close (spot, for basis)
   log.txt
 Usage: python3 fetch_archive_r3.py OUT_DIR
 """
@@ -24,6 +25,7 @@ def log(*a):
 
 
 def get(url, tries=5):
+    url = urllib.parse.quote(url, safe=":/?&=%")
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "research-client"})
@@ -56,6 +58,13 @@ def hf_listing():
               open(os.path.join(OUT, "hf_listing.json"), "w"), indent=0)
     tot = sum(f.get("size") or 0 for f in files)
     log("hf files", len(files), "total bytes", tot)
+    tops = {}
+    for f in files:
+        p = (f.get("path") or "").split("/")
+        k = "/".join(p[:2]) if len(p) > 2 else p[0]
+        tops.setdefault(k, [0, 0]); tops[k][0] += 1; tops[k][1] += f.get("size") or 0
+    for k, v in sorted(tops.items())[:60]:
+        log("hf dir", k, v[0], v[1])
 
 
 # ---- 2. Binance USDT-M archive ----
@@ -95,9 +104,9 @@ def read_zip_csv(b):
 
 def binance():
     _, pre = s3_list("data/futures/um/monthly/fundingRate/")
-    syms = sorted({p.rstrip("/").split("/")[-1] for p in pre if p.rstrip("/").split("/")[-1].endswith("USDT")})
+    syms = sorted({p.rstrip("/").split("/")[-1] for p in pre if p.rstrip("/").split("/")[-1].endswith("USDT") and p.isascii()})
     _, pre2 = s3_list("data/futures/um/monthly/klines/")
-    syms_k = sorted({p.rstrip("/").split("/")[-1] for p in pre2 if p.rstrip("/").split("/")[-1].endswith("USDT")})
+    syms_k = sorted({p.rstrip("/").split("/")[-1] for p in pre2 if p.rstrip("/").split("/")[-1].endswith("USDT") and p.isascii()})
     json.dump({"funding": syms, "klines": syms_k}, open(os.path.join(OUT, "binance_symbols.json"), "w"))
     log("binance symbols funding", len(syms), "klines", len(syms_k))
 
@@ -132,6 +141,20 @@ def binance():
                         out.append((sym, d, r[1], r[2], r[3], r[4], r[7]))
         return out
 
+    sz = gzip.open(os.path.join(OUT, "binance_spot_1d.csv.gz"), "wt", newline="")
+    sw = csv.writer(sz); sw.writerow(["symbol", "date", "close"])
+
+    def spot(sym):
+        out = []
+        for key in keys_for(f"data/spot/monthly/klines/{sym}/1d/"):
+            b = get(DL + key)
+            if b:
+                for r in read_zip_csv(b):
+                    if len(r) >= 5:
+                        t = int(r[0]); t = t // 1000 if t > 10**14 else t
+                        out.append((sym, time.strftime("%Y-%m-%d", time.gmtime(t / 1000)), r[4]))
+        return out
+
     with ThreadPoolExecutor(16) as ex:
         for i, rows in enumerate(ex.map(fund, syms)):
             fw.writerows(rows)
@@ -141,10 +164,17 @@ def binance():
             kw.writerows(rows)
             if i % 50 == 0:
                 log("klines", i, len(syms_k))
-    fz.close(); kz.close()
+        for i, rows in enumerate(ex.map(spot, syms_k)):
+            sw.writerows(rows)
+            if i % 50 == 0:
+                log("spot", i, len(syms_k))
+    fz.close(); kz.close(); sz.close()
     log("binance done")
 
 
 if __name__ == "__main__":
     hf_listing()
-    binance()
+    try:
+        binance()
+    except Exception as e:  # keep what was written so far
+        log("binance error", repr(e))
