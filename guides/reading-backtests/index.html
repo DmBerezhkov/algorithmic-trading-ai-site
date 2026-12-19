@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to read a trading backtest without being fooled — Algorithmic Trading AI</title>
+<meta name="description" content="Six questions to ask before trusting a trading backtest: costs, out-of-sample testing, trade count, dependence on a few coins, doubled costs and stability. Real examples, including failures.">
+<link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/reading-backtests/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Algorithmic Trading AI">
+<meta property="og:title" content="How to read a trading backtest without being fooled">
+<meta property="og:description" content="Six questions to ask before trusting a trading backtest: costs, out-of-sample testing, trade count, dependence on a few coins, doubled costs and stability. Real examples, including failures.">
+<meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/reading-backtests/">
+<meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#141a22;--mut:#556070;--bd:#dce1e8;--ac:#0b62c4;--heart:#c2410c;--pos:#0f7a3d;--neg:#b42318;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161c24;--tx:#e6ebf2;--mut:#9aa6b4;--bd:#2a3340;--ac:#5aa2ff;--heart:#ff8f6b;--pos:#3fbf75;--neg:#ff7b72;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);text-decoration:none}nav a[aria-current]{color:var(--tx);font-weight:600}
+nav a.nav-sup{margin-inline-start:auto;font-weight:600;color:var(--heart)}
+@media (max-width:560px){nav a.nav-sup{margin-inline-start:0}}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.015em}h2{font-size:22px;line-height:1.3;margin:6px 0 8px}p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--mut)}
+.meta{font-size:14px;color:var(--mut);margin-bottom:6px}
+article{display:grid;gap:6px}
+article a{color:var(--ac)}
+.f{font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre;margin:4px 0 14px}
+@media (max-width:560px){.f{white-space:pre-wrap;font-size:14px;padding:10px 12px}}
+.tw{overflow-x:auto;margin:4px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.note{border-inline-start:4px solid var(--ac);background:var(--card);padding:12px 14px;border-radius:0 10px 10px 0;margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+.list{display:grid;gap:12px}
+.list a.card{display:block;text-decoration:none;color:var(--tx)}
+.list a.card:hover,.list a.card:focus-visible{border-color:var(--ac)}
+.list h2{font-size:19px;margin:0 0 4px;color:var(--ac)}.list p{margin:0;color:var(--mut);font-size:16px}
+.cta{display:inline-block;margin:6px 0 4px;padding:11px 18px;border-radius:10px;background:var(--ac);color:#fff!important;text-decoration:none;font-weight:600}
+.support{border:2px solid var(--heart)}.support a{color:var(--heart);font-weight:600}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}.next a{color:var(--ac)}
+footer{color:var(--mut);font-size:13px}
+.mut{color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Overview</a><a href="../../tools/">Free tools</a><a href="../../guides/" aria-current="page">Guides</a><a href="../../research/">Research log</a><a class="nav-sup" href="../../#support">Support the project</a></nav>
+<article>
+<p class="meta"><a href="../">Guides</a> · Updated 19 Dec 2026</p>
+<h1>How to read a trading backtest without being fooled</h1>
+<p class="lead">A backtest is a story about the past told by the person who wrote it. These six questions decide whether the story means anything. Each example comes from our own <a href="../../research/">research log</a>.</p>
+
+<h2>1. Are all the costs included?</h2>
+<p>Fees, slippage and, for futures held overnight, funding. Many strategies only work before costs. Our daily rotation strategy made +0.024R per trade over 354 trades after costs, a profit factor of 1.11. Costs had absorbed most of what looked like an edge.</p>
+
+<h2>2. Was it judged on data it was not tuned on?</h2>
+<p>Any set of rules can be fitted to past prices. The honest test is to choose the parameters on one period and report results on a later one. We tune on 2021–2023 and judge on 2024–2026. If a backtest does not say which period was used for tuning, assume the whole chart was.</p>
+
+<h2>3. How many trades?</h2>
+<p>Forty trades prove very little; see <a href="../r-multiples/">why 30 trades is the minimum</a>. Ask for the number of trades and for results split by year. A strategy that made all its money in one year has one good year, not an edge.</p>
+
+<h2>4. Does it depend on one or two coins?</h2>
+<p>Remove the best performers and run it again. Our 14-day rotation variant made +0.30R per trade on six coins. Without NEAR and SUI it fell to +0.03R. The result was two lucky coins, not a method.</p>
+
+<h2>5. Does it survive doubled costs?</h2>
+<p>Real fills are often worse than the test assumes. Our 1-hour breakout made +0.07R per trade over 2,166 trades; with costs doubled it was about zero. A strategy that only works with perfect fills will not work with yours.</p>
+
+<h2>6. What did the bad stretches look like?</h2>
+<p>Ask for the maximum drawdown and the longest losing streak, and ask yourself whether you would have kept following the rules through them. Our bar for calling anything a working strategy is at least 180 out-of-sample trades, six months of stable results and a maximum drawdown of 5 % or less. Nothing has passed it yet, and we say so.</p>
+
+<div class="note">An equity curve screenshot answers none of these six questions. If someone sells signals or a bot with only a rising curve as proof, you have learned nothing about it.</div>
+
+<a class="cta" href="../../research/">See every strategy we tested</a>
+</article>
+<div class="next"><a href="../">All guides</a><a href="../position-size/">Next: How to size a crypto position when fees and slippage count</a></div>
+<section class="card support">
+<h2>Free guides, kept free by donations</h2>
+<p>No ads, no sign-up, no tracking. If a guide saved you from a costly mistake, you can <a href="../../#support">support the project</a>.</p>
+</section>
+<p class="mut">Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p>
+<footer>© Algorithmic Trading AI.</footer>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to read a trading backtest without being fooled", "description": "Six questions to ask before trusting a trading backtest: costs, out-of-sample testing, trade count, dependence on a few coins, doubled costs and stability. Real examples, including failures.", "dateModified": "2026-12-19", "datePublished": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/reading-backtests/", "image": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png", "author": {"@type": "Organization", "name": "Algorithmic Trading AI"}, "publisher": {"@type": "Organization", "name": "Algorithmic Trading AI"}}</script>
+</body>
+</html>

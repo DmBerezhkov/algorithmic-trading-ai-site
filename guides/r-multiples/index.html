@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R-multiples, and why 30 trades is the minimum — Algorithmic Trading AI</title>
+<meta name="description" content="What an R-multiple is, how to calculate average R after costs, and why fewer than 30 trades cannot show whether a trading strategy has an edge. With a worked example.">
+<link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/r-multiples/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Algorithmic Trading AI">
+<meta property="og:title" content="R-multiples, and why 30 trades is the minimum">
+<meta property="og:description" content="What an R-multiple is, how to calculate average R after costs, and why fewer than 30 trades cannot show whether a trading strategy has an edge. With a worked example.">
+<meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/r-multiples/">
+<meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#141a22;--mut:#556070;--bd:#dce1e8;--ac:#0b62c4;--heart:#c2410c;--pos:#0f7a3d;--neg:#b42318;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161c24;--tx:#e6ebf2;--mut:#9aa6b4;--bd:#2a3340;--ac:#5aa2ff;--heart:#ff8f6b;--pos:#3fbf75;--neg:#ff7b72;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);text-decoration:none}nav a[aria-current]{color:var(--tx);font-weight:600}
+nav a.nav-sup{margin-inline-start:auto;font-weight:600;color:var(--heart)}
+@media (max-width:560px){nav a.nav-sup{margin-inline-start:0}}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.015em}h2{font-size:22px;line-height:1.3;margin:6px 0 8px}p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--mut)}
+.meta{font-size:14px;color:var(--mut);margin-bottom:6px}
+article{display:grid;gap:6px}
+article a{color:var(--ac)}
+.f{font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre;margin:4px 0 14px}
+@media (max-width:560px){.f{white-space:pre-wrap;font-size:14px;padding:10px 12px}}
+.tw{overflow-x:auto;margin:4px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.note{border-inline-start:4px solid var(--ac);background:var(--card);padding:12px 14px;border-radius:0 10px 10px 0;margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+.list{display:grid;gap:12px}
+.list a.card{display:block;text-decoration:none;color:var(--tx)}
+.list a.card:hover,.list a.card:focus-visible{border-color:var(--ac)}
+.list h2{font-size:19px;margin:0 0 4px;color:var(--ac)}.list p{margin:0;color:var(--mut);font-size:16px}
+.cta{display:inline-block;margin:6px 0 4px;padding:11px 18px;border-radius:10px;background:var(--ac);color:#fff!important;text-decoration:none;font-weight:600}
+.support{border:2px solid var(--heart)}.support a{color:var(--heart);font-weight:600}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}.next a{color:var(--ac)}
+footer{color:var(--mut);font-size:13px}
+.mut{color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Overview</a><a href="../../tools/">Free tools</a><a href="../../guides/" aria-current="page">Guides</a><a href="../../research/">Research log</a><a class="nav-sup" href="../../#support">Support the project</a></nav>
+<article>
+<p class="meta"><a href="../">Guides</a> · Updated 19 Dec 2026</p>
+<h1>R-multiples, and why 30 trades is the minimum</h1>
+<p class="lead">Profit in dollars hides the most important question: how much did you make for each unit of risk you took? R-multiples answer it.</p>
+
+<h2>What R is</h2>
+<div class="f">R = result of the trade ÷ amount risked on it</div>
+<p>If you risked 10 USDT and made 19.66 after costs, the trade was +1.97R. If the stop was hit and you lost 10.31 including costs, it was −1.03R. A 1R loss is the normal, planned loss; a −2R trade means something went wrong, such as a gap or a stop you moved.</p>
+
+<h2>Why measure in R</h2>
+<p>R puts trades of different sizes, coins and account balances on one scale. The average R over many trades is your expectancy per unit of risk. After costs, +0.10R per trade means the average trade returned a tenth of what it risked. At 1 % risk per trade, a hundred such trades add roughly 10 % to the account before compounding.</p>
+<p>R only exists if you write down the stop when you enter. A journal without stops can show profit, but it cannot show whether the profit came from skill or from risking more.</p>
+
+<h2>Why 30 trades is the minimum</h2>
+<p>Trade results are noisy. A handful of lucky trades can make a coin-flip strategy look brilliant, and a bad week can make a good one look broken. The statistics tab therefore calculates a 95 % interval around your average R: the range the true average is likely to be in.</p>
+<div class="note">Example from the demo trades in the journal: 24 trades, average +0.28R. That looks good, but the 95 % interval runs from −0.34R to +0.89R. Zero is inside it, so the data cannot yet tell this strategy apart from no edge at all.</div>
+<p>The tools call something an edge only when there are at least 30 trades with a stop and the whole interval is above zero. Thirty is a floor, not a target: our own research asks for at least 180 trades on data the strategy was not tuned on.</p>
+
+<h2>What to do with this</h2>
+<p>Log every trade with its stop, including the ones you would rather forget. Look at average R after costs, not at the best trade. And until you have enough trades, treat the result as a question, not an answer.</p>
+
+<a class="cta" href="../../tools/#journal">Start your trade journal</a>
+</article>
+<div class="next"><a href="../">All guides</a><a href="../reading-backtests/">Next: How to read a trading backtest without being fooled</a></div>
+<section class="card support">
+<h2>Free guides, kept free by donations</h2>
+<p>No ads, no sign-up, no tracking. If a guide saved you from a costly mistake, you can <a href="../../#support">support the project</a>.</p>
+</section>
+<p class="mut">Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p>
+<footer>© Algorithmic Trading AI.</footer>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "R-multiples, and why 30 trades is the minimum", "description": "What an R-multiple is, how to calculate average R after costs, and why fewer than 30 trades cannot show whether a trading strategy has an edge. With a worked example.", "dateModified": "2026-12-19", "datePublished": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/r-multiples/", "image": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png", "author": {"@type": "Organization", "name": "Algorithmic Trading AI"}, "publisher": {"@type": "Organization", "name": "Algorithmic Trading AI"}}</script>
+</body>
+</html>
