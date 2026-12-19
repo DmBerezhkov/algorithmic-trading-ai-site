@@ -13,25 +13,33 @@
   <meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/tools/">
   <meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#121a25">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand">Algorithmic Trading AI <span class="tag" data-i18n="brand.tools">Tools</span></div>
-    <!-- Links back to the public site. The page is published at <site>/tools/,
-         so the other sections are one level up. -->
-    <nav class="site-nav" data-i18n-aria="nav.label">
-      <a href="../" data-i18n="nav.overview">Overview</a>
-      <a href="../research/" data-i18n="nav.research">Research</a>
-      <a href="../#support" data-i18n="nav.support">Support</a>
-    </nav>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="risk" role="tab" data-i18n="tab.risk"></button>
-      <button class="tab" data-tab="journal" role="tab" data-i18n="tab.journal"></button>
-      <button class="tab" data-tab="stats" role="tab" data-i18n="tab.stats"></button>
-    </nav>
-    <label class="lang"><span data-i18n="lang.label"></span> <select id="langSelect"></select></label>
+    <div class="bar">
+      <!-- Back: returns to the previous page of the site if the visitor came from it,
+           otherwise to the site's overview. -->
+      <a class="back" id="backLink" href="../" data-i18n-aria="nav.back" aria-label="Back">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="brand" href="../">Algorithmic Trading AI <span class="tag" data-i18n="brand.tools">Tools</span></a>
+      <!-- Links back to the public site. The page is published at <site>/tools/,
+           so the other sections are one level up. -->
+      <nav class="site-nav" data-i18n-aria="nav.label">
+        <a href="../" data-i18n="nav.overview">Overview</a>
+        <a href="../research/" data-i18n="nav.research">Research</a>
+        <a href="../#support" data-i18n="nav.support">Support</a>
+      </nav>
+      <label class="lang"><span class="sr" data-i18n="lang.label"></span> <select id="langSelect"></select></label>
+    </div>
   </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="risk" role="tab" data-i18n="tab.risk"></button>
+    <button class="tab" data-tab="journal" role="tab" data-i18n="tab.journal"></button>
+    <button class="tab" data-tab="stats" role="tab" data-i18n="tab.stats"></button>
+  </nav>
 
   <div id="demoBanner" class="banner demo" hidden>
     <span data-i18n="demo.banner"></span>
@@ -56,8 +64,11 @@
           </div>
           <button type="button" id="riskToJournal" class="secondary" data-i18n="risk.toJournal"></button>
         </form>
-        <div class="card" id="riskResult"></div>
+        <div class="card ticket" id="riskResult" aria-live="polite"></div>
       </div>
+      <!-- Phones: the result card sits below the form, so a slim bar keeps the
+           position size in view while typing. Tapping it scrolls to the full result. -->
+      <a href="#riskResult" id="riskPeek" class="peek" hidden></a>
     </section>
 
     <!-- ======================= JOURNAL ======================= -->
@@ -127,7 +138,14 @@
     </section>
   </main>
 
-  <footer class="muted" data-i18n="footer"></footer>
+  <footer class="muted">
+    <nav class="foot-nav" data-i18n-aria="nav.label">
+      <a href="../" data-i18n="nav.overview">Overview</a>
+      <a href="../research/" data-i18n="nav.research">Research</a>
+      <a href="../#support" data-i18n="nav.support">Support</a>
+    </nav>
+    <p data-i18n="footer"></p>
+  </footer>
 
   <script src="i18n.js"></script>
   <script src="core.js"></script>

@@ -85,8 +85,20 @@
   $all(".tab").forEach(function (b) {
     b.addEventListener("click", function () { showTab(b.dataset.tab); });
   });
+  // Back link: use the browser history when the visitor came from this site,
+  // so they land where they were (e.g. the Research page), otherwise go home.
+  $("#backLink").addEventListener("click", function (e) {
+    var ref = document.referrer;
+    if (ref && ref.indexOf(location.origin) === 0 && ref !== location.href && history.length > 1) {
+      e.preventDefault(); history.back();
+    }
+  });
+
   function showTab(name) {
-    $all(".tab").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === name); });
+    $all(".tab").forEach(function (b) {
+      var on = b.dataset.tab === name;
+      b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false");
+    });
     $all(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "tab-" + name); });
     if (name === "stats") renderStats();
     if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
@@ -108,15 +120,14 @@
   function renderRisk() {
     var input = riskInput();
     localStorage.setItem(RISK_KEY, JSON.stringify({ balance: input.balance, riskPct: input.riskPct, feePct: input.feePct, slippagePct: input.slippagePct }));
-    var box = $("#riskResult");
+    var box = $("#riskResult"), peek = $("#riskPeek");
+    peek.hidden = true;
     if (!input.entry || !input.stop) { box.innerHTML = '<p class="muted">' + esc(t("risk.enter")) + "</p>"; return; }
     var p = C.buildPositionPlan(input);
     if (!p.ok) { box.innerHTML = '<ul class="error">' + p.errors.map(function (e) { return "<li>" + esc(tm(e)) + "</li>"; }).join("") + "</ul>"; return; }
     var rows = [
       [t("res.side"), esc(t(p.side === "long" ? "side.long" : "side.short"))],
       [t("res.riskAmount"), fmt(p.riskAmount, 4) + " USDT (" + fmt(p.riskPct) + "%)"],
-      [t("res.size"), "<b>" + fmt(p.size, 6) + "</b> " + esc(t("res.coins"))],
-      [t("res.notional"), fmt(p.notional) + " USDT"],
       [t("res.leverage"), fmt(p.leverageExact) + "x (" + esc(t("res.leverageBot", { x: p.leverage })) + ")"],
       [t("res.stopDist"), fmt(p.stopDistancePct, 3) + "%"],
       [t("res.costsStop"), fmt(p.costsAtStop, 4) + " USDT"],
@@ -127,10 +138,22 @@
       rows.push([t("res.netProfit"), '<span class="' + signCls(p.netProfit) + '">' + fmt(p.netProfit, 4) + " USDT</span>"]);
       rows.push([t("res.beWin"), fmt(p.breakevenWinRate, 1) + "%"]);
     }
-    box.innerHTML = '<table class="kv">' + rows.map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
+    var head = '<div class="ticket-head">' +
+      '<div class="ticket-k">' + esc(t("res.size")) + '</div>' +
+      '<div class="ticket-v">' + fmt(p.size, 6) + ' <span>' + esc(t("res.coins")) + '</span></div>' +
+      '<div class="ticket-sub">' + esc(t("res.notional")) + ': ' + fmt(p.notional) + ' USDT</div></div>';
+    peek.innerHTML = '<span>' + esc(t("res.size")) + '</span><b>' + fmt(p.size, 6) + ' ' + esc(t("res.coins")) + '</b>';
+    peek.hidden = false;
+    box.innerHTML = head + '<table class="kv">' + rows.map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
       (p.warnings.length ? '<ul class="warn">' + p.warnings.map(function (w) { return "<li>" + esc(tm(w)) + "</li>"; }).join("") + "</ul>" : "");
   }
   riskForm.addEventListener("input", function () { renderRisk(); });
+  // Hide the phone bar while the full result card is on screen.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) {
+      document.body.classList.toggle("result-visible", en[0].isIntersecting);
+    }, { threshold: 0.15 }).observe($("#riskResult"));
+  }
 
   $("#riskToJournal").addEventListener("click", function () {
     var input = riskInput();
