@@ -1,0 +1,31 @@
+name: Market summary
+# Rebuilds market/data/ every 4 hours from OKX public endpoints. No keys, no orders.
+on:
+  schedule:
+    - cron: "10 */4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/market_site.py", ".github/workflows/market-summary.yml"]
+permissions:
+  contents: write
+concurrency: site-data
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the market summary
+        run: python3 scripts/market_site.py || true
+      - name: Commit if changed
+        run: |
+          git config user.name "site-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add market/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Market summary: update $(date -u +%Y-%m-%d\ %H:%M)"
+          git pull --rebase origin main && git push

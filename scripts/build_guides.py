@@ -185,7 +185,7 @@ break-even win rate = 10.312 ÷ (10.312 + 19.664) = 34.4 %</div>
 NAV = lambda pre, cur: (
   f'<nav><a href="{pre}">Overview</a><a href="{pre}tools/">Free tools</a>'
   f'<a href="{pre}guides/"' + (' aria-current="page"' if cur == "guides" else '') + '>Guides</a>'
-  f'<a href="{pre}research/">Research log</a><a class="nav-sup" href="{pre}#support">Support the project</a></nav>')
+  f'<a href="{pre}market/">Market</a><a href="{pre}research/">Research log</a><a class="nav-sup" href="{pre}#support">Support the project</a></nav>')
 
 def page(path, title, desc, body, pre, json_ld):
     url = BASE + path

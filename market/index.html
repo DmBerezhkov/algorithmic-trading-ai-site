@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crypto volatility, stop distances and funding rates today — Algorithmic Trading AI</title>
+<meta name="description" content="Daily and hourly ATR, the stop distance a 2×ATR stop needs, how much of your risk fees and slippage take, 30-day volatility and funding rates for 12 crypto perpetual swaps on OKX. Updated every 4 hours. No signals.">
+<link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/market/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Algorithmic Trading AI">
+<meta property="og:title" content="Crypto volatility, stop distances and funding rates today">
+<meta property="og:description" content="ATR, stop distances, cost share and funding for 12 OKX perpetual swaps. Updated every 4 hours. No signals.">
+<meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/market/">
+<meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#141a22;--mut:#556070;--bd:#dce1e8;--ac:#0b62c4;--ban:#fff4d6;--bt:#5c4300;--pos:#0f7a3d;--neg:#b42318;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161c24;--tx:#e6ebf2;--mut:#9aa6b4;--bd:#2a3340;--ac:#5aa2ff;--ban:#3a2f0b;--bt:#f2d98a;--pos:#3fbf75;--neg:#ff7b72;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);text-decoration:none}nav a[aria-current]{color:var(--tx);font-weight:600}
+h1{font-size:28px;line-height:1.2;margin:0}h2{font-size:19px;margin:0 0 8px}p{margin:0 0 10px}
+.lead{font-size:17px;color:var(--mut)}
+.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--ban);color:var(--bt);border:1px solid var(--bt)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.mut{color:var(--mut);font-size:14px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mut);font-weight:600;white-space:nowrap}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pass{color:var(--pos);font-weight:600}.fail{color:var(--neg);font-weight:600}.wait{color:var(--bt);font-weight:600}
+footer{color:var(--mut);font-size:13px}
+.nav-sup{margin-inline-start:auto;font-weight:600}@media (max-width:560px){.nav-sup{margin-inline-start:0}}
+.support{border:2px solid var(--ac)}.support a{color:var(--ac);font-weight:600}
+:root{--heart:#c2410c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--heart:#ff8f6b}}:root[data-theme="dark"]{--heart:#ff8f6b}
+nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!important}
+.ch{margin:18px 0 0}.ch figcaption{font-size:15px;margin:0 0 6px}
+.ch .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:2px 0 4px}.ch .lg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+.ch .plot{position:relative}.ch svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.ch svg text{fill:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.ch .tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 9px;font-size:13px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.15);white-space:nowrap;display:none;font-variant-numeric:tabular-nums}
+.ch .tip b{font-weight:600}
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme:dark){:root{--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.kv{display:grid;grid-template-columns:auto auto;gap:4px 16px;font-variant-numeric:tabular-nums;margin:8px 0}
+.kv span:nth-child(odd){color:var(--mut)}
+.bar{height:8px;border-radius:99px;background:var(--bd);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.pending{border-inline-start:4px solid var(--ac)}
+main{max-width:1060px}
+#mk td,#mk th{white-space:nowrap}#mk td:first-child{font-weight:600}
+#mk td.num,#mk th.num{text-align:right}
+dl.ex{display:grid;gap:10px;margin:0}dl.ex dt{font-weight:600}dl.ex dd{margin:0;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">Overview</a><a href="../tools/">Free tools</a><a href="../guides/">Guides</a><a href="./" aria-current="page">Market</a><a href="../research/">Research log</a><a class="nav-sup" href="../#support">Support the project</a></nav>
+<header>
+<h1>Market conditions for risk planning</h1>
+<p class="lead">How far prices typically move, how wide a stop has to be to survive that, how much of your risk the costs eat at that distance, and what holding a futures position costs in funding. Numbers to plan risk with, not signals.</p>
+<p class="mut" id="updated">Loading…</p>
+</header>
+
+<section class="card">
+<div class="tw"><table id="mk"><thead><tr>
+<th>Coin</th><th class="num">Price</th><th class="num">24 h</th><th class="num">Daily range</th><th class="num">Hourly range</th><th class="num">2× hourly stop</th><th class="num">Costs of that stop</th><th class="num">30-day volatility</th><th class="num">Funding</th>
+</tr></thead><tbody></tbody></table></div>
+<p class="mut" id="note"></p>
+</section>
+
+<section class="card">
+<h2>What the columns mean</h2>
+<dl class="ex">
+<dt>Daily range and hourly range</dt><dd>The average true range over the last 14 days or 14 hours, in % of the price: how far the price usually travels in one day or one hour.</dd>
+<dt>2× hourly stop</dt><dd>A stop placed two hourly ranges away, a common rule for short-term trades. A tighter stop is likely to be hit by ordinary noise.</dd>
+<dt>Costs of that stop</dt><dd>The share of your planned risk that the taker fee (0.05 %) and slippage (0.03 %) take on entry and exit with that stop. The tighter the stop, the bigger the share. <a href="../guides/position-size/">Why tight stops multiply costs</a>.</dd>
+<dt>30-day volatility</dt><dd>Annualised standard deviation of daily returns over the last 30 days. Higher means bigger swings in both directions.</dd>
+<dt>Funding</dt><dd>The rate paid every funding interval between long and short holders of the perpetual swap, and the same rate annualised. Positive: longs pay shorts. Negative: shorts pay longs.</dd>
+</dl>
+<p style="margin-top:12px"><a class="cta" href="../tools/">Size a position with these numbers</a></p>
+</section>
+
+<section class="card support">
+<h2>Free data, kept free by donations</h2>
+<p>No ads, no sign-up, no tracking: this page loads nothing from third parties. <a href="../#support">Support the project</a>.</p>
+</section>
+<p class="mut">Source: OKX public market data for USDT perpetual swaps, refreshed about every 4 hours, so prices here lag the exchange. Not investment advice and not a signal service.</p>
+<footer>© Algorithmic Trading AI.</footer>
+</main>
+<script>
+(function(){
+function f(v,d){return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function price(v){return v>=1000?f(v,0):v>=1?f(v,2):f(v,4);}
+function sg(v,d){return (v>0?"+":"")+f(v,d);}
+fetch("data/summary.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(d){
+  var up=document.getElementById("updated");
+  if(!d){up.textContent="The first update is on its way; please check back in a few hours.";return;}
+  up.textContent="Updated "+d.updated_utc+" UTC from "+d.source+".";
+  var tb=document.querySelector("#mk tbody");
+  d.coins.forEach(function(c){
+    tb.insertAdjacentHTML("beforeend","<tr><td>"+c.coin+'</td><td class="num">'+price(c.price)+'</td><td class="num '+(c.change24h_pct>0?"pos":c.change24h_pct<0?"neg":"")+'">'+sg(c.change24h_pct,2)+' %</td><td class="num">'+f(c.atr14_pct,1)+' %</td><td class="num">'+f(c.atr1h_pct,2)+' %</td><td class="num">'+f(c.stop2atr1h_pct,2)+' %</td><td class="num">'+f(c.costs_share_1h_pct,0)+' % of risk</td><td class="num">'+f(c.vol30_pct,0)+' %</td><td class="num">'+sg(c.funding_pct,4)+" % / "+f(c.funding_interval_h,0)+" h<br><span class=\"mut\">"+sg(c.funding_annual_pct,1)+" % a year</span></td></tr>");
+  });
+  document.getElementById("note").textContent="Costs assume "+d.cost_per_side_pct+" % per side (taker fee plus slippage), the calculator default."+(d.errors&&d.errors.length?" Not shown this time: "+d.errors.map(function(e){return e.split(":")[0];}).join(", ")+".":"");
+});
+})();
+</script>
+</body>
+</html>
