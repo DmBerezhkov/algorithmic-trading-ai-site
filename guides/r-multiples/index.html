@@ -69,7 +69,7 @@ footer{color:var(--mut);font-size:13px}
 <h2>Why 30 trades is the minimum</h2>
 <p>Trade results are noisy. A handful of lucky trades can make a coin-flip strategy look brilliant, and a bad week can make a good one look broken. The statistics tab therefore calculates a 95 % interval around your average R: the range the true average is likely to be in.</p>
 <div class="note">Example from the demo trades in the journal: 24 trades, average +0.28R. That looks good, but the 95 % interval runs from −0.34R to +0.89R. Zero is inside it, so the data cannot yet tell this strategy apart from no edge at all.</div>
-<p>The tools call something an edge only when there are at least 30 trades with a stop and the whole interval is above zero. Thirty is a floor, not a target: our own research asks for at least 180 trades on data the strategy was not tuned on.</p>
+<p>With fewer than 30 trades the statistics tab draws no conclusion at all. From 30 trades on, if the whole interval is above zero, it reports a possible edge: a first, preliminary reading, not proof. Results still drift with market conditions, and a strategy tried in many variants will show a lucky one. Our own research therefore asks for at least 180 trades on data the strategy was not tuned on, followed by months of forward tracking.</p>
 
 <h2>What to do with this</h2>
 <p>Log every trade with its stop, including the ones you would rather forget. Look at average R after costs, not at the best trade. And until you have enough trades, treat the result as a question, not an answer.</p>

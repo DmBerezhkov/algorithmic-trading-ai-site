@@ -53,6 +53,9 @@ nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!importan
 .ch .tip b{font-weight:600}
 :root{--s1:#257de0;--s2:#f47230;--s3:#00b894}
 @media (prefers-color-scheme:dark){:root{--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+.pair{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.big{font-size:28px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px;font-variant-numeric:tabular-nums}.big span{color:var(--mut);font-weight:400}
+.pair p:not(.big){margin:0;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -64,6 +67,15 @@ nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!importan
 <h1>Strategy research log</h1>
 <p class="lead">Every trading idea we test is listed here with costs included and results on data it was not tuned on — including the ones that failed. We publish this so nobody has to take a backtest screenshot on trust.</p>
 </header>
+
+<section class="card lessons">
+<h2>Two checks that sank strong-looking results</h2>
+<div class="pair">
+<div><p class="big">+153R <span>→</span> −2.7R</p><p>A 1-hour breakout over 2,166 trades looked strong. With trading costs doubled, closer to the fills a real account gets, it ended at about zero.</p></div>
+<div><p class="big">+21.6R <span>→</span> +2.6R</p><p>A 14-day rotation looked strong on six coins. Without NEAR and SUI, the two luckiest, almost nothing was left.</p></div>
+</div>
+<p class="mut">Both tests are cheap to run and remove most backtests that look good. <a href="../guides/reading-backtests/">Six questions to ask of any backtest</a>.</p>
+</section>
 
 <section class="card">
 <h2>How we test</h2>
@@ -142,7 +154,17 @@ nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!importan
 <figure class="ch" data-chart="brk55">
 <figcaption><b>1-hour channel breakout, out of sample (2024–2026).</b> +153R over 2,166 trades looks strong, yet with doubled costs it ends at about zero (−2.7R), and without NEAR and SUI it is +27R with a losing 2025. Verdict: not robust.</figcaption>
 </figure>
-<p class="mut">Hover or tap a chart to read the values. Same data, costs and rules as the table above.</p>
+<div class="tw"><table>
+<thead><tr><th>Curve</th><th>Trades</th><th>End total</th><th>By year</th></tr></thead>
+<tbody>
+<tr><td>Daily rotation, six coins (since May 2023)</td><td class="n">354</td><td class="n">+8.5R</td><td class="n">2023 +9.2R · 2024 −0.4R · 2025 −5.6R · 2026 +5.3R</td></tr>
+<tr><td>14-day rotation, six coins</td><td class="n">73</td><td class="n">+21.6R</td><td class="n">2024 +7.2R · 2025 +1.1R · 2026 +13.4R</td></tr>
+<tr><td>14-day rotation, without NEAR and SUI</td><td class="n">—</td><td class="n">+2.6R</td><td class="n">2024 +2.5R · 2025 −1.4R · 2026 +1.5R</td></tr>
+<tr><td>1-hour breakout, six coins</td><td class="n">2,166</td><td class="n">+153R</td><td class="n">2024 +102R · 2025 +31R · 2026 +20R</td></tr>
+<tr><td>1-hour breakout, doubled costs</td><td class="n">2,166</td><td class="n">−2.7R</td><td class="n">2024 +61R · 2025 −28R · 2026 −35R</td></tr>
+<tr><td>1-hour breakout, without NEAR and SUI</td><td class="n">—</td><td class="n">+27R</td><td class="n">2024 +49R · 2025 −16R · 2026 −6R</td></tr>
+</tbody></table></div>
+<p class="mut">Hover or tap a chart to read the values on any date. The table gives the same end figures without the chart.</p>
 </section>
 
 <section class="card">
