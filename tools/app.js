@@ -151,7 +151,7 @@
     box.innerHTML = head + '<table class="kv">' + rows.map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
       (p.warnings.length ? '<ul class="warn">' + p.warnings.map(function (w) { return "<li>" + esc(tm(w)) + "</li>"; }).join("") + "</ul>" : "");
   }
-  riskForm.addEventListener("input", function () { renderRisk(); });
+  riskForm.addEventListener("input", function () { $("#copyHint").hidden = true; renderRisk(); });
   // Hide the phone bar while the full result card is on screen.
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (en) {
@@ -161,6 +161,13 @@
 
   $("#riskToJournal").addEventListener("click", function () {
     var input = riskInput();
+    // The result card may be showing the worked example: there is nothing of the
+    // visitor's own to copy yet, so say what is missing and go to that field.
+    if (!input.entry || !input.stop) {
+      $("#copyHint").hidden = false;
+      riskForm.elements[!input.entry ? "entry" : "stop"].focus();
+      return;
+    }
     var p = C.buildPositionPlan(input);
     if (!p.ok) { renderRisk(); return; }
     resetTradeForm();
