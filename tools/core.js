@@ -479,7 +479,49 @@
     return out;
   }
 
+  // ------------------------------------------------------- Market prefill
+
+  // Plain decimals, plus the "4.5e-7" form JavaScript prints for very small
+  // prices; a positive exponent (1e400) is never a price.
+  var PRICE_RE = /^\d{1,12}(\.\d{1,15})?(e-\d{1,2})?$/;
+  var COIN_RE = /^[A-Za-z0-9]{1,12}(-[A-Za-z0-9]{1,12}){0,2}$/;
+
+  /**
+   * Read the example the Market page hands over in the address:
+   * ?coin=BTC&entry=47345&stop=46517&fee=0.05&slip=0.03
+   * Returns null unless every given value is clean: entry and stop are plain
+   * positive decimals and differ, fee and slippage (optional) are decimals
+   * from 0 to below 1, coin (optional) is letters, digits and dashes. One bad
+   * value rejects the whole hand-over, so no field is filled from it.
+   */
+  function parsePrefill(search) {
+    var q;
+    try { q = new URLSearchParams(search || ""); } catch (e) { return null; }
+    var rawEntry = q.get("entry"), rawStop = q.get("stop");
+    if (rawEntry === null || rawStop === null) return null;
+    if (!PRICE_RE.test(rawEntry) || !PRICE_RE.test(rawStop)) return null;
+    var entry = Number(rawEntry), stop = Number(rawStop);
+    if (!(isFinite(entry) && isFinite(stop) && entry > 0 && stop > 0) || entry === stop) return null;
+    var out = { coin: "", entry: entry, stop: stop, fee: null, slip: null };
+    var coin = q.get("coin");
+    if (coin !== null && coin !== "") {
+      if (!COIN_RE.test(coin)) return null;
+      out.coin = coin.toUpperCase();
+    }
+    var keys = { fee: "fee", slip: "slip" };
+    for (var k in keys) {
+      var raw = q.get(k);
+      if (raw === null || raw === "") continue;
+      if (!PRICE_RE.test(raw)) return null;
+      var v = Number(raw);
+      if (!(v >= 0 && v < 1)) return null;
+      out[k] = v;
+    }
+    return out;
+  }
+
   var api = {
+    parsePrefill: parsePrefill,
     num: num,
     parseDate: parseDate,
     estimateCosts: estimateCosts,

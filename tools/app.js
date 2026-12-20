@@ -118,20 +118,17 @@
 
   // Example handed over from the Market page: ?coin=BTC&entry=47345&stop=46517&fee=0.05&slip=0.03
   // Fills the prices and costs and says plainly that it is an example, not a signal.
+  // Any bad value (see C.parsePrefill) rejects the whole hand-over: no field is filled.
   (function () {
-    var q;
-    try { q = new URLSearchParams(location.search); } catch (e) { return; }
-    var entry = parseFloat(q.get("entry")), stop = parseFloat(q.get("stop"));
-    if (!(entry > 0) || !(stop > 0) || entry === stop) return;
-    var coin = (q.get("coin") || "").replace(/[^A-Z0-9]/gi, "").slice(0, 12);
-    riskForm.elements.entry.value = String(entry);
-    riskForm.elements.stop.value = String(stop);
-    var fee = parseFloat(q.get("fee")), slip = parseFloat(q.get("slip"));
-    if (fee >= 0 && fee < 1) riskForm.elements.feePct.value = String(fee);
-    if (slip >= 0 && slip < 1) riskForm.elements.slippagePct.value = String(slip);
+    var x = C.parsePrefill(location.search);
+    if (!x) return;
+    riskForm.elements.entry.value = String(x.entry);
+    riskForm.elements.stop.value = String(x.stop);
+    if (x.fee !== null) riskForm.elements.feePct.value = String(x.fee);
+    if (x.slip !== null) riskForm.elements.slippagePct.value = String(x.slip);
     var note = $("#prefillNote");
-    note.dataset.coin = coin; note.dataset.price = String(entry);
-    note.dataset.dist = (Math.abs(entry - stop) / entry * 100).toFixed(2);
+    note.dataset.coin = x.coin; note.dataset.price = String(x.entry);
+    note.dataset.dist = (Math.abs(x.entry - x.stop) / x.entry * 100).toFixed(2);
     note.hidden = false;
   })();
   function renderPrefillNote() {
