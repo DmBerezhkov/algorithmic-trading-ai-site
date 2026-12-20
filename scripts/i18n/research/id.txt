@@ -1,0 +1,144 @@
+# Indonesian translation of research/index.html. Keep HTML tags and href values exactly as in English.
+@meta.title Log riset strategi kripto: setiap uji, lengkap dengan biaya
+@meta.description Hasil di luar sampel dengan biaya, slippage, dan funding untuk setiap strategi yang kami uji di kontrak perpetual OKX, termasuk yang gagal.
+@meta.og_title Setiap strategi kripto yang kami uji, dengan biaya
+@meta.locale id_ID
+@card.kicker Log riset
+@card.title Setiap strategi yang kami uji, dengan biaya
+@card.line Hasil di luar sampel, termasuk yang gagal
+@card.value +153R → −2.7R
+@card.label strategi breakout saat biaya dilipatduakan
+@card.free Gratis · Tanpa iklan · Tanpa daftar
+@ui.nav.home Ringkasan
+@ui.nav.tools Alat gratis
+@ui.nav.play Permainan
+@ui.nav.guides Panduan
+@ui.nav.market Pasar
+@ui.nav.research Log riset
+@ui.support Dukung
+@ui.support.long Dukung proyek ini
+@ui.skip Langsung ke konten
+@ui.menu Menu
+@ui.nav.main Utama
+@ui.nav.footer Footer
+@ui.theme.dark Beralih ke tema gelap
+@ui.theme.light Beralih ke tema terang
+@ui.contact Kontak dan masukan
+@ui.privacy Apa yang kami hitung
+@ui.disclaimer Hanya untuk edukasi, bukan saran investasi. Trading derivatif kripto memiliki risiko kerugian yang tinggi.
+@ui.langs Bahasa
+@pat.trades_per {0} transaksi, {1} / transaksi
+@pat.range_per {0} hingga {1} / transaksi
+@pat.pct_year {0} % per tahun
+@pat.pct_trade {0} % per transaksi
+@pat.pct_day {0} % per hari
+@pat.k_of {0} dari {1}
+@pat.v_long {0} hanya long
+@pat.v_ls {0} long+short
+@pat.v_lsl {0} long/short
+@pat.v_daily {0} harian
+@pat.v_weekly {0} mingguan
+s001 Diperbarui 19 Des 2026 · Belum ada strategi yang lolos
+s002 Log riset strategi
+s003 Setiap ide trading yang kami uji tercantum di sini, sudah termasuk biaya dan dengan hasil pada data yang tidak dipakai untuk menyetelnya, termasuk yang gagal. Kami memublikasikannya agar tidak ada yang perlu percaya begitu saja pada tangkapan layar backtest.
+s004 Dua pengujian yang menjatuhkan hasil yang tampak kuat
+s005 Breakout 1 jam dengan 2 166 transaksi tampak kuat. Saat biaya trading dilipatduakan, lebih dekat dengan eksekusi yang didapat akun sungguhan, hasilnya berakhir di sekitar nol.
+s006 Rotasi 14 hari tampak kuat pada enam koin. Tanpa NEAR dan SUI, dua koin paling beruntung, hampir tidak ada yang tersisa.
+s007 Kedua pengujian ini murah dan menyingkirkan sebagian besar backtest yang tampak bagus. <a href="../guides/reading-backtests/">Enam pertanyaan untuk setiap backtest</a> (bahasa Inggris).
+s008 Cara kami menguji
+s009 <b>Setel di masa lalu, nilai di masa depan.</b> Parameter dipilih pada 2021–2023 (2022–2023 untuk ide intraday). Hasil dilaporkan pada 2024–2026, periode yang tidak pernah dilihat saat penyetelan.
+s010 <b>Biaya sudah termasuk.</b> Biaya taker 0.05 % per sisi ditambah slippage 0.02–0.04 % per sisi; posisi harian juga membayar perkiraan funding.
+s011 <b>Hasil dalam R.</b> 1R adalah jumlah yang dipertaruhkan pada satu transaksi (dari entry ke stop). +0.10R per transaksi berarti transaksi rata-rata menghasilkan sepersepuluh risikonya setelah biaya.
+s012 <b>Uji ketahanan.</b> Hasil harus bertahan saat biaya dilipatduakan dan tidak boleh bergantung pada satu atau dua koin.
+s013 <b>Batas lolos.</b> Minimal 180 transaksi di luar sampel, enam bulan hasil yang stabil, dan drawdown maksimum 5 % atau kurang. Sampai saat itu, strategi adalah kandidat, bukan produk.
+s014 Hasil
+s015 Data: kontrak perpetual USDT OKX untuk BTC, ETH, SOL, SUI, NEAR, AVAX (27 koin untuk uji breakout), candle publik. "Di luar sampel" = 2024-01 sampai 2026-12.
+s016 Ide
+s017 Hasil di luar sampel
+s018 Ketahanan
+s019 Kesimpulan
+s020 Rotasi harian ke pemimpin 7 hari, stop 2×ATR (strategi yang berjalan di Demo)
+s021 354 transaksi sejak 2023-05<br>+0.024R / transaksi, PF 1.11
+s022 2024 dan 2025 negatif; biaya menyerap sebagian besar keunggulan
+s023 Tidak ada keunggulan
+s024 Varian rotasi: pemimpin 14 hari, tahan ≥ 7 hari, hanya saat BTC di atas rata-rata 50 harinya
+s025 73 transaksi<br>+0.30R / transaksi, PF 1.82
+s026 Bertahan dengan biaya dua kali lipat (+0.26R), tetapi tanpa NEAR dan SUI turun ke +0.03R
+s027 Tidak tangguh
+s028 Varian rotasi: pemimpin 30 hari, tahan ≥ 1 hari, tanpa filter BTC (dipilih dengan aturan yang ditetapkan sebelum melihat data, dari 18 varian)
+s029 128 transaksi<br>PF 1.63, +4.8 % dalam 3 tahun, drawdown 1.9 %
+s030 Tidak signifikan setelah dikoreksi untuk 18 perbandingan; pada 13 koin PF 1.06 dan 2025 negatif, pada 35 koin 2025 juga negatif
+s031 Pemilihan koin, bukan metode
+s032 Breakout kanal 1 jam (55 bar), stop 2×ATR, long dan short
+s033 2 166 transaksi<br>+0.07R / transaksi, PF 1.09
+s034 Sekitar nol dengan biaya dua kali lipat; tanpa NEAR dan SUI 2025 negatif; tidak berlaku umum pada 27 koin
+s035 21 strategi harian yang didaftarkan lebih dulu di seluruh pasar: tren kanal, portofolio momentum, pemimpin berdasarkan rezim BTC, pembalikan jangka pendek (<a href="#search-2026-12">detail</a>)
+s036 Terbaik: breakout 20 hari, 992 transaksi, +0.29R / transaksi, p = 0.006
+s037 Seluruh keuntungan di 2024; 2025 dan 2026 negatif; tidak signifikan pada 270 koin
+s038 Tidak ada strategi yang lolos
+s039 Momentum seluruh pasar, long/short: seperlima teratas dan terbawah dari 100 perpetual paling banyak diperdagangkan menurut return 30 hari, rebalance setiap 3 hari (ditemukan belakangan oleh agen kedua, diterapkan ulang di sini)
+s040 2021–2023 rugi (−35 % pada 2022); tidak signifikan setelah 33 varian; 2025–2026 positif pada pengaturan yang berdekatan
+s041 Hipotesis, <a href="../paper/#xmom">dipantau ke depan</a> sejak 20 Des 2026
+s042 15 strategi intraday yang didaftarkan lebih dulu pada data per jam: momentum intraday, breakout volatilitas, musiman jam dan hari dalam seminggu (<a href="#search-2026-12-hourly">detail</a>)
+s043 Semua varian negatif, −0.03 % hingga −1.4 % per transaksi atau per hari
+s044 Biaya pulang-pergi (~0.2 %) melebihi apa yang dihasilkan aturan mana pun
+s045 Breakout 5 menit dan 15 menit, pullback tren, dan mean reversion (48 varian)
+s046 Sudah negatif pada periode penyetelan
+s047 Ditolak
+s048 Filter tren + ADX + pullback RSI (logika di balik banyak bot "sinyal"), 5 m hingga 1 j
+s049 Negatif di setiap timeframe yang diuji
+s050 Desember 2026: 21 strategi di seluruh pasar
+s051 Setelah kandidat enam koin gagal, kami menulis <a href="protocol-2026-12.md">protokol</a> pencarian baru dan memublikasikannya sebelum mengunduh data: empat keluarga, 21 varian, biaya lebih ketat (biaya 0.05 % dan slippage 0.05 % per sisi, funding 0.03 % per hari), penyetelan pada 2021–2023 dan satu kali melihat 2024–2026. Datanya: candle harian semua perpetual USDT OKX yang aktif, 63 koin yang terdaftar sebelum 2022 (U22) dan total 270 koin.
+s052 <b>Hasil: tidak ada strategi yang lolos.</b> Yang terbaik, breakout kanal 20 hari yang dibeli di setiap koin, signifikan di luar sampel pada U22 (p = 0.006) dan bertahan saat biaya dilipatduakan dan dua koin terbaiknya dihapus. Namun seluruh keuntungannya datang di 2024: 2025 dan 2026 negatif, dan drawdown-nya lebih dari dua kali return tahunannya. Strategi ini mengikuti fase bullish pasar, bukan mengalahkannya. Pada semua 270 koin hasilnya tidak signifikan. Portofolio momentum, pemimpin berdasarkan rezim BTC, dan pembalikan jangka pendek merugi di luar sampel; hasil pembalikan hampir seluruhnya adalah biaya.
+s053 Varian (U22, 63 koin)
+s054 Di luar sampel, 2024–2026
+s055 Per tahun
+s056 A. Tren kanal harian, per koin
+s057 B. Portofolio momentum lintas aset, mingguan
+s058 C. Rezim BTC + 5 pemimpin, mingguan
+s059 D. Pembalikan jangka pendek, netral pasar
+s060 Dipilih pada 2021–2023 dengan aturan yang didaftarkan lebih dulu: A N=20 hanya long, B L=90 hanya long, C L=30 BTC>SMA50, D L=7 mingguan. Return portofolio dihitung pada eksposur bruto 1 sebelum penyesuaian risiko apa pun. Hasil lengkap, termasuk pengujian 270 koin, dan kodenya: <a href="data/search-2026-12-U22.json">hasil U22</a>, <a href="data/search-2026-12-ALL.json">semua koin</a>, <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/tree/main/scripts/research">mesin dan runner</a>.
+s061 Desember 2026, putaran 2: 15 strategi intraday pada data per jam
+s062 <a href="protocol-2026-12-hourly.md">Protokol</a> kedua, lagi-lagi dipublikasikan sebelum data diunduh: candle per jam dari 63 koin yang sama sejak 2021, tiga keluarga, 15 varian, biaya ketat yang sama (biaya 0.05 % dan slippage 0.05 % per sisi), penyetelan pada 2021–2023 dan satu kali melihat 2024–2026.
+s063 <b>Hasil: tidak ada strategi yang lolos, dan tidak ada yang mendekati.</b> Semua varian merugi di luar sampel, sebagian besar cukup dalam. Pergerakan intraday pada bar per jam itu nyata, tetapi satu kali masuk dan keluar memakan biaya sekitar 0.2 % dari posisi, lebih besar daripada yang dihasilkan aturan mana pun per transaksi. Sebelum biaya, varian terbaik menghasilkan sekitar 0.1–0.2 % per transaksi (momentum intraday 1 jam dan breakout volatilitas terlebar); setelah biaya tidak ada yang tersisa. Inilah alasan kami memperingatkan soal stop yang terlalu dekat dan trading yang terlalu sering di <a href="../guides/break-even-win-rate/">panduan</a>.
+s064 Varian (63 koin)
+s065 Transaksi / hari, 2024–2026
+s066 Rata-rata setelah biaya
+s067 Tahun positif
+s068 E. Momentum intraday (per koin, ditutup pukul 00:00 UTC)
+s069 F. Breakout volatilitas (per koin, ditutup pukul 00:00 UTC)
+s070 G. Musiman jam dan hari dalam seminggu (keranjang semua koin)
+s071 long 4 jam terbaik <span class="mut">(jam long [4, 5, 7, 23])</span>
+s072 long 4 jam terbaik / short 4 jam terburuk <span class="mut">(jam long [4, 5, 7, 23], short [9, 14, 17, 19])</span>
+s073 long 2 hari terbaik <span class="mut">(hari long [1, 5] (0=Sen))</span>
+s074 Dipilih pada 2021–2023 dengan aturan yang didaftarkan lebih dulu: E H=18 hanya long, F k=0.8 hanya long, G long 2 hari terbaik; tidak ada yang signifikan (Holm, 5 %). Hasil lengkap: <a href="data/search-2026-12-hourly-U22.json">JSON</a>; kode: <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/blob/main/scripts/research/hourly.py">hourly.py</a>.
+s075 Hasil dalam bentuk kurva
+s076 Setiap garis menjumlahkan hasil setiap transaksi dalam R, setelah biaya, sesuai urutan transaksi ditutup. Garis yang naik saja tidak cukup: ujiannya adalah apakah garis itu tetap naik saat biaya dilipatduakan atau dua koin terbaik dihapus.
+s077 <b>Rotasi harian ke pemimpin 7 hari</b>, strategi yang berjalan di Demo. 354 transaksi sejak Mei 2023 berjumlah +8.5R, sekitar +0.02R per transaksi: sebagian besar pergerakan terjadi di 2023, sedangkan 2024 dan 2025 negatif. Kesimpulan: tidak ada keunggulan.
+s078 <b>Varian rotasi 14 hari, di luar sampel (2024–2026).</b> +21.6R dari 73 transaksi pada enam koin, tetapi hanya +2.6R tanpa NEAR dan SUI. Kesimpulan: hasilnya bergantung pada dua koin.
+s079 <b>Breakout kanal 1 jam, di luar sampel (2024–2026).</b> +153R dari 2 166 transaksi tampak kuat, tetapi dengan biaya dua kali lipat berakhir di sekitar nol (−2.7R), dan tanpa NEAR dan SUI menjadi +27R dengan 2025 yang merugi. Kesimpulan: tidak tangguh.
+s080 Kurva
+s081 Transaksi
+s082 Total akhir
+s083 Rotasi harian, enam koin (sejak Mei 2023)
+s084 Rotasi 14 hari, enam koin
+s085 Rotasi 14 hari, tanpa NEAR dan SUI
+s086 Breakout 1 jam, enam koin
+s087 Breakout 1 jam, biaya dua kali lipat
+s088 Breakout 1 jam, tanpa NEAR dan SUI
+s089 Arahkan kursor atau ketuk grafik untuk membaca nilai pada tanggal mana pun. Tabel memberi angka akhir yang sama tanpa grafik.
+s090 Yang sedang berjalan sekarang
+s091 <b>Catatan paper langsung</b> sejak 19 Des 2026: dua varian di atas yang paling mendekati dipantau setiap jam dengan data publik OKX, dengan biaya yang sama, tanpa order dan tanpa kunci API. Setiap transaksi dipublikasikan di halaman <a href="../paper/">catatan paper langsung</a>, diperbarui setiap hari; dengan kurang dari 30 transaksi tidak ada kesimpulan yang diambil.
+s092 <b>Uji eksekusi di OKX Demo Trading</b>: rotasi harian berjalan dengan uang palsu untuk membuktikan sistemnya bekerja: ukuran posisi, stop pelindung, keluar posisi, pencatatan biaya dan funding, pemulihan setelah gangguan. Yang diukur adalah keandalan, bukan profitabilitas.
+s093 Mengapa kami memublikasikan kegagalan
+s094 Sebagian besar ide yang dijual kepada trader hanya tampak bagus sebelum biaya, hanya pada periode tempat ide itu disetel, atau hanya pada satu koin yang beruntung. Menunjukkan apa yang gagal dalam pengujian yang adil lebih berguna daripada satu lagi kurva yang hanya naik. <a href="../guides/reading-backtests/">Cara membaca backtest</a> (bahasa Inggris) memuat enam pertanyaan yang kami ajukan pada setiap hasil. <a href="../tools/">Alat gratis</a> menerapkan aturan yang sama pada transaksi Anda sendiri: biaya selalu dihitung, dan statistiknya menolak menyebut apa pun sebagai keunggulan jika transaksinya kurang dari 30 atau hasilnya tidak bisa dibedakan dari nol.
+s095 Pengungkapan
+s096 Ini adalah log riset sebuah proyek perangkat lunak, bukan saran investasi, bukan layanan sinyal, dan bukan tawaran untuk mengelola dana. Backtest serta hasil paper atau Demo tidak memprediksi hasil di masa depan. Trading derivatif kripto memiliki risiko kerugian yang tinggi.
+s097 Agar riset ini terus berjalan
+s098 Setiap pengujian di sini, termasuk yang gagal, dipublikasikan gratis. Server, data pasar, dan waktu pengujian dibiayai oleh donasi sukarela. <a href="../#support">Dukung proyek ini</a>.
+s099 Rotasi harian ke pemimpin 7 hari (berjalan di Demo)
+s100 Enam koin
+s101 Varian rotasi 14 hari, di luar sampel
+s102 Tanpa NEAR dan SUI
+s103 Breakout kanal 1 jam, di luar sampel
+s104 Enam koin, biaya dua kali lipat

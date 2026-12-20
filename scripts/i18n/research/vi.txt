@@ -1,0 +1,144 @@
+# Vietnamese translation of research/index.html. Keep HTML tags and href values exactly as in English.
+@meta.title Nhật ký nghiên cứu chiến lược crypto, đã tính chi phí
+@meta.description Kết quả ngoài mẫu đã tính phí, trượt giá và funding của mọi chiến lược chúng tôi kiểm tra trên hợp đồng vĩnh cửu OKX, kể cả các chiến lược thất bại.
+@meta.og_title Mọi chiến lược crypto chúng tôi đã kiểm tra, có tính chi phí
+@meta.locale vi_VN
+@card.kicker Nhật ký nghiên cứu
+@card.title Mọi chiến lược đã kiểm tra, có tính chi phí
+@card.line Kết quả ngoài mẫu, kể cả thất bại
+@card.value +153R → −2.7R
+@card.label một chiến lược breakout khi chi phí tăng gấp đôi
+@card.free Miễn phí · Không quảng cáo · Không cần đăng ký
+@ui.nav.home Tổng quan
+@ui.nav.tools Công cụ
+@ui.nav.play Trò chơi
+@ui.nav.guides Hướng dẫn
+@ui.nav.market Thị trường
+@ui.nav.research Nghiên cứu
+@ui.support Ủng hộ
+@ui.support.long Ủng hộ dự án
+@ui.skip Chuyển đến nội dung
+@ui.menu Menu
+@ui.nav.main Điều hướng chính
+@ui.nav.footer Chân trang
+@ui.theme.dark Chuyển sang giao diện tối
+@ui.theme.light Chuyển sang giao diện sáng
+@ui.contact Liên hệ và góp ý
+@ui.privacy Chúng tôi đếm những gì
+@ui.disclaimer Chỉ nhằm mục đích giáo dục, không phải lời khuyên đầu tư. Giao dịch phái sinh crypto có rủi ro thua lỗ cao.
+@ui.langs Ngôn ngữ
+@pat.trades_per {0} lệnh, {1} / lệnh
+@pat.range_per {0} đến {1} / lệnh
+@pat.pct_year {0} % mỗi năm
+@pat.pct_trade {0} % mỗi lệnh
+@pat.pct_day {0} % mỗi ngày
+@pat.k_of {0} / {1}
+@pat.v_long {0} chỉ long
+@pat.v_ls {0} long+short
+@pat.v_lsl {0} long/short
+@pat.v_daily {0} hằng ngày
+@pat.v_weekly {0} hằng tuần
+s001 Cập nhật 19/12/2026 · Chưa có chiến lược nào vượt qua
+s002 Nhật ký nghiên cứu chiến lược
+s003 Mọi ý tưởng giao dịch chúng tôi kiểm tra đều được liệt kê ở đây, đã tính chi phí và có kết quả trên dữ liệu không dùng để tinh chỉnh, kể cả những ý tưởng thất bại. Chúng tôi công bố để không ai phải tin vào một ảnh chụp backtest.
+s004 Hai phép kiểm tra đã đánh đổ những kết quả trông rất mạnh
+s005 Một chiến lược breakout khung 1 giờ với 2 166 lệnh trông rất mạnh. Khi tăng gấp đôi chi phí, gần với mức khớp lệnh mà một tài khoản thật nhận được, kết quả còn khoảng bằng không.
+s006 Một chiến lược xoay vòng 14 ngày trông mạnh trên sáu đồng coin. Bỏ NEAR và SUI, hai đồng may mắn nhất, gần như không còn gì.
+s007 Cả hai phép kiểm tra đều rẻ và loại được phần lớn các backtest trông đẹp. <a href="../guides/reading-backtests/">Sáu câu hỏi cho mọi backtest</a> (tiếng Anh).
+s008 Chúng tôi kiểm tra như thế nào
+s009 <b>Tinh chỉnh trên quá khứ, đánh giá trên tương lai.</b> Tham số được chọn trên giai đoạn 2021–2023 (2022–2023 với ý tưởng trong ngày). Kết quả được báo cáo trên 2024–2026, giai đoạn mà quá trình tinh chỉnh chưa từng thấy.
+s010 <b>Đã tính chi phí.</b> Phí taker 0.05 % mỗi chiều cộng trượt giá 0.02–0.04 % mỗi chiều; vị thế giữ qua ngày còn trả thêm funding ước tính.
+s011 <b>Kết quả tính bằng R.</b> 1R là số tiền chấp nhận rủi ro trong một lệnh (từ điểm vào đến stop). +0.10R mỗi lệnh nghĩa là lệnh trung bình mang về một phần mười rủi ro của nó sau chi phí.
+s012 <b>Kiểm tra độ vững.</b> Kết quả phải chịu được chi phí gấp đôi và không được phụ thuộc vào một hay hai đồng coin.
+s013 <b>Ngưỡng để đạt.</b> Ít nhất 180 lệnh ngoài mẫu, sáu tháng kết quả ổn định và mức sụt giảm tối đa từ 5 % trở xuống. Trước đó, một chiến lược chỉ là ứng viên, không phải sản phẩm.
+s014 Kết quả
+s015 Dữ liệu: hợp đồng vĩnh cửu USDT trên OKX của BTC, ETH, SOL, SUI, NEAR, AVAX (27 đồng coin cho phép kiểm tra breakout), nến công khai. "Ngoài mẫu" = từ 2024-01 đến 2026-12.
+s016 Ý tưởng
+s017 Kết quả ngoài mẫu
+s018 Độ vững
+s019 Kết luận
+s020 Xoay vòng hằng ngày vào đồng dẫn đầu 7 ngày, stop 2×ATR (chiến lược đang chạy trên Demo)
+s021 354 lệnh từ 2023-05<br>+0.024R / lệnh, PF 1.11
+s022 2024 và 2025 âm; chi phí ăn gần hết lợi thế
+s023 Không có lợi thế
+s024 Biến thể xoay vòng: đồng dẫn đầu 14 ngày, giữ ≥ 7 ngày, chỉ khi BTC nằm trên đường trung bình 50 ngày
+s025 73 lệnh<br>+0.30R / lệnh, PF 1.82
+s026 Chịu được chi phí gấp đôi (+0.26R), nhưng bỏ NEAR và SUI thì giảm còn +0.03R
+s027 Không vững
+s028 Biến thể xoay vòng: đồng dẫn đầu 30 ngày, giữ ≥ 1 ngày, không lọc BTC (chọn từ 18 biến thể theo một quy tắc cố định trước khi xem dữ liệu)
+s029 128 lệnh<br>PF 1.63, +4.8 % trong 3 năm, sụt giảm 1.9 %
+s030 Không có ý nghĩa thống kê sau khi hiệu chỉnh cho 18 phép so sánh; trên 13 đồng coin PF 1.06 và 2025 âm, trên 35 đồng coin 2025 cũng âm
+s031 Do chọn coin, không phải phương pháp
+s032 Breakout kênh giá khung 1 giờ (55 nến), stop 2×ATR, cả long và short
+s033 2 166 lệnh<br>+0.07R / lệnh, PF 1.09
+s034 Khoảng bằng không khi chi phí gấp đôi; bỏ NEAR và SUI thì 2025 âm; không áp dụng được cho 27 đồng coin
+s035 21 chiến lược theo ngày đăng ký trước trên toàn thị trường: xu hướng theo kênh giá, danh mục momentum, các đồng dẫn đầu theo trạng thái của BTC, đảo chiều ngắn hạn (<a href="#search-2026-12">chi tiết</a>)
+s036 Tốt nhất: breakout 20 ngày, 992 lệnh, +0.29R / lệnh, p = 0.006
+s037 Toàn bộ lợi nhuận nằm ở 2024; 2025 và 2026 âm; không có ý nghĩa thống kê trên 270 đồng coin
+s038 Không chiến lược nào vượt qua
+s039 Momentum toàn thị trường, long/short: nhóm một phần năm cao nhất và thấp nhất trong 100 hợp đồng vĩnh cửu giao dịch nhiều nhất theo lợi nhuận 30 ngày, tái cân bằng mỗi 3 ngày (do một agent thứ hai tìm ra sau khi nhìn lại dữ liệu, được triển khai lại ở đây)
+s040 2021–2023 thua lỗ (−35 % năm 2022); không có ý nghĩa thống kê sau 33 biến thể; 2025–2026 dương với các thiết lập lân cận
+s041 Giả thuyết, <a href="../paper/#xmom">theo dõi về phía trước</a> từ 20/12/2026
+s042 15 chiến lược trong ngày đăng ký trước trên dữ liệu 1 giờ: momentum trong ngày, breakout theo biến động, tính mùa vụ theo giờ trong ngày và ngày trong tuần (<a href="#search-2026-12-hourly">chi tiết</a>)
+s043 Mọi biến thể đều âm, từ −0.03 % đến −1.4 % mỗi lệnh hoặc mỗi ngày
+s044 Chi phí khứ hồi (~0.2 %) lớn hơn mức mà bất kỳ quy tắc nào kiếm được
+s045 Breakout khung 5 phút và 15 phút, hồi về theo xu hướng và quay về trung bình (48 biến thể)
+s046 Đã âm ngay trong giai đoạn tinh chỉnh
+s047 Loại bỏ
+s048 Lọc xu hướng + ADX + hồi theo RSI (logic đằng sau nhiều bot "tín hiệu"), từ 5 phút đến 1 giờ
+s049 Âm trên mọi khung thời gian đã kiểm tra
+s050 Tháng 12/2026: 21 chiến lược trên toàn thị trường
+s051 Sau khi các ứng viên sáu đồng coin thất bại, chúng tôi viết một <a href="protocol-2026-12.md">giao thức</a> tìm kiếm mới và công bố trước khi tải dữ liệu: bốn nhóm, 21 biến thể, chi phí khắt khe hơn (phí 0.05 % và trượt giá 0.05 % mỗi chiều, funding 0.03 % mỗi ngày), tinh chỉnh trên 2021–2023 và chỉ nhìn một lần vào 2024–2026. Dữ liệu: nến ngày của mọi hợp đồng vĩnh cửu USDT đang hoạt động trên OKX, 63 đồng coin niêm yết trước 2022 (U22) và tổng cộng 270 đồng.
+s052 <b>Kết quả: không chiến lược nào vượt qua.</b> Chiến lược tốt nhất, breakout kênh giá 20 ngày mua trên mọi đồng coin, có ý nghĩa thống kê ngoài mẫu trên U22 (p = 0.006) và chịu được chi phí gấp đôi lẫn việc bỏ hai đồng tốt nhất. Nhưng toàn bộ lợi nhuận đến từ 2024: 2025 và 2026 âm, và mức sụt giảm lớn hơn gấp đôi lợi nhuận hằng năm. Nó đi theo các pha tăng của thị trường chứ không vượt được chúng. Trên cả 270 đồng coin thì không có ý nghĩa thống kê. Các danh mục momentum, các đồng dẫn đầu theo trạng thái BTC và đảo chiều ngắn hạn đều thua lỗ ngoài mẫu; kết quả của đảo chiều gần như hoàn toàn là chi phí.
+s053 Biến thể (U22, 63 đồng coin)
+s054 Ngoài mẫu, 2024–2026
+s055 Theo năm
+s056 A. Xu hướng theo kênh giá ngày, từng đồng coin
+s057 B. Danh mục momentum cắt ngang, hằng tuần
+s058 C. Trạng thái BTC + 5 đồng dẫn đầu, hằng tuần
+s059 D. Đảo chiều ngắn hạn, trung lập thị trường
+s060 Được chọn trên 2021–2023 theo quy tắc đăng ký trước: A N=20 chỉ long, B L=90 chỉ long, C L=30 BTC>SMA50, D L=7 hằng tuần. Lợi nhuận danh mục tính với mức vị thế gộp bằng 1, trước mọi điều chỉnh rủi ro. Toàn bộ kết quả, kể cả lần chạy trên 270 đồng coin, và mã nguồn: <a href="data/search-2026-12-U22.json">kết quả U22</a>, <a href="data/search-2026-12-ALL.json">tất cả các đồng</a>, <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/tree/main/scripts/research">engine và trình chạy</a>.
+s061 Tháng 12/2026, vòng 2: 15 chiến lược trong ngày trên dữ liệu 1 giờ
+s062 <a href="protocol-2026-12-hourly.md">Giao thức</a> thứ hai, cũng được công bố trước khi tải dữ liệu: nến 1 giờ của cùng 63 đồng coin từ 2021, ba nhóm, 15 biến thể, cùng mức chi phí khắt khe (phí 0.05 % và trượt giá 0.05 % mỗi chiều), tinh chỉnh trên 2021–2023 và chỉ nhìn một lần vào 2024–2026.
+s063 <b>Kết quả: không chiến lược nào vượt qua, và không cái nào đến gần.</b> Mọi biến thể đều thua lỗ ngoài mẫu, phần lớn lỗ nặng. Biến động trong ngày trên nến 1 giờ là có thật, nhưng một lượt vào và ra tốn khoảng 0.2 % giá trị vị thế, nhiều hơn mức bất kỳ quy tắc nào kiếm được mỗi lệnh. Trước chi phí, các biến thể tốt nhất kiếm khoảng 0.1–0.2 % mỗi lệnh (momentum trong ngày khung 1 giờ và breakout biến động rộng nhất); sau chi phí không còn gì. Đó là lý do chúng tôi cảnh báo về stop quá sát và giao dịch quá dày trong các <a href="../guides/break-even-win-rate/">bài hướng dẫn</a>.
+s064 Biến thể (63 đồng coin)
+s065 Số lệnh / ngày, 2024–2026
+s066 Trung bình sau chi phí
+s067 Số năm dương
+s068 E. Momentum trong ngày (từng đồng coin, đóng lúc 00:00 UTC)
+s069 F. Breakout theo biến động (từng đồng coin, đóng lúc 00:00 UTC)
+s070 G. Mùa vụ theo giờ trong ngày và ngày trong tuần (rổ tất cả các đồng)
+s071 long 4 giờ tốt nhất <span class="mut">(giờ long [4, 5, 7, 23])</span>
+s072 long 4 giờ tốt nhất / short 4 giờ kém nhất <span class="mut">(giờ long [4, 5, 7, 23], short [9, 14, 17, 19])</span>
+s073 long 2 ngày tốt nhất trong tuần <span class="mut">(ngày long [1, 5] (0=Thứ Hai))</span>
+s074 Được chọn trên 2021–2023 theo quy tắc đăng ký trước: E H=18 chỉ long, F k=0.8 chỉ long, G long 2 ngày tốt nhất trong tuần; không cái nào có ý nghĩa thống kê (Holm, 5 %). Toàn bộ kết quả: <a href="data/search-2026-12-hourly-U22.json">JSON</a>; mã nguồn: <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/blob/main/scripts/research/hourly.py">hourly.py</a>.
+s075 Kết quả dưới dạng đường cong
+s076 Mỗi đường cộng dồn kết quả của từng lệnh tính bằng R, sau chi phí, theo thứ tự các lệnh được đóng. Một đường đi lên là chưa đủ: phép thử là nó có còn đi lên khi chi phí tăng gấp đôi hoặc khi bỏ hai đồng coin tốt nhất hay không.
+s077 <b>Xoay vòng hằng ngày vào đồng dẫn đầu 7 ngày</b>, chiến lược đang chạy trên Demo. 354 lệnh từ tháng 5/2023 cộng lại được +8.5R, khoảng +0.02R mỗi lệnh: phần lớn đến từ 2023, còn 2024 và 2025 âm. Kết luận: không có lợi thế.
+s078 <b>Biến thể xoay vòng 14 ngày, ngoài mẫu (2024–2026).</b> +21.6R qua 73 lệnh trên sáu đồng coin, nhưng chỉ +2.6R khi bỏ NEAR và SUI. Kết luận: kết quả phụ thuộc vào hai đồng coin.
+s079 <b>Breakout kênh giá khung 1 giờ, ngoài mẫu (2024–2026).</b> +153R qua 2 166 lệnh trông rất mạnh, nhưng khi chi phí gấp đôi thì kết thúc ở khoảng bằng không (−2.7R), và bỏ NEAR và SUI thì còn +27R với năm 2025 thua lỗ. Kết luận: không vững.
+s080 Đường cong
+s081 Số lệnh
+s082 Tổng cuối
+s083 Xoay vòng hằng ngày, sáu đồng coin (từ tháng 5/2023)
+s084 Xoay vòng 14 ngày, sáu đồng coin
+s085 Xoay vòng 14 ngày, bỏ NEAR và SUI
+s086 Breakout 1 giờ, sáu đồng coin
+s087 Breakout 1 giờ, chi phí gấp đôi
+s088 Breakout 1 giờ, bỏ NEAR và SUI
+s089 Rê chuột hoặc chạm vào biểu đồ để đọc giá trị tại bất kỳ ngày nào. Bảng cho các con số cuối cùng giống hệt mà không cần biểu đồ.
+s090 Những gì đang chạy
+s091 <b>Nhật ký paper trực tiếp</b> từ 19/12/2026: hai biến thể ở trên đến gần nhất được theo dõi mỗi giờ trên dữ liệu công khai của OKX, cùng mức chi phí, không đặt lệnh và không dùng khóa API. Mọi lệnh được công bố trên trang <a href="../paper/">nhật ký paper trực tiếp</a>, cập nhật hằng ngày; với ít hơn 30 lệnh thì không rút ra kết luận nào.
+s092 <b>Kiểm tra thực thi trên OKX Demo Trading</b>: chiến lược xoay vòng hằng ngày chạy bằng tiền ảo để chứng minh hạ tầng hoạt động: tính khối lượng, stop bảo vệ, thoát lệnh, hạch toán phí và funding, phục hồi sau sự cố. Nó đo độ tin cậy, không đo khả năng sinh lời.
+s093 Vì sao công bố cả thất bại
+s094 Phần lớn ý tưởng được bán cho trader chỉ trông tốt trước chi phí, chỉ trong giai đoạn đã được tinh chỉnh, hoặc chỉ trên một đồng coin may mắn. Cho thấy điều gì thất bại khi kiểm tra công bằng hữu ích hơn thêm một đường cong chỉ đi lên. <a href="../guides/reading-backtests/">Cách đọc một backtest</a> (tiếng Anh) liệt kê sáu câu hỏi chúng tôi đặt ra cho mọi kết quả. <a href="../tools/">Công cụ miễn phí</a> áp dụng cùng quy tắc cho các lệnh của bạn: chi phí luôn được tính, và phần thống kê từ chối gọi bất cứ điều gì là lợi thế khi có ít hơn 30 lệnh hoặc khi kết quả không phân biệt được với số không.
+s095 Công bố
+s096 Đây là nhật ký nghiên cứu của một dự án phần mềm, không phải lời khuyên đầu tư, không phải dịch vụ tín hiệu và không phải lời mời quản lý vốn. Backtest và kết quả paper hay Demo không dự báo kết quả tương lai. Giao dịch phái sinh crypto có rủi ro thua lỗ cao.
+s097 Để nghiên cứu này tiếp tục
+s098 Mọi phép kiểm tra ở đây, kể cả thất bại, đều được công bố miễn phí. Máy chủ, dữ liệu thị trường và thời gian kiểm tra được chi trả bằng tiền ủng hộ tự nguyện. <a href="../#support">Ủng hộ dự án</a>.
+s099 Xoay vòng hằng ngày vào đồng dẫn đầu 7 ngày (chạy trên Demo)
+s100 Sáu đồng coin
+s101 Biến thể xoay vòng 14 ngày, ngoài mẫu
+s102 Bỏ NEAR và SUI
+s103 Breakout kênh giá 1 giờ, ngoài mẫu
+s104 Sáu đồng coin, chi phí gấp đôi

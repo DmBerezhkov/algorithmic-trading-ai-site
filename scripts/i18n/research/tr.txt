@@ -1,0 +1,144 @@
+# Turkish translation of research/index.html. Keep HTML tags and href values exactly as in English.
+@meta.title Strateji araştırma günlüğü: maliyetleriyle her kripto testi
+@meta.description OKX sürekli vadeli işlemlerinde test ettiğimiz her stratejinin komisyon, kayma ve fonlama dahil örneklem dışı sonuçları, başarısız olanlar dahil.
+@meta.og_title Test ettiğimiz her kripto strateji, maliyetleriyle
+@meta.locale tr_TR
+@card.kicker Araştırma günlüğü
+@card.title Test ettiğimiz her strateji, maliyetleriyle
+@card.line Örneklem dışı sonuçlar, başarısızlar dahil
+@card.value +153R → −2.7R
+@card.label maliyetler ikiye katlanınca bir kırılım stratejisi
+@card.free Ücretsiz · Reklamsız · Kayıt yok
+@ui.nav.home Genel bakış
+@ui.nav.tools Araçlar
+@ui.nav.play Oyunlar
+@ui.nav.guides Rehberler
+@ui.nav.market Piyasa
+@ui.nav.research Araştırma
+@ui.support Destek ol
+@ui.support.long Projeye destek ol
+@ui.skip İçeriğe geç
+@ui.menu Menü
+@ui.nav.main Ana menü
+@ui.nav.footer Alt bilgi
+@ui.theme.dark Koyu temaya geç
+@ui.theme.light Açık temaya geç
+@ui.contact İletişim ve geri bildirim
+@ui.privacy Neyi sayıyoruz
+@ui.disclaimer Yalnızca eğitim amaçlıdır, yatırım tavsiyesi değildir. Kripto türev işlemleri yüksek kayıp riski taşır.
+@ui.langs Dil
+@pat.trades_per {0} işlem, işlem başına {1}
+@pat.range_per işlem başına {0} ile {1} arası
+@pat.pct_year yılda %{0}
+@pat.pct_trade işlem başına %{0}
+@pat.pct_day günde %{0}
+@pat.k_of {0} / {1}
+@pat.v_long {0} yalnız long
+@pat.v_ls {0} long+short
+@pat.v_lsl {0} long/short
+@pat.v_daily {0} günlük
+@pat.v_weekly {0} haftalık
+s001 Güncelleme: 19 Ara 2026 · Henüz hiçbir strateji geçemedi
+s002 Strateji araştırma günlüğü
+s003 Test ettiğimiz her işlem fikri burada maliyetler dahil ve ayarlanmadığı veriler üzerindeki sonuçlarıyla yer alıyor, başarısız olanlar da dahil. Bunu, kimse bir backtest ekran görüntüsüne güvenmek zorunda kalmasın diye yayımlıyoruz.
+s004 Güçlü görünen sonuçları batıran iki test
+s005 2 166 işlemlik 1 saatlik bir kırılım stratejisi güçlü görünüyordu. Gerçek bir hesabın aldığı dolumlara daha yakın olacak şekilde maliyetler ikiye katlanınca sonuç yaklaşık sıfıra indi.
+s006 14 günlük bir rotasyon altı coinde güçlü görünüyordu. En şanslı iki coin olan NEAR ve SUI çıkarılınca neredeyse hiçbir şey kalmadı.
+s007 İki test de ucuzdur ve iyi görünen backtestlerin çoğunu eler. <a href="../guides/reading-backtests/">Her backtest'e sorulacak altı soru</a> (İngilizce).
+s008 Nasıl test ediyoruz
+s009 <b>Geçmişte ayarla, gelecekte değerlendir.</b> Parametreler 2021–2023 üzerinde seçilir (gün içi fikirler için 2022–2023). Sonuçlar, ayarlamanın hiç görmediği 2024–2026 için raporlanır.
+s010 <b>Maliyetler dahil.</b> Taraf başına %0.05 taker komisyonu artı taraf başına %0.02–0.04 kayma; günlük pozisyonlar ayrıca tahmini fonlama öder.
+s011 <b>Sonuçlar R cinsinden.</b> 1R, bir işlemde riske edilen tutardır (girişten stopa). İşlem başına +0.10R, ortalama işlemin maliyetlerden sonra riskinin onda birini kazandırdığı anlamına gelir.
+s012 <b>Sağlamlık testleri.</b> Bir sonuç ikiye katlanmış maliyetlere dayanmalı ve bir ya da iki coine bağlı olmamalıdır.
+s013 <b>Geçme çıtası.</b> En az 180 örneklem dışı işlem, altı ay istikrarlı sonuç ve en fazla %5 maksimum düşüş. O zamana kadar bir strateji ürün değil, adaydır.
+s014 Sonuçlar
+s015 Veri: OKX USDT sürekli vadeli işlemleri BTC, ETH, SOL, SUI, NEAR, AVAX (kırılım kontrolü için 27 coin), herkese açık mumlar. "Örneklem dışı" = 2024-01 ile 2026-12 arası.
+s016 Fikir
+s017 Örneklem dışı sonuç
+s018 Sağlamlık
+s019 Karar
+s020 7 günün liderine günlük rotasyon, stop 2×ATR (Demo'da çalışan strateji)
+s021 2023-05'ten beri 354 işlem<br>işlem başına +0.024R, PF 1.11
+s022 2024 ve 2025 negatif; avantajın çoğunu maliyetler yiyor
+s023 Avantaj yok
+s024 Rotasyon varyantı: 14 günün lideri, en az 7 gün tut, yalnızca BTC 50 günlük ortalamasının üstündeyken
+s025 73 işlem<br>işlem başına +0.30R, PF 1.82
+s026 İkiye katlanmış maliyetlere dayanıyor (+0.26R), ama NEAR ve SUI olmadan +0.03R'ye düşüyor
+s027 Sağlam değil
+s028 Rotasyon varyantı: 30 günün lideri, en az 1 gün tut, BTC filtresi yok (veriye bakmadan önce belirlenen bir kuralla 18 varyant arasından seçildi)
+s029 128 işlem<br>PF 1.63, 3 yılda +%4.8, düşüş %1.9
+s030 18 karşılaştırma için düzeltildikten sonra anlamlı değil; 13 coinde PF 1.06 ve 2025 negatif, 35 coinde de 2025 negatif
+s031 Yöntem değil, coin seçimi
+s032 1 saatlik kanal kırılımı (55 bar), stop 2×ATR, long ve short
+s033 2 166 işlem<br>işlem başına +0.07R, PF 1.09
+s034 İkiye katlanmış maliyetle yaklaşık sıfır; NEAR ve SUI olmadan 2025 negatif; 27 coine genellenmiyor
+s035 Tüm piyasada önceden kaydedilmiş 21 günlük strateji: kanal trendi, momentum portföyleri, BTC rejimine göre liderler, kısa vadeli geri dönüş (<a href="#search-2026-12">ayrıntılar</a>)
+s036 En iyisi: 20 günlük kırılım, 992 işlem, işlem başına +0.29R, p = 0.006
+s037 Kârın tamamı 2024'te; 2025 ve 2026 negatif; 270 coinde anlamlı değil
+s038 Hiçbir strateji geçemedi
+s039 Piyasa geneli momentum, long/short: en çok işlem gören 100 sürekli kontratın 30 günlük getiriye göre en üst ve en alt beşte biri, 3 günde bir yeniden dengeleme (ikinci bir ajan tarafından sonradan bulundu, burada yeniden uygulandı)
+s040 2021–2023 zararda (2022'de −%35); 33 varyanttan sonra anlamlı değil; 2025–2026 yakın ayarlarda pozitif
+s041 Hipotez, 20 Ara 2026'dan itibaren <a href="../paper/#xmom">ileriye dönük izleniyor</a>
+s042 Saatlik veride önceden kaydedilmiş 15 gün içi strateji: gün içi momentum, volatilite kırılımı, günün saati ve haftanın günü mevsimselliği (<a href="#search-2026-12-hourly">ayrıntılar</a>)
+s043 Tüm varyantlar negatif, işlem ya da gün başına −%0.03 ile −%1.4 arası
+s044 Gidiş-dönüş maliyeti (~%0.2) hiçbir kuralın kazandığından fazla
+s045 5 ve 15 dakikalık kırılım, trend geri çekilmesi ve ortalamaya dönüş (48 varyant)
+s046 Ayarlama döneminde bile negatif
+s047 Reddedildi
+s048 Trend filtresi + ADX + RSI geri çekilmesi (birçok "sinyal" botunun arkasındaki mantık), 5 dk ile 1 sa arası
+s049 Test edilen her zaman diliminde negatif
+s050 Aralık 2026: tüm piyasada 21 strateji
+s051 Altı coinlik adaylar başarısız olunca yeni bir arama <a href="protocol-2026-12.md">protokolü</a> yazdık ve veriyi indirmeden önce yayımladık: dört aile, 21 varyant, daha sıkı maliyetler (taraf başına %0.05 komisyon ve %0.05 kayma, günde %0.03 fonlama), 2021–2023 üzerinde ayarlama ve 2024–2026'ya tek bakış. Veri: aktif tüm OKX USDT sürekli kontratlarının günlük mumları, 2022'den önce listelenen 63 coin (U22) ve toplam 270 coin.
+s052 <b>Sonuç: hiçbir strateji geçemedi.</b> En iyisi, her coinde alınan 20 günlük kanal kırılımı, U22'de örneklem dışında anlamlıydı (p = 0.006) ve ikiye katlanmış maliyetlere ve en iyi iki coininin çıkarılmasına dayandı. Ama kârının tamamı 2024'te geldi: 2025 ve 2026 negatifti ve düşüşü yıllık getirisinin iki katından fazlaydı. Piyasanın yükseliş dönemlerini yenmek yerine onları takip ediyor. 270 coinin tamamında anlamlı değildi. Momentum portföyleri, BTC rejimine göre liderler ve kısa vadeli geri dönüş örneklem dışında para kaybetti; geri dönüş sonuçları neredeyse tamamen maliyetten ibaret.
+s053 Varyant (U22, 63 coin)
+s054 Örneklem dışı, 2024–2026
+s055 Yıllara göre
+s056 A. Coin başına günlük kanal trendi
+s057 B. Kesitsel momentum portföyü, haftalık
+s058 C. BTC rejimi + 5 lider, haftalık
+s059 D. Kısa vadeli geri dönüş, piyasa nötr
+s060 Önceden kaydedilmiş kurala göre 2021–2023 üzerinde seçilenler: A N=20 yalnız long, B L=90 yalnız long, C L=30 BTC>SMA50, D L=7 haftalık. Portföy getirileri herhangi bir risk ölçeklemesinden önce, brüt pozisyon 1 ile hesaplandı. 270 coinlik çalışma dahil tüm sonuçlar ve kod: <a href="data/search-2026-12-U22.json">U22 sonuçları</a>, <a href="data/search-2026-12-ALL.json">tüm coinler</a>, <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/tree/main/scripts/research">motor ve çalıştırıcı</a>.
+s061 Aralık 2026, 2. tur: saatlik veride 15 gün içi strateji
+s062 İkinci <a href="protocol-2026-12-hourly.md">protokol</a>, yine veri indirilmeden önce yayımlandı: aynı 63 coinin 2021'den itibaren saatlik mumları, üç aile, 15 varyant, aynı sıkı maliyetler (taraf başına %0.05 komisyon ve %0.05 kayma), 2021–2023 üzerinde ayarlama ve 2024–2026'ya tek bakış.
+s063 <b>Sonuç: hiçbir strateji geçemedi, hiçbiri yaklaşamadı bile.</b> Tüm varyantlar örneklem dışında para kaybetti, çoğu ağır şekilde. Saatlik barlardaki gün içi hareketler gerçek, ama bir gidiş-dönüş pozisyonun yaklaşık %0.2'sine mal oluyor ve bu, bu kuralların herhangi birinin işlem başına kazandığından fazla. Maliyetlerden önce en iyi varyantlar işlem başına yaklaşık %0.1–0.2 kazanıyordu (1 saatlik gün içi momentum ve en geniş volatilite kırılımı); maliyetlerden sonra hiçbir şey kalmadı. <a href="../guides/break-even-win-rate/">Rehberlerde</a> dar stoplara ve sık işleme karşı uyarmamızın nedeni bu.
+s064 Varyant (63 coin)
+s065 İşlem / gün, 2024–2026
+s066 Maliyet sonrası ortalama
+s067 Pozitif yıllar
+s068 E. Gün içi momentum (coin başına, 00:00 UTC'de kapanır)
+s069 F. Volatilite kırılımı (coin başına, 00:00 UTC'de kapanır)
+s070 G. Günün saati ve haftanın günü mevsimselliği (tüm coinlerden sepet)
+s071 en iyi 4 saat long <span class="mut">(long saatler [4, 5, 7, 23])</span>
+s072 en iyi 4 long / en kötü 4 short <span class="mut">(long saatler [4, 5, 7, 23], short [9, 14, 17, 19])</span>
+s073 en iyi 2 gün long <span class="mut">(long günler [1, 5] (0=Pzt))</span>
+s074 Önceden kaydedilmiş kurala göre 2021–2023 üzerinde seçilenler: E H=18 yalnız long, F k=0.8 yalnız long, G en iyi 2 gün long; hiçbiri anlamlı değil (Holm, %5). Tüm sonuçlar: <a href="data/search-2026-12-hourly-U22.json">JSON</a>; kod: <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/blob/main/scripts/research/hourly.py">hourly.py</a>.
+s075 Eğriler halinde sonuçlar
+s076 Her çizgi, maliyetlerden sonra her işlemin R cinsinden sonucunu işlemlerin kapanış sırasına göre toplar. Yükselen bir çizgi yetmez: asıl test, maliyetler ikiye katlandığında ya da en iyi iki coin çıkarıldığında hâlâ yükselip yükselmediğidir.
+s077 <b>7 günün liderine günlük rotasyon</b>, Demo'da çalışan strateji. Mayıs 2023'ten beri 354 işlem toplam +8.5R getirdi, işlem başına yaklaşık +0.02R: hareketin çoğu 2023'te geldi, 2024 ve 2025 negatifti. Karar: avantaj yok.
+s078 <b>14 günlük rotasyon varyantı, örneklem dışı (2024–2026).</b> Altı coinde 73 işlemde +21.6R, ama NEAR ve SUI olmadan yalnızca +2.6R. Karar: sonuç iki coine bağlı.
+s079 <b>1 saatlik kanal kırılımı, örneklem dışı (2024–2026).</b> 2 166 işlemde +153R güçlü görünüyor, ama maliyetler ikiye katlanınca yaklaşık sıfırda bitiyor (−2.7R), NEAR ve SUI olmadan ise zarardaki bir 2025 ile +27R. Karar: sağlam değil.
+s080 Eğri
+s081 İşlemler
+s082 Son toplam
+s083 Günlük rotasyon, altı coin (Mayıs 2023'ten beri)
+s084 14 günlük rotasyon, altı coin
+s085 14 günlük rotasyon, NEAR ve SUI olmadan
+s086 1 saatlik kırılım, altı coin
+s087 1 saatlik kırılım, iki kat maliyet
+s088 1 saatlik kırılım, NEAR ve SUI olmadan
+s089 Herhangi bir tarihteki değerleri okumak için grafiğin üzerine gelin veya dokunun. Tablo aynı son rakamları grafik olmadan verir.
+s090 Şu anda çalışanlar
+s091 19 Ara 2026'dan beri <b>canlı paper kaydı</b>: yukarıdaki en yakın gelen iki varyant, OKX'in herkese açık verileriyle her saat aynı maliyetlerle, emir ve anahtar olmadan izleniyor. Her işlem, günlük güncellenen <a href="../paper/">canlı paper kaydı</a> sayfasında yayımlanıyor; 30'dan az işlemle hiçbir sonuç çıkarılmıyor.
+s092 <b>OKX Demo Trading'de yürütme testi</b>: günlük rotasyon, altyapıyı kanıtlamak için sahte parayla çalışıyor: pozisyon büyüklüğü, koruyucu stoplar, çıkışlar, komisyon ve fonlama muhasebesi, hatalardan sonra toparlanma. Kârlılığı değil, güvenilirliği ölçüyor.
+s093 Başarısızlıkları neden yayımlıyoruz
+s094 Trader'lara satılan fikirlerin çoğu yalnızca maliyetlerden önce, yalnızca ayarlandıkları dönemde ya da yalnızca şanslı tek bir coinde iyi görünür. Adil bir testte neyin başarısız olduğunu göstermek, yalnızca yükselen bir eğri daha göstermekten daha faydalıdır. <a href="../guides/reading-backtests/">Bir backtest nasıl okunur</a> (İngilizce) her sonuca sorduğumuz altı soruyu sıralıyor. <a href="../tools/">Ücretsiz araçlar</a> aynı kuralları sizin işlemlerinize uygular: maliyetler her zaman dahildir ve istatistikler 30'dan az işlemde ya da sonuç sıfırdan ayırt edilemediğinde hiçbir şeye avantaj demez.
+s095 Açıklamalar
+s096 Bu, bir yazılım projesinin araştırma günlüğüdür; yatırım tavsiyesi, sinyal hizmeti veya fon yönetimi teklifi değildir. Backtestler ve paper ya da Demo sonuçları gelecekteki sonuçları öngörmez. Kripto türev işlemleri yüksek kayıp riski taşır.
+s097 Bu araştırmanın sürmesi için
+s098 Başarısızlıklar dahil buradaki her test ücretsiz yayımlanıyor. Sunucu, piyasa verisi ve test süresi gönüllü bağışlarla karşılanıyor. <a href="../#support">Projeye destek olun</a>.
+s099 7 günün liderine günlük rotasyon (Demo'da çalışıyor)
+s100 Altı coin
+s101 14 günlük rotasyon varyantı, örneklem dışı
+s102 NEAR ve SUI olmadan
+s103 1 saatlik kanal kırılımı, örneklem dışı
+s104 Altı coin, iki kat maliyet

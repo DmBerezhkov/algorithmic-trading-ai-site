@@ -1,0 +1,144 @@
+# Spanish translation of research/index.html. Keep HTML tags and href values exactly as in English.
+@meta.title Registro de investigación: cada estrategia cripto probada
+@meta.description Resultados fuera de muestra con comisiones, deslizamiento y funding de cada estrategia que probamos en futuros perpetuos de OKX, fracasos incluidos.
+@meta.og_title Cada estrategia cripto que probamos, con costos
+@meta.locale es_LA
+@card.kicker Registro de investigación
+@card.title Cada estrategia que probamos, con costos
+@card.line Resultados fuera de muestra, fracasos incluidos
+@card.value +153R → −2.7R
+@card.label un breakout con los costos duplicados
+@card.free Gratis · Sin anuncios · Sin registro
+@ui.nav.home Inicio
+@ui.nav.tools Herramientas
+@ui.nav.play Juegos
+@ui.nav.guides Guías
+@ui.nav.market Mercado
+@ui.nav.research Investigación
+@ui.support Apoyar
+@ui.support.long Apoyar el proyecto
+@ui.skip Ir al contenido
+@ui.menu Menú
+@ui.nav.main Principal
+@ui.nav.footer Pie de página
+@ui.theme.dark Cambiar a tema oscuro
+@ui.theme.light Cambiar a tema claro
+@ui.contact Contacto y sugerencias
+@ui.privacy Qué contamos
+@ui.disclaimer Solo con fines educativos, no es asesoramiento de inversión. Operar con derivados cripto conlleva un alto riesgo de pérdida.
+@ui.langs Idioma
+@pat.trades_per {0} operaciones, {1} / operación
+@pat.range_per {0} a {1} / operación
+@pat.pct_year {0} % al año
+@pat.pct_trade {0} % por operación
+@pat.pct_day {0} % por día
+@pat.k_of {0} de {1}
+@pat.v_long {0} solo largos
+@pat.v_ls {0} largos+cortos
+@pat.v_lsl {0} largos/cortos
+@pat.v_daily {0} diario
+@pat.v_weekly {0} semanal
+s001 Actualizado el 19 dic 2026 · Ninguna estrategia ha pasado todavía
+s002 Registro de investigación de estrategias
+s003 Cada idea de trading que probamos aparece aquí con los costos incluidos y con resultados en datos con los que no fue ajustada, incluidas las que fracasaron. Lo publicamos para que nadie tenga que fiarse de una captura de un backtest.
+s004 Dos pruebas que hundieron resultados que parecían sólidos
+s005 Un breakout de 1 hora con 2 166 operaciones parecía sólido. Con los costos duplicados, más cerca de las ejecuciones que obtiene una cuenta real, terminó en aproximadamente cero.
+s006 Una rotación de 14 días parecía sólida en seis monedas. Sin NEAR y SUI, las dos más afortunadas, casi no quedó nada.
+s007 Ambas pruebas son baratas y eliminan la mayoría de los backtests que se ven bien. <a href="../guides/reading-backtests/">Seis preguntas para cualquier backtest</a> (en inglés).
+s008 Cómo probamos
+s009 <b>Ajustar en el pasado, juzgar en el futuro.</b> Los parámetros se eligen con 2021–2023 (2022–2023 para ideas intradía). Los resultados se reportan sobre 2024–2026, un periodo que el ajuste nunca vio.
+s010 <b>Costos incluidos.</b> Comisión taker de 0.05 % por lado más un deslizamiento de 0.02–0.04 % por lado; las posiciones diarias también pagan una estimación del funding.
+s011 <b>Resultados en R.</b> 1R es el monto arriesgado en una operación (de la entrada al stop). +0.10R por operación significa que la operación promedio devolvió una décima parte de su riesgo después de costos.
+s012 <b>Pruebas de robustez.</b> Un resultado debe sobrevivir a costos duplicados y no debe depender de una o dos monedas.
+s013 <b>Listón para aprobar.</b> Al menos 180 operaciones fuera de muestra, seis meses de resultados estables y un drawdown máximo de 5 % o menos. Hasta entonces una estrategia es una candidata, no un producto.
+s014 Resultados
+s015 Datos: futuros perpetuos USDT de OKX en BTC, ETH, SOL, SUI, NEAR y AVAX (27 monedas para la prueba del breakout), velas públicas. "Fuera de muestra" = de 2024-01 a 2026-12.
+s016 Idea
+s017 Resultado fuera de muestra
+s018 Robustez
+s019 Veredicto
+s020 Rotación diaria hacia el líder de 7 días, stop 2×ATR (la estrategia que corre en Demo)
+s021 354 operaciones desde 2023-05<br>+0.024R / operación, PF 1.11
+s022 2024 y 2025 negativos; los costos absorben casi toda la ventaja
+s023 Sin ventaja
+s024 Variante de rotación: líder de 14 días, mantener ≥ 7 días, solo cuando BTC está por encima de su media de 50 días
+s025 73 operaciones<br>+0.30R / operación, PF 1.82
+s026 Resiste costos duplicados (+0.26R), pero sin NEAR y SUI cae a +0.03R
+s027 No robusta
+s028 Variante de rotación: líder de 30 días, mantener ≥ 1 día, sin filtro de BTC (elegida con una regla fijada antes de ver los datos, entre 18 variantes)
+s029 128 operaciones<br>PF 1.63, +4.8 % en 3 años, drawdown 1.9 %
+s030 No significativa tras corregir por 18 comparaciones; con 13 monedas PF 1.06 y 2025 negativo, con 35 monedas 2025 también negativo
+s031 Selección de monedas, no un método
+s032 Breakout de canal de 1 hora (55 barras), stop 2×ATR, largos y cortos
+s033 2 166 operaciones<br>+0.07R / operación, PF 1.09
+s034 Cerca de cero con costos duplicados; sin NEAR y SUI 2025 es negativo; no se generaliza a 27 monedas
+s035 21 estrategias diarias pre-registradas en todo el mercado: tendencia por canal, carteras de momentum, líderes según el régimen de BTC, reversión de corto plazo (<a href="#search-2026-12">detalles</a>)
+s036 Mejor: breakout de 20 días, 992 operaciones, +0.29R / operación, p = 0.006
+s037 Toda la ganancia en 2024; 2025 y 2026 negativos; no significativa con 270 monedas
+s038 Ninguna estrategia aprobó
+s039 Momentum de todo el mercado, largo/corto: quinto superior e inferior de los 100 perpetuos más negociados por rendimiento de 30 días, rebalanceo cada 3 días (encontrada a posteriori por un segundo agente y reimplementada aquí)
+s040 2021–2023 en pérdida (−35 % en 2022); no significativa tras 33 variantes; 2025–2026 positivo con ajustes cercanos
+s041 Hipótesis, <a href="../paper/#xmom">seguida hacia adelante</a> desde el 20 dic 2026
+s042 15 estrategias intradía pre-registradas con datos horarios: momentum intradía, breakout de volatilidad, estacionalidad por hora del día y por día de la semana (<a href="#search-2026-12-hourly">detalles</a>)
+s043 Todas las variantes negativas, de −0.03 % a −1.4 % por operación o por día
+s044 Los costos de ida y vuelta (~0.2 %) superan lo que ganó cualquier regla
+s045 Breakout de 5 y 15 minutos, retroceso en tendencia y reversión a la media (48 variantes)
+s046 Negativas ya en el periodo de ajuste
+s047 Rechazadas
+s048 Filtro de tendencia + ADX + retroceso de RSI (la lógica detrás de muchos bots de "señales"), de 5 m a 1 h
+s049 Negativo en todos los marcos temporales probados
+s050 Diciembre de 2026: 21 estrategias en todo el mercado
+s051 Después de que fallaran las candidatas de seis monedas, escribimos un nuevo <a href="protocol-2026-12.md">protocolo</a> de búsqueda y lo publicamos antes de descargar los datos: cuatro familias, 21 variantes, costos más estrictos (0.05 % de comisión y 0.05 % de deslizamiento por lado, funding de 0.03 % al día), ajuste con 2021–2023 y una sola mirada a 2024–2026. Los datos: velas diarias de todos los perpetuos USDT activos de OKX, 63 monedas listadas antes de 2022 (U22) y 270 en total.
+s052 <b>Resultado: ninguna estrategia aprobó.</b> La mejor, un breakout de canal de 20 días comprado en cada moneda, fue significativa fuera de muestra en U22 (p = 0.006) y sobrevivió a costos duplicados y a la eliminación de sus dos mejores monedas. Pero toda su ganancia llegó en 2024: 2025 y 2026 fueron negativos, y su drawdown fue más del doble de su rendimiento anual. Sigue las fases alcistas del mercado en lugar de superarlas. Con las 270 monedas no fue significativa. Las carteras de momentum, los líderes según el régimen de BTC y la reversión de corto plazo perdieron dinero fuera de muestra; los resultados de la reversión son casi por completo costos.
+s053 Variante (U22, 63 monedas)
+s054 Fuera de muestra, 2024–2026
+s055 Por año
+s056 A. Tendencia por canal diario, por moneda
+s057 B. Cartera de momentum transversal, semanal
+s058 C. Régimen de BTC + 5 líderes, semanal
+s059 D. Reversión de corto plazo, neutral al mercado
+s060 Elegidas con 2021–2023 según la regla pre-registrada: A N=20 solo largos, B L=90 solo largos, C L=30 BTC>SMA50, D L=7 semanal. Los rendimientos de cartera son con exposición bruta 1, antes de cualquier ajuste de riesgo. Resultados completos, incluida la prueba con 270 monedas, y el código: <a href="data/search-2026-12-U22.json">resultados U22</a>, <a href="data/search-2026-12-ALL.json">todas las monedas</a>, <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/tree/main/scripts/research">motor y ejecutor</a>.
+s061 Diciembre de 2026, ronda 2: 15 estrategias intradía con datos horarios
+s062 Segundo <a href="protocol-2026-12-hourly.md">protocolo</a>, de nuevo publicado antes de descargar los datos: velas horarias de las mismas 63 monedas desde 2021, tres familias, 15 variantes, los mismos costos estrictos (0.05 % de comisión y 0.05 % de deslizamiento por lado), ajuste con 2021–2023 y una sola mirada a 2024–2026.
+s063 <b>Resultado: ninguna estrategia aprobó, y ninguna se acercó.</b> Todas las variantes perdieron dinero fuera de muestra, la mayoría con fuerza. Los movimientos intradía en barras horarias son reales, pero una operación de ida y vuelta cuesta alrededor de 0.2 % de la posición, y eso es más de lo que cualquiera de estas reglas ganó por operación. Antes de costos, las mejores variantes ganaban alrededor de 0.1–0.2 % por operación (el momentum intradía de 1 hora y el breakout de volatilidad más amplio); después de costos no quedó nada. Por eso advertimos contra los stops ajustados y el trading frecuente en las <a href="../guides/break-even-win-rate/">guías</a>.
+s064 Variante (63 monedas)
+s065 Operaciones / días, 2024–2026
+s066 Promedio después de costos
+s067 Años positivos
+s068 E. Momentum intradía (por moneda, cierre a las 00:00 UTC)
+s069 F. Breakout de volatilidad (por moneda, cierre a las 00:00 UTC)
+s070 G. Estacionalidad por hora del día y día de la semana (cesta de todas las monedas)
+s071 4 mejores horas en largo <span class="mut">(horas en largo [4, 5, 7, 23])</span>
+s072 4 mejores en largo / 4 peores en corto <span class="mut">(horas en largo [4, 5, 7, 23], en corto [9, 14, 17, 19])</span>
+s073 2 mejores días de la semana en largo <span class="mut">(días en largo [1, 5] (0=lun))</span>
+s074 Elegidas con 2021–2023 según la regla pre-registrada: E H=18 solo largos, F k=0.8 solo largos, G 2 mejores días de la semana en largo; ninguna significativa (Holm, 5 %). Resultados completos: <a href="data/search-2026-12-hourly-U22.json">JSON</a>; código: <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/blob/main/scripts/research/hourly.py">hourly.py</a>.
+s075 Los resultados como curvas
+s076 Cada línea suma el resultado de cada operación en R, después de costos, en el orden en que se cerraron las operaciones. Que una línea suba no basta: la prueba es si sigue subiendo cuando se duplican los costos o se quitan las dos mejores monedas.
+s077 <b>Rotación diaria hacia el líder de 7 días</b>, la estrategia que corre en Demo. 354 operaciones desde mayo de 2023 sumaron +8.5R, alrededor de +0.02R por operación: la mayor parte del movimiento llegó en 2023, y 2024 y 2025 fueron negativos. Veredicto: sin ventaja.
+s078 <b>Variante de rotación de 14 días, fuera de muestra (2024–2026).</b> +21.6R en 73 operaciones en seis monedas, pero solo +2.6R sin NEAR y SUI. Veredicto: el resultado depende de dos monedas.
+s079 <b>Breakout de canal de 1 hora, fuera de muestra (2024–2026).</b> +153R en 2 166 operaciones parece sólido, pero con costos duplicados termina en aproximadamente cero (−2.7R), y sin NEAR y SUI queda en +27R con un 2025 en pérdida. Veredicto: no robusta.
+s080 Curva
+s081 Operaciones
+s082 Total final
+s083 Rotación diaria, seis monedas (desde mayo de 2023)
+s084 Rotación de 14 días, seis monedas
+s085 Rotación de 14 días, sin NEAR y SUI
+s086 Breakout de 1 hora, seis monedas
+s087 Breakout de 1 hora, costos duplicados
+s088 Breakout de 1 hora, sin NEAR y SUI
+s089 Pasa el cursor o toca un gráfico para leer los valores en cualquier fecha. La tabla muestra las mismas cifras finales sin el gráfico.
+s090 Qué está en marcha ahora
+s091 <b>Registro paper en vivo</b> desde el 19 dic 2026: las dos variantes de arriba que más se acercaron se siguen cada hora con datos públicos de OKX, con los mismos costos, sin órdenes y sin claves. Cada operación se publica en la página del <a href="../paper/">registro paper en vivo</a>, actualizada a diario; con menos de 30 operaciones no se saca ninguna conclusión.
+s092 <b>Prueba de ejecución en OKX Demo Trading</b>: la rotación diaria corre con dinero ficticio para comprobar la infraestructura: tamaño de posición, stops de protección, salidas, contabilidad de comisiones y funding, recuperación tras fallos. Mide la fiabilidad, no la rentabilidad.
+s093 Por qué publicamos los fracasos
+s094 La mayoría de las ideas que se venden a los traders solo se ven bien antes de costos, solo en el periodo al que fueron ajustadas o solo en una moneda afortunada. Mostrar lo que falla con una prueba justa es más útil que otra curva que solo sube. <a href="../guides/reading-backtests/">Cómo leer un backtest</a> (en inglés) reúne las seis preguntas que hacemos a cada resultado. Las <a href="../tools/">herramientas gratuitas</a> aplican las mismas reglas a tus propias operaciones: los costos siempre se incluyen, y las estadísticas se niegan a llamar ventaja a nada con menos de 30 operaciones o cuando el resultado no se puede distinguir de cero.
+s095 Avisos
+s096 Este es el registro de investigación de un proyecto de software, no es asesoramiento de inversión, ni un servicio de señales, ni una oferta para gestionar fondos. Los backtests y los resultados paper o Demo no predicen resultados futuros. Operar con derivados cripto conlleva un alto riesgo de pérdida.
+s097 Para que esta investigación continúe
+s098 Cada prueba de esta página, incluidos los fracasos, se publica gratis. El servidor, los datos de mercado y el tiempo de prueba se pagan con donaciones voluntarias. <a href="../#support">Apoya el proyecto</a>.
+s099 Rotación diaria hacia el líder de 7 días (corre en Demo)
+s100 Seis monedas
+s101 Variante de rotación de 14 días, fuera de muestra
+s102 Sin NEAR y SUI
+s103 Breakout de canal de 1 hora, fuera de muestra
+s104 Seis monedas, costos duplicados

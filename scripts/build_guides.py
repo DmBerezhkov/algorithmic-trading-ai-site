@@ -457,7 +457,7 @@ def build():
                 f'<a href="../{nxt["slug"]}/">Next: {html.escape(LIST[nxt["slug"]][0])} →</a></nav>')
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
               "dateModified": g.get("date", UPDATED), "datePublished": g.get("date", UPDATED), "inLanguage": "en",
-              "mainEntityOfPage": BASE + f"guides/{g['slug']}/", "image": BASE + "assets/og-image.png",
+              "mainEntityOfPage": BASE + f"guides/{g['slug']}/", "image": BASE + f"assets/cards/guides-{g['slug']}.png",
               "author": {"@type": "Organization", "name": "Algorithmic Trading AI"},
               "publisher": {"@type": "Organization", "name": "Algorithmic Trading AI"}}
         d = SITE / "guides" / g["slug"]; d.mkdir(parents=True, exist_ok=True)

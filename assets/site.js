@@ -7,7 +7,7 @@
   function label(t) {
     var b = document.getElementById("themeBtn");
     if (!b) return;
-    var s = t === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    var s = t === "dark" ? (b.getAttribute("data-to-light") || "Switch to light theme") : (b.getAttribute("data-to-dark") || "Switch to dark theme");
     b.setAttribute("aria-label", s); b.title = s;
   }
   function apply(t, store) {

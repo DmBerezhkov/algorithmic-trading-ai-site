@@ -3,19 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Break-even win rate: how fees and tight stops move it — Algorithmic Trading AI</title>
-<meta name="description" content="What win rate does a 2:1 trade need to break even once fees and slippage are paid? Formula, worked examples, and why tight stops push the break-even win rate up.">
+<!--SEO-->
+<title>Break-even win rate: how fees and tight stops move it</title>
+<meta name="description" content="What win rate does a 2:1 trade need once fees and slippage are paid? The formula, worked examples and why a tight stop pushes it from 33 % to 44 %.">
 <link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/break-even-win-rate/">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101725" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Algorithmic Trading AI">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Break-even win rate: how fees and tight stops move it">
-<meta property="og:description" content="What win rate does a 2:1 trade need to break even once fees and slippage are paid? Formula, worked examples, and why tight stops push the break-even win rate up.">
+<meta property="og:description" content="What win rate does a 2:1 trade need once fees and slippage are paid? The formula, worked examples and why a tight stop pushes it from 33 % to 44 %.">
 <meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/break-even-win-rate/">
-<meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
+<meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/cards/guides-break-even-win-rate.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Break-even win rate: how fees and tight stops move it">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Break-even win rate: how fees and tight stops move it">
+<meta name="twitter:description" content="What win rate does a 2:1 trade need once fees and slippage are paid? The formula, worked examples and why a tight stop pushes it from 33 % to 44 %.">
+<meta name="twitter:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/cards/guides-break-even-win-rate.png">
+<!--/SEO-->
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <script>try{var t=localStorage.getItem("atai-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
@@ -75,9 +84,9 @@ main.article{max-width:712px}
 <div id="progress" aria-hidden="true"></div>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="site-bar">
-<a class="brand" href="../../"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#154ecc"/><path d="M6 23 L13 15 L18 19 L26 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Algorithmic Trading <b>AI</b></span></a>
+<a class="brand" href="../../" dir="ltr"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#154ecc"/><path d="M6 23 L13 15 L18 19 L26 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Algorithmic Trading <b>AI</b></span></a>
 <nav class="topnav" id="topnav" aria-label="Main"><a href="../../">Overview</a><a href="../../tools/">Free tools</a><a href="../../play/">Play</a><a href="../../guides/" aria-current="page">Guides</a><a href="../../market/">Market</a><a href="../../research/">Research log</a></nav>
-<div class="controls"><a class="give" href="../../#support"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.3 5.5c-2.3-2.3-6-1.9-8.3.9-2.3-2.8-6-3.2-8.3-.9-2.5 2.6-2 6 .5 8.5L12 21l7.8-7c2.5-2.5 3-5.9.5-8.5Z"/></svg><span>Support</span></a><button type="button" id="themeBtn" aria-label="Switch theme" title="Switch theme"><svg class="i-moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 14a8.95 8.95 0 0 1-10.9-11A9 9 0 1 0 20.8 14Z"/></svg><svg class="i-sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button><button type="button" class="menu" id="menuBtn" aria-controls="topnav" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+<div class="controls"><a class="give" href="../../#support"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.3 5.5c-2.3-2.3-6-1.9-8.3.9-2.3-2.8-6-3.2-8.3-.9-2.5 2.6-2 6 .5 8.5L12 21l7.8-7c2.5-2.5 3-5.9.5-8.5Z"/></svg><span>Support</span></a><button type="button" id="themeBtn" data-to-dark="Switch to dark theme" data-to-light="Switch to light theme" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="i-moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 14a8.95 8.95 0 0 1-10.9-11A9 9 0 1 0 20.8 14Z"/></svg><svg class="i-sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button><button type="button" class="menu" id="menuBtn" aria-controls="topnav" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </div></header>
 <main id="content" tabindex="-1" class="article">
 <article class="prose">
@@ -116,8 +125,8 @@ break-even win rate = 10.312 ÷ (10.312 + 19.664) = 34.4 %</div>
 <nav class="further" aria-label="More guides"><a href="../#risk">All guides</a><a href="../r-multiples/">Next: How to read results in R →</a></nav>
 <aside class="support-line" aria-label="Support"><p>Free to read. No ads, no sign-up, no cookies.</p><a href="../../#support"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.3 5.5c-2.3-2.3-6-1.9-8.3.9-2.3-2.8-6-3.2-8.3-.9-2.5 2.6-2 6 .5 8.5L12 21l7.8-7c2.5-2.5 3-5.9.5-8.5Z"/></svg>Support the project</a></aside>
 </main>
-<footer class="site-foot"><div class="in"><p>Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p><nav aria-label="Footer"><span>© Algorithmic Trading AI</span><a href="../../contact/">Contact and feedback</a><a href="../../contact/#privacy">What we count</a><a href="../../#support">Support the project</a></nav></div></footer>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Break-even win rate: how fees and tight stops move it", "description": "What win rate does a 2:1 trade need to break even once fees and slippage are paid? Formula, worked examples, and why tight stops push the break-even win rate up.", "dateModified": "2026-12-19", "datePublished": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/break-even-win-rate/", "image": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png", "author": {"@type": "Organization", "name": "Algorithmic Trading AI"}, "publisher": {"@type": "Organization", "name": "Algorithmic Trading AI"}}</script>
+<footer class="site-foot"><div class="in"><p>Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p><nav aria-label="Footer"><span dir="ltr">© Algorithmic Trading AI</span><a href="../../contact/">Contact and feedback</a><a href="../../contact/#privacy">What we count</a><a href="../../#support">Support the project</a></nav></div></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Break-even win rate: how fees and tight stops move it", "description": "What win rate does a 2:1 trade need to break even once fees and slippage are paid? Formula, worked examples, and why tight stops push the break-even win rate up.", "dateModified": "2026-12-19", "datePublished": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/break-even-win-rate/", "image": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/cards/guides-break-even-win-rate.png", "author": {"@type": "Organization", "name": "Algorithmic Trading AI"}, "publisher": {"@type": "Organization", "name": "Algorithmic Trading AI"}}</script>
 <script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+"%";}addEventListener("scroll",u,{passive:true});u();})();</script>
 </body>
 </html>

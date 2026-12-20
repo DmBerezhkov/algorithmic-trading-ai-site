@@ -2,8 +2,13 @@
 Used by build_guides.py and apply_layout.py so every page has the same chrome."""
 import re
 
-NAV = [("", "Overview"), ("tools/", "Free tools"), ("play/", "Play"), ("guides/", "Guides"),
-       ("market/", "Market"), ("research/", "Research log")]
+NAV = [("", "nav.home"), ("tools/", "nav.tools"), ("play/", "nav.play"), ("guides/", "nav.guides"),
+       ("market/", "nav.market"), ("research/", "nav.research")]
+EN = {"nav.home": "Overview", "nav.tools": "Free tools", "nav.play": "Play", "nav.guides": "Guides", "nav.market": "Market",
+      "nav.research": "Research log", "support": "Support", "support.long": "Support the project", "skip": "Skip to content",
+      "menu": "Menu", "nav.main": "Main", "nav.footer": "Footer", "theme.dark": "Switch to dark theme",
+      "theme.light": "Switch to light theme", "contact": "Contact and feedback", "privacy": "What we count",
+      "disclaimer": "Education only, not investment advice. Trading crypto derivatives involves a high risk of loss."}
 
 LOGO = ('<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#154ecc"/>'
         '<path d="M6 23 L13 15 L18 19 L26 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -24,16 +29,17 @@ def head_assets(pre):
             f'<script defer src="{pre}assets/site.js"></script>')
 
 
-def header(pre, current):
-    links = "".join(f'<a href="{pre}{href}"' + (' aria-current="page"' if key_of(href) == current else '') + f'>{label}</a>'
-                    for href, label in NAV)
-    return (f'<a class="skip" href="#content">Skip to content</a>\n'
+def header(pre, current, t=None):
+    t = {**EN, **(t or {})}
+    links = "".join(f'<a href="{pre}{href}"' + (' aria-current="page"' if key_of(href) == current else '') + f'>{t[key]}</a>'
+                    for href, key in NAV)
+    return (f'<a class="skip" href="#content">{t["skip"]}</a>\n'
             f'<header class="site"><div class="site-bar">\n'
-            f'<a class="brand" href="{pre}">{LOGO}<span>Algorithmic Trading <b>AI</b></span></a>\n'
-            f'<nav class="topnav" id="topnav" aria-label="Main">{links}</nav>\n'
-            f'<div class="controls"><a class="give" href="{pre}#support">{ICON["heart"]}<span>Support</span></a>'
-            f'<button type="button" id="themeBtn" aria-label="Switch theme" title="Switch theme">{ICON["moon"]}{ICON["sun"]}</button>'
-            f'<button type="button" class="menu" id="menuBtn" aria-controls="topnav" aria-expanded="false" aria-label="Menu">{ICON["menu"]}</button></div>\n'
+            f'<a class="brand" href="{pre}" dir="ltr">{LOGO}<span>Algorithmic Trading <b>AI</b></span></a>\n'
+            f'<nav class="topnav" id="topnav" aria-label="{t["nav.main"]}">{links}</nav>\n'
+            f'<div class="controls"><a class="give" href="{pre}#support">{ICON["heart"]}<span>{t["support"]}</span></a>'
+            f'<button type="button" id="themeBtn" data-to-dark="{t["theme.dark"]}" data-to-light="{t["theme.light"]}" aria-label="{t["theme.dark"]}" title="{t["theme.dark"]}">{ICON["moon"]}{ICON["sun"]}</button>'
+            f'<button type="button" class="menu" id="menuBtn" aria-controls="topnav" aria-expanded="false" aria-label="{t["menu"]}">{ICON["menu"]}</button></div>\n'
             f'</div></header>')
 
 
@@ -41,12 +47,13 @@ def key_of(href):
     return href.strip("/") or "home"
 
 
-def footer(pre, extra=""):
+def footer(pre, extra="", t=None):
+    t = {**EN, **(t or {})}
     extra = f'<p>{extra}</p>' if extra else ""
     return (f'<footer class="site-foot"><div class="in">{extra}'
-            f'<p>Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p>'
-            f'<nav aria-label="Footer"><span>© Algorithmic Trading AI</span><a href="{pre}contact/">Contact and feedback</a>'
-            f'<a href="{pre}contact/#privacy">What we count</a><a href="{pre}#support">Support the project</a></nav>'
+            f'<p>{t["disclaimer"]}</p>'
+            f'<nav aria-label="{t["nav.footer"]}"><span dir="ltr">© Algorithmic Trading AI</span><a href="{pre}contact/">{t["contact"]}</a>'
+            f'<a href="{pre}contact/#privacy">{t["privacy"]}</a><a href="{pre}#support">{t["support.long"]}</a></nav>'
             f'</div></footer>')
 
 
