@@ -29,6 +29,7 @@
 .review div.good{border-color:var(--pos)}.review div.mid{border-color:#c9a227}.review div.bad{border-color:var(--neg)}
 .review p{margin:2px 0;font-size:15px}
 </style>
+<script defer src="../../assets/count.js"></script>
 </head>
 <body>
 <main>
@@ -81,6 +82,7 @@ function show(){
   box.querySelector(".opts button").focus({preventScroll:true});
 }
 function result(){
+  if(window.ataiEvent)ataiEvent("quiz-finished");
   var score=0;ans.forEach(function(k,j){score+=Q[j].a[k][1];});
   var t=score<=7?["Gambler, for now","Your habits lean towards betting rather than trading. That is fixable: the answers below show which habits cost the most."]:
         score<=14?["Learning trader","Some habits are already a trader's, others still a gambler's. The red and yellow answers below are where the money leaks."]:
@@ -94,7 +96,7 @@ function result(){
   box.innerHTML=h+'</div></div>';
   document.getElementById("again").addEventListener("click",function(){i=0;ans=[];show();});
   document.getElementById("share").addEventListener("click",function(){
-    var txt="My trading habits scored "+score+"/20 on \"Trader or gambler?\": "+t[0]+". Ten honest questions:",url=location.href.split("#")[0];
+    if(window.ataiEvent)ataiEvent("quiz-share");var txt="My trading habits scored "+score+"/20 on \"Trader or gambler?\": "+t[0]+". Ten honest questions:",url=location.href.split("#")[0];
     if(navigator.share)navigator.share({title:"Trader or gambler?",text:txt,url:url}).catch(function(){});
     else if(navigator.clipboard)navigator.clipboard.writeText(txt+" "+url).then(function(){document.getElementById("share").textContent="Copied";});
   });

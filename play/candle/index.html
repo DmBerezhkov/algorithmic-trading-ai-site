@@ -42,6 +42,7 @@
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 kbd{font:12px ui-monospace,monospace;border:1px solid var(--bd);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--mut)}
 </style>
+<script defer src="../../assets/count.js"></script>
 </head>
 <body>
 <main>
@@ -179,6 +180,7 @@ function finish(){
   var best=parseInt(store("candle_best")||"0",10);if(played===ROUNDS&&st.correct>best){store("candle_best",String(st.correct));best=st.correct;}
   $("best").textContent=best?"Your best on this device: "+best+" / 20.":"";
   $("end").classList.add("on");$("again").focus();
+  if(window.ataiEvent)ataiEvent("candle-finished");
 }
 [].forEach.call(document.querySelectorAll(".lev button"),function(b){b.addEventListener("click",function(){
   lev=+b.dataset.lev;[].forEach.call(document.querySelectorAll(".lev button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
@@ -190,7 +192,7 @@ $("next").addEventListener("click",function(){next();});
 $("again").addEventListener("click",start);
 $("share").addEventListener("click",function(){
   var txt="I guessed "+$("final").textContent+" daily candles on real crypto charts. A coin flip gets 6–14. Can you beat it?";
-  var url=location.href.split("#")[0];
+  var url=location.href.split("#")[0];if(window.ataiEvent)ataiEvent("candle-share");
   if(navigator.share){navigator.share({title:"Guess the next candle",text:txt,url:url}).catch(function(){});}
   else if(navigator.clipboard){navigator.clipboard.writeText(txt+" "+url).then(function(){$("share").textContent="Copied";});}
 });

@@ -31,6 +31,7 @@
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .big{font-size:26px;font-weight:750;font-variant-numeric:tabular-nums;margin:4px 0}
 </style>
+<script defer src="../../assets/count.js"></script>
 </head>
 <body>
 <main>
@@ -108,6 +109,7 @@ function pickSide(side){
   realBtn.querySelector("span").textContent="Real: "+cur.s.coin+" from "+d0;
   $("rorHud").textContent="Round "+round+" of 10 · Correct "+correct;
   if(round>=10){
+    if(window.ataiEvent)ataiEvent("realchart-finished");
     $("rorMsg").innerHTML="<b>"+correct+" of 10.</b> "+(correct>=3&&correct<=7?"Nine in ten people who simply guess score 3 to 7: the order of daily moves carries little you can see by eye.":correct>7?"Better than nine in ten guessers. Some real charts trend in a way shuffling destroys; play again and see if it holds.":"Below what guessing usually gives: the shuffled charts looked more real to you than the real ones.")+" This is why patterns on a chart need testing before they are trusted.";
     $("rorNext").textContent="Play again";$("rorNext").hidden=false;round=11;
   }else{$("rorMsg").textContent=ok?"Right.":"Wrong, it was the other one.";$("rorNext").textContent="Next pair";$("rorNext").hidden=false;}

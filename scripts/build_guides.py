@@ -357,6 +357,7 @@ def page(path, title, desc, body, pre, json_ld):
 <meta name="twitter:card" content="summary_large_image">
 <style>
 {CSS}</style>
+<script defer src="{pre}assets/count.js"></script>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>

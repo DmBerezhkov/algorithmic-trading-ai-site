@@ -9,6 +9,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/play.css">
 <style>.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.chips label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 12px;border:1px solid var(--bd);border-radius:999px;color:var(--tx);cursor:pointer}.chips input{width:auto;margin:0}.chips label:has(input:checked){border-color:var(--ac);background:var(--raise)}textarea{min-height:150px;resize:vertical}</style>
+<script defer src="../assets/count.js"></script>
 </head>
 <body>
 <main>
@@ -50,6 +51,7 @@ document.getElementById("fb").addEventListener("submit",function(e){
   if(!m){f.msg.focus();return;}
   var subj="[Algorithmic Trading AI] "+t+(pg?": "+pg:"");
   var body=m+"\n\n—\n"+(n?"From: "+n+"\n":"")+(pg?"Page: "+pg+"\n":"")+"Sent from "+location.origin+location.pathname.replace(/contact\/$/,"");
+  if(window.ataiEvent)ataiEvent("contact-mail-opened");
   location.href="mailto:"+addr+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
 });
 })();
