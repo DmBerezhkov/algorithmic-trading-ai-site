@@ -20,7 +20,7 @@
   var S = {};
 
   S.en = {
-    "app.title": "Free crypto risk calculator and trade journal — Algorithmic Trading AI",
+    "app.title": "Free crypto risk calculator and trade journal",
     "brand.tools": "Tools",
     "nav.label": "Site sections",
     "support.title": "Free tools, kept free by donations",
@@ -182,7 +182,7 @@
   };
 
   S.es = {
-    "app.title": "Calculadora de riesgo cripto y diario de operaciones gratis — Algorithmic Trading AI",
+    "app.title": "Calculadora de riesgo cripto y diario de operaciones gratis",
     "brand.tools": "Herramientas",
     "nav.label": "Secciones del sitio",
     "support.title": "Herramientas gratuitas, sostenidas por donaciones",
@@ -344,7 +344,7 @@
   };
 
   S["pt-BR"] = {
-    "app.title": "Calculadora de risco cripto e diário de operações grátis — Algorithmic Trading AI",
+    "app.title": "Calculadora de risco cripto e diário de operações grátis",
     "brand.tools": "Ferramentas",
     "nav.label": "Seções do site",
     "support.title": "Ferramentas gratuitas, mantidas por doações",
@@ -506,7 +506,7 @@
   };
 
   S.tr = {
-    "app.title": "Ücretsiz kripto risk hesaplayıcı ve işlem günlüğü — Algorithmic Trading AI",
+    "app.title": "Ücretsiz kripto risk hesaplayıcı ve işlem günlüğü",
     "brand.tools": "Araçlar",
     "nav.label": "Site bölümleri",
     "support.title": "Bağışlarla ücretsiz kalan araçlar",
@@ -668,7 +668,7 @@
   };
 
   S.vi = {
-    "app.title": "Máy tính rủi ro crypto và nhật ký giao dịch miễn phí — Algorithmic Trading AI",
+    "app.title": "Máy tính rủi ro crypto và nhật ký giao dịch miễn phí",
     "brand.tools": "Công cụ",
     "nav.label": "Các mục của trang",
     "support.title": "Công cụ miễn phí, duy trì nhờ ủng hộ",
@@ -830,7 +830,7 @@
   };
 
   S.id = {
-    "app.title": "Kalkulator risiko kripto dan jurnal trading gratis — Algorithmic Trading AI",
+    "app.title": "Kalkulator risiko kripto dan jurnal trading gratis",
     "brand.tools": "Alat",
     "nav.label": "Bagian situs",
     "support.title": "Alat gratis, tetap gratis berkat donasi",
@@ -992,7 +992,7 @@
   };
 
   S.ar = {
-    "app.title": "حاسبة مخاطر العملات الرقمية وسجل الصفقات مجانًا — Algorithmic Trading AI",
+    "app.title": "حاسبة مخاطر العملات الرقمية وسجل الصفقات مجانًا",
     "brand.tools": "الأدوات",
     "nav.label": "أقسام الموقع",
     "support.title": "أدوات مجانية تستمر بفضل التبرعات",
