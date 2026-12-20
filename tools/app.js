@@ -37,6 +37,9 @@
     var info = I.info(lang);
     document.documentElement.lang = lang;
     document.documentElement.dir = info.dir || "ltr";
+    $all('[data-i18n="nav.research"]').forEach(function (el) {
+      el.setAttribute("href", lang === "en" ? "../research/" : "../research/" + lang.toLowerCase() + "/");
+    });
     $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
     $all("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.dataset.i18nPh); });
     $all("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
