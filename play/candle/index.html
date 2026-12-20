@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guess the next candle: a crypto chart game on real data — Algorithmic Trading AI</title>
+<meta name="description" content="Thirty real daily candles of a hidden coin. Will tomorrow close higher or lower? Twenty rounds, optional leverage with real liquidation wicks, and an honest score against a coin flip.">
+<link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/candle/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Algorithmic Trading AI">
+<meta property="og:title" content="Guess the next candle — can you beat a coin flip?">
+<meta property="og:description" content="Real OKX daily candles, hidden coin and date. Higher or lower tomorrow? Try leverage and watch the wicks.">
+<meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/candle/">
+<meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/play.css">
+<style>
+.hud{display:flex;gap:10px 18px;flex-wrap:wrap;font-variant-numeric:tabular-nums;font-size:15px;color:var(--mut)}
+.hud b{color:var(--tx);font-size:17px}
+.chart{position:relative;margin:10px 0 6px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.lev{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.lev span{font-size:14px;color:var(--mut);margin-inline-end:4px}
+.lev button{min-height:40px;padding:6px 14px;border-radius:999px;font-size:15px}
+.lev button[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.liq{font-size:14px;color:var(--mut);min-height:1.4em}
+.guess{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.guess button{min-height:60px;font-size:18px}
+.guess .up{border-color:var(--pos);color:var(--pos)}.guess .down{border-color:var(--neg);color:var(--neg)}
+.guess .up:hover{background:var(--pos);color:#fff}.guess .down:hover{background:var(--neg);color:#fff}
+.reveal{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--raise);display:none}
+.reveal.on{display:block}
+.reveal .big{font-size:22px;font-weight:700;margin:0 0 4px}
+.end{display:none}.end.on{display:block}
+.score{font-size:44px;font-weight:800;letter-spacing:-.02em;margin:0;font-variant-numeric:tabular-nums}
+.band{position:relative;height:34px;margin:14px 0 4px;border-radius:8px;background:var(--raise)}
+.band i{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ac) 22%,transparent);border-radius:8px}
+.band b{position:absolute;top:-6px;bottom:-6px;width:4px;margin-inline-start:-2px;background:var(--tx);border-radius:2px}
+.band small{position:absolute;top:38px;font-size:12px;color:var(--mut);transform:translateX(-50%)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+kbd{font:12px ui-monospace,monospace;border:1px solid var(--bd);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><a href="../../">Overview</a><a href="../../tools/">Free tools</a><a href="../">Play</a><a href="../../guides/">Guides</a><a href="../../market/">Market</a><a href="../../research/">Research log</a><a class="nav-sup" href="../../#support">Support the project</a></nav>
+<header>
+<h1>Guess the next candle</h1>
+<p class="lead">Thirty real daily candles of a hidden coin. Will tomorrow close higher or lower than today? Twenty rounds. The coin and the date are revealed after each guess.</p>
+</header>
+
+<section class="card" id="game" aria-live="polite">
+<div class="hud"><span>Round <b id="round">1</b>/20</span><span>Correct <b id="correct">0</b></span><span>Balance <b id="balance">1,000</b> USDT</span></div>
+<div class="chart" id="chart"><p class="mut">Loading real candles…</p></div>
+<div class="lev" role="group" aria-label="Leverage"><span>Leverage</span>
+<button data-lev="1" aria-pressed="true">1×</button><button data-lev="5" aria-pressed="false">5×</button><button data-lev="20" aria-pressed="false">20×</button><button data-lev="50" aria-pressed="false">50×</button></div>
+<p class="liq" id="liq"></p>
+<div class="guess" id="guess">
+<button class="up" id="up" disabled>▲ Higher <kbd>↑</kbd></button>
+<button class="down" id="down" disabled>▼ Lower <kbd>↓</kbd></button>
+</div>
+<div class="reveal" id="reveal"><p class="big" id="verdict"></p><p id="detail" style="margin:0 0 10px"></p><button class="primary" id="next">Next candle <kbd>Enter</kbd></button></div>
+<div class="end" id="end">
+<p class="mut" style="margin:0">Your result</p>
+<p class="score" id="final"></p>
+<p id="finalNote"></p>
+<div class="band" id="band" aria-hidden="true"></div>
+<p class="mut" style="margin-top:26px">The shaded band is where 95 % of people who simply flip a coin end up over 20 rounds (6 to 14 correct). A result inside it says nothing about skill, in either direction.</p>
+<p id="levNote"></p>
+<div class="row"><button class="primary" id="again">Play again</button><button id="share">Share my result</button></div>
+<p class="mut" id="best" style="margin-top:12px"></p>
+</div>
+</section>
+
+<section class="card">
+<h2>What this game shows</h2>
+<p>Most people score close to ten out of twenty, the same as a coin. Daily crypto moves are hard to call from the chart alone, which is why our <a href="../../research/">research log</a> found no simple rule that survives costs. Leverage does not change the odds; it changes how often a normal wick wipes the position out before the close. At 20× a move of about 4.5 % against you is enough, and the wicks in this game are the real ones.</p>
+<p class="mut">Data: OKX USDT perpetual swaps, daily candles (UTC), 12 coins, mid-2020 to December 2026. Positions use 100 USDT margin per round, 0.05 % fee per side, and are liquidated when the day's wick moves 0.5 % less than the full margin against them. A game, not advice.</p>
+</section>
+
+<section class="card support">
+<h2>Free games, no ads, no tracking</h2>
+<p>If you enjoyed it, you can <a href="../../#support">support the project</a>.</p>
+</section>
+<footer>© Algorithmic Trading AI. · <a href="../../contact/">Contact and feedback</a></footer>
+</main>
+<script>
+(function(){
+"use strict";
+var ROUNDS=20, WINDOW=30, MARGIN=100, FEE=0.0005, MM=0.005;
+var DATA=null, st=null, lev=1, cur=null, busy=false;
+var $=function(id){return document.getElementById(id);};
+function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function sgn(n,d){return (n>0?"+":n<0?"−":"")+fmt(Math.abs(n),d);}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+
+function decode(c){
+  var p=c.first_prev_close,o=[],t0=Date.parse(c.start+"T00:00:00Z");
+  for(var i=0;i<c.c.length;i++){var r=c.c[i];o.push({o:p*(1+r[0]/1e4),h:p*(1+r[1]/1e4),l:p*(1+r[2]/1e4),c:p*(1+r[3]/1e4),t:t0+i*864e5});p=o[i].c;}
+  return {coin:c.coin,k:o};
+}
+function pick(){
+  var s=DATA[Math.floor(Math.random()*DATA.length)];
+  var t=WINDOW-1+Math.floor(Math.random()*(s.k.length-WINDOW-1));
+  return {s:s,t:t};
+}
+function liqMove(L){return L<=1?null:1/L-MM;}
+function draw(reveal){
+  var k=cur.s.k, t=cur.t, a=k.slice(t-WINDOW+1,t+1), nx=k[t+1], base=k[t].c;
+  var all=reveal?a.concat([nx]):a, hi=-1e9, lo=1e9;
+  all.forEach(function(x){hi=Math.max(hi,x.h/base-1);lo=Math.min(lo,x.l/base-1);});
+  var L=liqMove(lev);
+  if(L!==null&&!reveal){hi=Math.max(hi,Math.min(L,0.25));lo=Math.min(lo,Math.max(-L,-0.25));}
+  var narrow=($("chart").clientWidth||800)<520, W=800,H=narrow?640:360,fs=narrow?26:12,ml=8,mr=narrow?100:58,mt=14,mb=14,n=WINDOW+1,cw=(W-ml-mr)/n;
+  var y=function(v){return mt+(hi-v)/(hi-lo||1)*(H-mt-mb);};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Thirty daily candles of a hidden coin'+(reveal?' and the revealed next candle':'')+'">';
+  var step=[0.01,0.02,0.05,0.1,0.2,0.5][0];
+  var range=hi-lo;[0.01,0.02,0.05,0.1,0.2,0.5,1].some(function(v){step=v;return range/v<=6;});
+  for(var g=Math.ceil(lo/step)*step;g<=hi+1e-9;g+=step){
+    s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y(g).toFixed(1)+'" y2="'+y(g).toFixed(1)+'" stroke="var(--bd)" stroke-width="'+(Math.abs(g)<1e-9?1.6:1)+'"/>';
+    s+='<text x="'+(W-mr+6)+'" y="'+(y(g)+fs/3).toFixed(1)+'" style="font-size:'+fs+'px">'+(g>0?"+":"")+Math.round(g*100)+' %</text>';
+  }
+  if(L!==null&&!reveal){
+    [L,-L].forEach(function(v){if(v<=hi&&v>=lo)s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="var(--heart)" stroke-dasharray="8 6" stroke-width="'+(narrow?3:1.5)+'"/>';});
+  }
+  all.forEach(function(x,i){
+    var up=x.c>=x.o, col=up?"var(--pos)":"var(--neg)", cx=ml+cw*(i+0.5), bw=Math.max(2,cw*0.62);
+    var isNext=reveal&&i===all.length-1;
+    if(isNext)s+='<rect x="'+(cx-cw/2).toFixed(1)+'" y="'+mt+'" width="'+cw.toFixed(1)+'" height="'+(H-mt-mb)+'" fill="var(--raise)"/>';
+    s+='<line x1="'+cx.toFixed(1)+'" x2="'+cx.toFixed(1)+'" y1="'+y(x.h/base-1).toFixed(1)+'" y2="'+y(x.l/base-1).toFixed(1)+'" stroke="'+col+'" stroke-width="'+(narrow?3:1.5)+'"/>';
+    var y1=y(Math.max(x.o,x.c)/base-1),y2=y(Math.min(x.o,x.c)/base-1);
+    s+='<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1.5,y2-y1).toFixed(1)+'" rx="1.5" fill="'+col+'"'+(isNext?' stroke="var(--tx)" stroke-width="1.5"':'')+'/>';
+  });
+  if(!reveal){var cx=ml+cw*(WINDOW+0.5);s+='<text x="'+cx.toFixed(1)+'" y="'+(y(0)-10).toFixed(1)+'" text-anchor="middle" style="font-size:'+(fs*1.8)+'px;font-weight:700;fill:var(--tx)">?</text>';}
+  s+='</svg>';
+  $("chart").innerHTML=s;
+}
+function liqText(){var L=liqMove(lev);$("liq").textContent=L===null?"1×: no liquidation; you win or lose the day's move on 100 USDT.":lev+"×: a move of "+(L*100).toFixed(1)+" % against you at any moment tomorrow liquidates the 100 USDT margin (dashed lines).";}
+function hud(){$("round").textContent=Math.min(st.round,ROUNDS);$("correct").textContent=st.correct;$("balance").textContent=fmt(st.balance,0);}
+function start(){
+  st={round:1,correct:0,balance:1000,liq:0,levRounds:0,levLoss:0};
+  $("end").classList.remove("on");$("game").querySelector(".guess").style.display="";$("reveal").classList.remove("on");
+  next();
+}
+function next(){
+  if(st.round>ROUNDS||st.balance<=0)return finish();
+  cur=pick();busy=false;draw(false);liqText();hud();
+  $("reveal").classList.remove("on");$("guess").style.display="";$("up").disabled=$("down").disabled=false;
+  [].forEach.call(document.querySelectorAll(".lev button"),function(b){b.disabled=false;});
+}
+function guess(dir){
+  if(busy||!cur)return;busy=true;
+  $("up").disabled=$("down").disabled=true;
+  [].forEach.call(document.querySelectorAll(".lev button"),function(b){b.disabled=true;});
+  var k=cur.s.k,t=cur.t,c0=k[t].c,n=k[t+1],r=n.c/c0-1,right=dir>0?r>0:r<0;
+  var margin=Math.min(MARGIN,st.balance),pos=margin*lev,L=liqMove(lev),adverse=dir>0?(c0-n.l)/c0:(n.h-c0)/c0;
+  var liq=L!==null&&adverse>=L,pnl;
+  if(liq){pnl=-margin;st.liq++;}else{pnl=pos*dir*r-pos*FEE*2;pnl=Math.max(pnl,-margin);}
+  if(lev>1){st.levRounds++;if(liq)st.levLoss+=margin;}
+  st.balance=Math.max(0,st.balance+pnl);if(right)st.correct++;
+  draw(true);
+  var d=new Date(n.t).toISOString().slice(0,10);
+  $("verdict").innerHTML=(right?'<span class="pos">Right.</span> ':'<span class="neg">Wrong.</span> ')+cur.s.coin+" "+(r>0?"rose":"fell")+" "+fmt(Math.abs(r*100),2)+" % on "+d+".";
+  $("detail").innerHTML=(liq?'<b class="neg">Liquidated</b>: the day\'s wick moved '+fmt(adverse*100,1)+" % against you, more than the "+fmt(L*100,1)+" % your "+lev+"× position could take. ":"")+"Result at "+lev+"×: <b class=\""+(pnl>=0?"pos":"neg")+"\">"+sgn(pnl,2)+" USDT</b>.";
+  st.round++;hud();
+  $("guess").style.display="none";$("reveal").classList.add("on");
+  $("next").textContent=st.round>ROUNDS||st.balance<=0?"See my result":"Next candle";$("next").focus();
+}
+function finish(){
+  cur=null;$("guess").style.display="none";$("reveal").classList.remove("on");
+  var played=Math.min(st.round-1,ROUNDS);
+  $("final").textContent=st.correct+" / "+played;
+  var inBand=played===ROUNDS&&st.correct>=6&&st.correct<=14;
+  $("finalNote").innerHTML=(st.balance<=0?"Your balance hit zero after "+played+" rounds. ":"")+"Balance: <b>"+fmt(st.balance,0)+" USDT</b> from 1,000. "+(played===ROUNDS?(inBand?"That is inside the coin-flip range: an honest result.":st.correct>14?"Above the coin-flip range. Lucky or skilled? Twenty rounds cannot tell; play a few more games.":"Below the coin-flip range: the chart fooled you more than chance would. It happens."):"");
+  var b=$("band");b.innerHTML='<i style="left:'+(6/20*100)+'%;width:'+(8/20*100)+'%"></i><b style="left:'+(st.correct/20*100)+'%"></b><small style="left:'+(6/20*100)+'%">6</small><small style="left:50%">10</small><small style="left:'+(14/20*100)+'%">14</small>';
+  $("levNote").textContent=st.levRounds?("You used leverage in "+st.levRounds+" rounds and were liquidated "+st.liq+" times, losing "+fmt(st.levLoss,0)+" USDT to wicks alone."):"You played without leverage: no liquidations possible.";
+  var best=parseInt(store("candle_best")||"0",10);if(played===ROUNDS&&st.correct>best){store("candle_best",String(st.correct));best=st.correct;}
+  $("best").textContent=best?"Your best on this device: "+best+" / 20.":"";
+  $("end").classList.add("on");$("again").focus();
+}
+[].forEach.call(document.querySelectorAll(".lev button"),function(b){b.addEventListener("click",function(){
+  lev=+b.dataset.lev;[].forEach.call(document.querySelectorAll(".lev button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  if(cur&&!busy){draw(false);liqText();}
+});});
+$("up").addEventListener("click",function(){guess(1);});
+$("down").addEventListener("click",function(){guess(-1);});
+$("next").addEventListener("click",function(){next();});
+$("again").addEventListener("click",start);
+$("share").addEventListener("click",function(){
+  var txt="I guessed "+$("final").textContent+" daily candles on real crypto charts. A coin flip gets 6–14. Can you beat it?";
+  var url=location.href.split("#")[0];
+  if(navigator.share){navigator.share({title:"Guess the next candle",text:txt,url:url}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(txt+" "+url).then(function(){$("share").textContent="Copied";});}
+});
+document.addEventListener("keydown",function(e){
+  if(e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowUp"&&cur&&!busy){e.preventDefault();guess(1);}
+  else if(e.key==="ArrowDown"&&cur&&!busy){e.preventDefault();guess(-1);}
+  else if(e.key==="Enter"&&$("reveal").classList.contains("on")&&document.activeElement!==$("next")){e.preventDefault();next();}
+  else if(/^[1-4]$/.test(e.key)&&cur&&!busy){var b=document.querySelectorAll(".lev button")[+e.key-1];b.click();}
+});
+fetch("../data/candles.json").then(function(r){return r.json();}).then(function(j){DATA=j.coins.map(decode);start();})
+.catch(function(){$("chart").innerHTML='<p class="neg">The candle data could not be loaded. Please reload the page.</p>';});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trader or gambler? Ten honest questions about your trading habits — Algorithmic Trading AI</title>
+<meta name="description" content="Ten everyday trading situations: a losing streak, a stop about to be hit, a coin up 40 %. See whether your habits look more like a trader's or a gambler's, with the reasoning for each answer.">
+<link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/quiz/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Algorithmic Trading AI">
+<meta property="og:title" content="Trader or gambler? Ten honest questions">
+<meta property="og:description" content="Ten everyday trading situations. Which way do your habits lean?">
+<meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/quiz/">
+<meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/play.css">
+<style>
+.progress{height:6px;border-radius:99px;background:var(--raise);overflow:hidden;margin:4px 0 14px}.progress i{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
+.q{font-size:21px;font-weight:650;line-height:1.35;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opts button{justify-content:flex-start;text-align:start;font-weight:500;line-height:1.4;padding:14px 16px}
+.result h2{font-size:28px;margin:0 0 6px}
+.meter{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--neg),#c9a227,var(--pos));margin:16px 0 6px}
+.meter b{position:absolute;top:-6px;width:6px;height:24px;margin-inline-start:-3px;border-radius:3px;background:var(--tx)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.review{display:grid;gap:10px;margin-top:14px}
+.review div{border-inline-start:4px solid var(--bd);padding:6px 12px}
+.review div.good{border-color:var(--pos)}.review div.mid{border-color:#c9a227}.review div.bad{border-color:var(--neg)}
+.review p{margin:2px 0;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><a href="../../">Overview</a><a href="../../tools/">Free tools</a><a href="../">Play</a><a href="../../guides/">Guides</a><a href="../../market/">Market</a><a href="../../research/">Research log</a><a class="nav-sup" href="../../#support">Support the project</a></nav>
+<header>
+<h1>Trader or gambler?</h1>
+<p class="lead">Ten everyday situations. Answer the way you actually act, not the way you think you should. At the end you see where your habits lean and why each answer matters.</p>
+</header>
+<section class="card" id="box" aria-live="polite"></section>
+<section class="card support">
+<h2>Free, no sign-up, nothing stored</h2>
+<p>Your answers stay in this page. If the quiz was useful, you can <a href="../../#support">support the project</a>.</p>
+</section>
+<footer>© Algorithmic Trading AI. A self-check for education, not a psychological assessment or investment advice. · <a href="../../contact/">Contact and feedback</a></footer>
+</main>
+<script>
+(function(){
+"use strict";
+var Q=[
+ {q:"You have lost three trades in a row. On the next one you…",a:[["Double the size to win it back",0],["Keep the same risk as always",2],["Skip the next setup to cool down, then trade normally",1]],
+  why:"Doubling after losses turns small, frequent wins into a rare total loss.",link:["../../guides/revenge-trading/","Doubling up after losses"]},
+ {q:"The price is a few ticks from your stop loss. You…",a:[["Move the stop further away to give it room",0],["Let the stop do its job",2],["Close early by hand at a slightly smaller loss",1]],
+  why:"Moving stops is how a −1R plan quietly becomes −3R losses.",link:["../../guides/moving-the-stop/","Moving your stop"]},
+ {q:"How do you decide the size of a position?",a:[["By how confident I feel about the trade",0],["A fixed share of the account at risk to the stop",2],["The same number of coins every time",1]],
+  why:"Size from risk and stop keeps every loss the same size in money.",link:["../../guides/position-size/","How to size a position"]},
+ {q:"A coin is up 40 % today and everyone is talking about it. You…",a:[["Buy now before it goes higher",0],["Wait for a setup that fits my rules",2],["Buy a little, just in case",1]],
+  why:"After +20 % days the typical coin was lower a week later.",link:["../../guides/chasing-pumps/","Buying after a big green day"]},
+ {q:"Which leverage do you usually use?",a:[["As high as the exchange allows",0],["Whatever my size and stop require",2],["Always the same, for example 10×",1]],
+  why:"Leverage does not change risk; it moves the liquidation price closer.",link:["../candle/","Try it in Guess the next candle"]},
+ {q:"What convinces you that a strategy works?",a:[["Screenshots of a few big winning trades",0],["A backtest on past prices without fees",1],["Many logged trades with costs, losers included",2]],
+  why:"Only many trades with costs say anything about an edge.",link:["../../guides/reading-backtests/","How to read a backtest"]},
+ {q:"You have won five trades in a row. You…",a:[["Increase the size, you are on fire",0],["Keep the same risk per trade",2],["Take a break to avoid giving it back",1]],
+  why:"Winning streaks appear by chance as often as losing ones.",link:["../../guides/winning-streaks/","After a winning streak"]},
+ {q:"Fees and slippage on your trades…",a:[["I don't really think about them",0],["I use limit orders, so they don't matter",1],["I know my break-even win rate including them",2]],
+  why:"With tight stops, costs can take a third of the planned risk.",link:["../../guides/break-even-win-rate/","Break-even win rate"]},
+ {q:"Your trading journal is…",a:[["I don't keep one",0],["Screenshots of trades I remember",1],["Every trade with entry, stop and result in R",2]],
+  why:"Without a journal there is nothing to learn from but memory, which keeps the winners.",link:["../../tools/#journal","Free trade journal"]},
+ {q:"A signal channel posts a trade marked \"100 % sure\". You…",a:[["Follow it with a big position",0],["Follow it with a small position",1],["Ask for a full record including the losing signals",2]],
+  why:"A record without losers is advertising, not evidence.",link:["../../research/","Our record, failures included"]}
+];
+var box=document.getElementById("box"),i=0,ans=[];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function show(){
+  if(i>=Q.length)return result();
+  var q=Q[i],order=q.a.map(function(_,k){return k;}).sort(function(){return Math.random()-0.5;});
+  var h='<p class="mut" style="margin:0">Question '+(i+1)+' of '+Q.length+'</p><div class="progress"><i style="width:'+(i/Q.length*100)+'%"></i></div><p class="q">'+esc(q.q)+'</p><div class="opts">';
+  order.forEach(function(k){h+='<button data-k="'+k+'">'+esc(q.a[k][0])+'</button>';});
+  box.innerHTML=h+'</div>';
+  [].forEach.call(box.querySelectorAll(".opts button"),function(b){b.addEventListener("click",function(){ans.push(+b.dataset.k);i++;show();});});
+  box.querySelector(".opts button").focus({preventScroll:true});
+}
+function result(){
+  var score=0;ans.forEach(function(k,j){score+=Q[j].a[k][1];});
+  var t=score<=7?["Gambler, for now","Your habits lean towards betting rather than trading. That is fixable: the answers below show which habits cost the most."]:
+        score<=14?["Learning trader","Some habits are already a trader's, others still a gambler's. The red and yellow answers below are where the money leaks."]:
+        ["Disciplined trader","Your habits are a trader's: fixed risk, respected stops, evidence over feelings. Habits are necessary, not sufficient: an edge still has to be proven."];
+  var h='<div class="result"><p class="mut" style="margin:0">Your result: '+score+' of 20</p><h2>'+t[0]+'</h2><p>'+t[1]+'</p>'+
+    '<div class="meter" aria-hidden="true"><b style="left:'+(score/20*100)+'%"></b></div><div class="scale"><span>Gambler</span><span>Learning</span><span>Trader</span></div>'+
+    '<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="primary" id="again">Take it again</button><button id="share">Share my result</button></div>'+
+    '<h2 style="font-size:19px;margin-top:22px">Your answers</h2><div class="review">';
+  ans.forEach(function(k,j){var q=Q[j],pts=q.a[k][1],cls=pts===2?"good":pts===1?"mid":"bad";
+    h+='<div class="'+cls+'"><p><b>'+esc(q.q)+'</b></p><p>You: '+esc(q.a[k][0])+'</p><p class="mut">'+esc(q.why)+' <a href="'+q.link[0]+'">'+esc(q.link[1])+'</a></p></div>';});
+  box.innerHTML=h+'</div></div>';
+  document.getElementById("again").addEventListener("click",function(){i=0;ans=[];show();});
+  document.getElementById("share").addEventListener("click",function(){
+    var txt="My trading habits scored "+score+"/20 on \"Trader or gambler?\": "+t[0]+". Ten honest questions:",url=location.href.split("#")[0];
+    if(navigator.share)navigator.share({title:"Trader or gambler?",text:txt,url:url}).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(txt+" "+url).then(function(){document.getElementById("share").textContent="Copied";});
+  });
+  window.scrollTo({top:box.offsetTop-10});
+}
+show();
+})();
+</script>
+</body>
+</html>

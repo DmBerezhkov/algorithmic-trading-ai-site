@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact and feedback — Algorithmic Trading AI</title>
+<meta name="description" content="Ideas, bug reports, questions about the tools or research, or a game you would like to see: write to us. No forms stored on any server.">
+<link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/contact/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/play.css">
+<style>.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.chips label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 12px;border:1px solid var(--bd);border-radius:999px;color:var(--tx);cursor:pointer}.chips input{width:auto;margin:0}.chips label:has(input:checked){border-color:var(--ac);background:var(--raise)}textarea{min-height:150px;resize:vertical}</style>
+</head>
+<body>
+<main>
+<nav class="top"><a href="../">Overview</a><a href="../tools/">Free tools</a><a href="../play/">Play</a><a href="../guides/">Guides</a><a href="../market/">Market</a><a href="../research/">Research log</a><a class="nav-sup" href="../#support">Support the project</a></nav>
+<header>
+<h1>Contact and feedback</h1>
+<p class="lead">Found a bug, have an idea for a tool or a game, or a question about our research? We read every message.</p>
+</header>
+<section class="card">
+<form id="fb">
+<p class="mut" style="margin:0 0 6px">What is it about?</p>
+<div class="chips" role="radiogroup">
+<label><input type="radio" name="topic" value="Idea" checked> Idea</label>
+<label><input type="radio" name="topic" value="Bug report"> Bug</label>
+<label><input type="radio" name="topic" value="Question"> Question</label>
+<label><input type="radio" name="topic" value="Research"> Research</label>
+<label><input type="radio" name="topic" value="Partnership"> Partnership</label>
+</div>
+<label>Page it concerns (optional) <input name="page" placeholder="e.g. Guess the next candle"></label>
+<label>Your message <textarea name="msg" required placeholder="What happened, or what would you like to see?"></textarea></label>
+<label>How should we call you? (optional) <input name="name" autocomplete="nickname"></label>
+<button class="primary" type="submit">Open in my email app</button>
+<p class="mut" style="margin-top:10px">The button opens your own email app with the message filled in; nothing is sent or stored by this page. If no email app opens, write directly to <a id="mailLink" href="#">our address</a>.</p>
+</form>
+</section>
+<section class="card">
+<h2>Before you write</h2>
+<p>We do not give trading signals or personal investment advice, and we will never ask for your exchange keys, passwords or seed phrase. Anyone who does, using our name, is not us.</p>
+</section>
+<footer>© Algorithmic Trading AI.</footer>
+</main>
+<script>
+(function(){
+// Address assembled in the browser so simple scrapers do not harvest it from the page source.
+var u=["skytrading2026","gmail.com"],addr=u[0]+"@"+u[1];
+var link=document.getElementById("mailLink");link.href="mailto:"+addr;link.textContent=addr;
+document.getElementById("fb").addEventListener("submit",function(e){
+  e.preventDefault();var f=e.target,t=f.topic.value,pg=f.page.value.trim(),m=f.msg.value.trim(),n=f.name.value.trim();
+  if(!m){f.msg.focus();return;}
+  var subj="[Algorithmic Trading AI] "+t+(pg?": "+pg:"");
+  var body=m+"\n\n—\n"+(n?"From: "+n+"\n":"")+(pg?"Page: "+pg+"\n":"")+"Sent from "+location.origin+location.pathname.replace(/contact\/$/,"");
+  location.href="mailto:"+addr+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+});
+})();
+</script>
+</body>
+</html>

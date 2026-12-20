@@ -47,14 +47,19 @@ th{color:var(--mut);font-weight:600}
 .support{border:2px solid var(--heart)}.support a{color:var(--heart);font-weight:600}
 .next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}.next a{color:var(--ac)}
 footer{color:var(--mut);font-size:13px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:10}
+.sim label{display:grid;gap:4px;font-size:15px;color:var(--mut);margin-bottom:10px}.sim input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.sim button{border:0;cursor:pointer;font:inherit}
+.list h3{font-size:15px;text-transform:none;color:var(--mut);margin:14px 0 2px;font-weight:600}
 .mut{color:var(--mut);font-size:15px}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <main>
-<nav><a href="../../">Overview</a><a href="../../tools/">Free tools</a><a href="../../guides/" aria-current="page">Guides</a><a href="../../market/">Market</a><a href="../../research/">Research log</a><a class="nav-sup" href="../../#support">Support the project</a></nav>
+<nav><a href="../../">Overview</a><a href="../../tools/">Free tools</a><a href="../../play/">Play</a><a href="../../guides/" aria-current="page">Guides</a><a href="../../market/">Market</a><a href="../../research/">Research log</a><a class="nav-sup" href="../../#support">Support the project</a></nav>
 <article>
-<p class="meta"><a href="../">Guides</a> · Updated 19 Dec 2026</p>
+<p class="meta"><a href="../">Guides</a> · Risk and testing · Updated 19 Dec 2026</p>
 <h1>R-multiples, and why 30 trades is the minimum</h1>
 <p class="lead">Profit in dollars hides the most important question: how much did you make for each unit of risk you took? R-multiples answer it.</p>
 
@@ -82,8 +87,9 @@ footer{color:var(--mut);font-size:13px}
 <p>No ads, no sign-up, no tracking. If a guide saved you from a costly mistake, you can <a href="../../#support">support the project</a>.</p>
 </section>
 <p class="mut">Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p>
-<footer>© Algorithmic Trading AI.</footer>
+<footer>© Algorithmic Trading AI. · <a href="../../contact/">Contact and feedback</a></footer>
 </main>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "R-multiples, and why 30 trades is the minimum", "description": "What an R-multiple is, how to calculate average R after costs, and why fewer than 30 trades cannot show whether a trading strategy has an edge. With a worked example.", "dateModified": "2026-12-19", "datePublished": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/r-multiples/", "image": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png", "author": {"@type": "Organization", "name": "Algorithmic Trading AI"}, "publisher": {"@type": "Organization", "name": "Algorithmic Trading AI"}}</script>
+<script>(function(){var b=document.getElementById("progress");if(!b||!document.querySelector("article"))return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+"%";}addEventListener("scroll",u,{passive:true});u();})();</script>
 </body>
 </html>

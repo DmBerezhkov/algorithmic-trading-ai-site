@@ -34,11 +34,15 @@ th{color:var(--mut);font-weight:600}
 .support{border:2px solid var(--heart)}.support a{color:var(--heart);font-weight:600}
 .next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}.next a{color:var(--ac)}
 footer{color:var(--mut);font-size:13px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:10}
+.sim label{display:grid;gap:4px;font-size:15px;color:var(--mut);margin-bottom:10px}.sim input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.sim button{border:0;cursor:pointer;font:inherit}
+.list h3{font-size:15px;text-transform:none;color:var(--mut);margin:14px 0 2px;font-weight:600}
 .mut{color:var(--mut);font-size:15px}
 """
 
 GUIDES = [
- dict(slug="position-size",
+ dict(slug="position-size", cat="risk",
   title="How to size a crypto position when fees and slippage count",
   short="Position size from your risk budget and stop, and why the real loss at the stop is bigger than planned.",
   desc="Step-by-step position sizing for crypto futures: risk amount, stop distance, size and leverage, plus how fees and slippage change the real loss at the stop. Worked examples.",
@@ -92,7 +96,7 @@ real loss at the stop = 10 + 0.312 = 10.312 USDT (1.03 % of the account)</div>
 
 <a class="cta" href="../../tools/">Calculate your own position</a>
 """),
- dict(slug="break-even-win-rate",
+ dict(slug="break-even-win-rate", cat="risk",
   title="Break-even win rate: how fees and tight stops move it",
   short="The win rate you need just to break even, before and after costs, with the formula and examples.",
   desc="What win rate does a 2:1 trade need to break even once fees and slippage are paid? Formula, worked examples, and why tight stops push the break-even win rate up.",
@@ -127,7 +131,7 @@ break-even win rate = 10.312 ÷ (10.312 + 19.664) = 34.4 %</div>
 
 <a class="cta" href="../../tools/">Check your break-even win rate</a>
 """),
- dict(slug="r-multiples",
+ dict(slug="r-multiples", cat="risk",
   title="R-multiples, and why 30 trades is the minimum",
   short="Measure every trade in units of risk, read the average R, and know when a result is still just noise.",
   desc="What an R-multiple is, how to calculate average R after costs, and why fewer than 30 trades cannot show whether a trading strategy has an edge. With a worked example.",
@@ -152,7 +156,7 @@ break-even win rate = 10.312 ÷ (10.312 + 19.664) = 34.4 %</div>
 
 <a class="cta" href="../../tools/#journal">Start your trade journal</a>
 """),
- dict(slug="reading-backtests",
+ dict(slug="reading-backtests", cat="risk",
   title="How to read a trading backtest without being fooled",
   short="Six questions to ask of any backtest, each with a real example from our own research log.",
   desc="Six questions to ask before trusting a trading backtest: costs, out-of-sample testing, trade count, dependence on a few coins, doubled costs and stability. Real examples, including failures.",
@@ -181,10 +185,152 @@ break-even win rate = 10.312 ÷ (10.312 + 19.664) = 34.4 %</div>
 
 <a class="cta" href="../../research/">See every strategy we tested</a>
 """),
+
+ dict(slug="losing-streaks", cat="psy", date="2026-12-21",
+  title="Losing streaks: how long they get when nothing is wrong",
+  short="Eight losses in a row feels like proof that something is broken. Usually it is just arithmetic.",
+  desc="How long losing streaks get by chance at a given win rate, with a simulator. Why a 40% win-rate strategy hits 8 losses in a row about half the time over 100 trades, and how to size for it.",
+  body="""
+<p class="lead">A run of losses feels like proof that the strategy has stopped working. Most of the time it is simply what random sequences look like.</p>
+
+<h2>How long streaks get by chance</h2>
+<p>We simulated 50,000 independent traders for each line below. Every trade is a win or a loss with a fixed probability; nothing is broken, nothing changes.</p>
+<div class="tw"><table>
+<tr><th>Win rate</th><th>Trades</th><th>Typical longest losing streak</th><th>Chance of 8+ in a row</th></tr>
+<tr><td>60 %</td><td>100</td><td>4</td><td>4 %</td></tr>
+<tr><td>50 %</td><td>100</td><td>6</td><td>17 %</td></tr>
+<tr><td>50 %</td><td>200</td><td>7</td><td>32 %</td></tr>
+<tr><td>40 %</td><td>100</td><td>7</td><td>49 %</td></tr>
+<tr><td>40 %</td><td>200</td><td>9</td><td>75 %</td></tr>
+<tr><td>35 %</td><td>200</td><td>10</td><td>91 %</td></tr>
+</table></div>
+<div class="note">A strategy that wins 40 % of its trades will, over 100 trades, lose 8 or more in a row about half the time. Trend-following systems often have win rates in this range: long streaks are part of the design, not a sign of failure.</div>
+
+<h2>Try your own numbers</h2>
+<div class="sim card" id="sim">
+<label>Win rate, % <input id="simP" type="number" inputmode="decimal" value="40" min="5" max="95"></label>
+<label>Number of trades <input id="simN" type="number" inputmode="numeric" value="100" min="10" max="2000"></label>
+<label>Streak to worry about <input id="simK" type="number" inputmode="numeric" value="8" min="2" max="50"></label>
+<button class="cta" id="simGo" type="button">Simulate 5,000 traders</button>
+<p id="simOut" aria-live="polite"></p>
+</div>
+
+<h2>What a streak costs at different risk levels</h2>
+<p>Ten losses in a row cost about 9.6 % of the account at 1 % risk per trade, about 18 % at 2 % and about 40 % at 5 %. The streak is the same; the size decides whether you can continue. That is why the <a href="../position-size/">position size</a> matters more than the entry.</p>
+
+<h2>What to do with this</h2>
+<p>Decide before you start how long a losing streak your plan expects, using the table or the simulator, and size so that you can live through it. Judge the strategy on many trades, not on the last ten (<a href="../r-multiples/">why 30 trades is the minimum</a>). A streak inside the expected range is not information; a streak far outside it, or losses much bigger than 1R, is worth investigating.</p>
+<script>
+(function(){
+var b=document.getElementById("simGo");if(!b)return;
+b.addEventListener("click",function(){
+  var p=Math.min(0.95,Math.max(0.05,(+document.getElementById("simP").value||40)/100));
+  var n=Math.min(2000,Math.max(10,Math.round(+document.getElementById("simN").value||100)));
+  var k=Math.min(50,Math.max(2,Math.round(+document.getElementById("simK").value||8)));
+  var R=5000,longest=[],hit=0;
+  for(var s=0;s<R;s++){var cur=0,best=0;for(var i=0;i<n;i++){if(Math.random()<p)cur=0;else{cur++;if(cur>best)best=cur;}}longest.push(best);if(best>=k)hit++;}
+  longest.sort(function(a,b){return a-b;});
+  document.getElementById("simOut").innerHTML="Typical longest losing streak: <b>"+longest[Math.floor(R/2)]+"</b>. One trader in ten sees <b>"+longest[Math.floor(R*0.9)]+"</b> or more. Chance of "+k+"+ losses in a row: <b>"+Math.round(hit/R*100)+" %</b>.";
+});
+})();
+</script>
+"""),
+ dict(slug="revenge-trading", cat="psy", date="2026-12-21",
+  title="Doubling up after losses: why winning it back usually loses more",
+  short="Most runs that double the stake after a loss look fine for a long time. Then one does not.",
+  desc="Revenge trading and martingale sizing explained with a simulation: doubling after each loss turns small, frequent wins into a 44% chance of losing the whole account over 200 trades.",
+  body="""
+<p class="lead">After a painful loss the urge is to make it back on the next trade, usually with a bigger position. It feels like correcting a mistake. In numbers, it changes the shape of the risk, not the odds.</p>
+
+<h2>The doubling experiment</h2>
+<p>Take a game with no edge: each trade wins or loses the amount at risk with a 50 % chance. Start by risking 1 % of the account and double the stake after every loss, back to 1 % after every win. We simulated 50,000 traders for 200 trades each.</p>
+<div class="tw"><table>
+<tr><th>Outcome over 200 trades</th><th>Doubling after losses</th></tr>
+<tr><td>Typical (median) account at the end</td><td class="pos">+12 %</td></tr>
+<tr><td>Average account at the end</td><td>about 0 %</td></tr>
+<tr><td>Chance of losing the whole account</td><td class="neg">44 %</td></tr>
+</table></div>
+<div class="note">Doubling cannot create an edge. It turns a fair game into many small wins and a rare, total loss. Because the wins are frequent, the method looks like it works right up to the streak that ends it. After seven losses in a row the next stake would be 128 % of the starting account, more than is left.</div>
+
+<h2>Why it feels right anyway</h2>
+<p>Psychologists call the pull towards evening up after a loss the break-even effect: people take more risk when a bet offers the chance to get back to where they started. A losing trade feels like an open account that must be closed at zero, even though the market does not know or care what you lost yesterday.</p>
+
+<h2>What traders do instead</h2>
+<p>A common approach is to keep the risk per trade fixed as a share of the current account, so a losing streak makes positions smaller, not bigger. Many traders also set a stop for the day, for example no new trades after three losses, so the next decision is made calm. Neither makes a strategy profitable; both keep a bad day from becoming the last one. <a href="../losing-streaks/">How long losing streaks get by chance</a>.</p>
+"""),
+ dict(slug="moving-the-stop", cat="psy", date="2026-12-21",
+  title="Moving your stop: why it feels right and what it costs",
+  short="Loss aversion makes a stop feel like a choice to lose. Moving it turns planned losses into large ones.",
+  desc="Why traders move stop losses (loss aversion, the disposition effect) and what it does to results in R: a profitable plan turns negative when a quarter of losers are allowed to reach 3R.",
+  body="""
+<p class="lead">The price is near your stop. Giving it a little more room feels sensible. This is one of the most studied mistakes in finance, and it is easy to measure in your own trades.</p>
+
+<h2>Why it happens</h2>
+<p>In prospect theory, Kahneman and Tversky described how losses weigh more heavily than gains of the same size; later estimates put the weight at roughly twice as much. Closing at the stop turns a paper loss into a real one, and that feels worse than hoping. Researchers call the resulting habit of holding losers and selling winners the disposition effect: Shefrin and Statman named it in 1985, and Odean's 1998 study of brokerage accounts found individual investors far more willing to realise gains than losses.</p>
+
+<h2>What it does to a plan</h2>
+<p>A plan that wins 40 % of trades at an average of +2R and loses exactly 1R on the rest earns +0.20R per trade. Now suppose that on one losing trade in four the stop is moved and the loss grows to 3R.</p>
+<div class="tw"><table>
+<tr><th></th><th>Stops respected</th><th>One loser in four reaches 3R</th></tr>
+<tr><td>Average win</td><td>+2R</td><td>+2R</td></tr>
+<tr><td>Average loss</td><td>−1R</td><td>−1.5R</td></tr>
+<tr><td>Result per trade</td><td class="pos">+0.20R</td><td class="neg">−0.10R</td></tr>
+</table></div>
+<p>The win rate did not change. The entries did not change. A small number of enlarged losses turned a working plan into a losing one.</p>
+
+<h2>How to check yourself</h2>
+<p>Log the stop with every trade and look at your average loss in R in the <a href="../../tools/#journal">free journal</a>. If it is much worse than −1R (say −1.2R or beyond), stops are being moved or skipped. Placing the stop as an order on the exchange when you enter, instead of watching a level, removes the decision from the moment when it is hardest to make. <a href="../r-multiples/">What R is and how to read it</a>.</p>
+"""),
+ dict(slug="winning-streaks", cat="psy", date="2026-12-21",
+  title="After a winning streak: confidence is not an edge",
+  short="Streaks of wins appear in random sequences too. Raising size because you feel hot only adds risk.",
+  desc="Winning streaks occur by chance as often as losing streaks. Why increasing position size after wins raises risk without improving results, and what to review instead.",
+  body="""
+<p class="lead">Five winners in a row and the market suddenly feels readable. This is the moment many accounts take their largest risk.</p>
+
+<h2>Streaks are what randomness looks like</h2>
+<p>In 100 flips of a fair coin the longest run of heads is typically about six. A trader with no edge at all, winning half the time, sees a streak of six or more wins in a row in a little over half of all stretches of 100 trades. The streak does not show that a skill has appeared, just as a <a href="../losing-streaks/">losing streak</a> does not show that it has disappeared.</p>
+
+<h2>What raising size after wins does</h2>
+<p>Increasing the risk per trade after a run of wins does not change the probability of the next trade. It makes the next loss larger, and the next loss arrives on average just as soon as before. If the account grows, a fixed percentage risk already grows the position with it; adding extra size on top is a bet on the streak, not on the setup.</p>
+
+<h2>A better review after a good run</h2>
+<ul>
+<li>Were the trades taken by the rules, or did the rules loosen as confidence grew?</li>
+<li>Was the risk per trade the same as planned?</li>
+<li>How many trades is the result based on? Under 30, it is <a href="../r-multiples/">not yet information</a>.</li>
+</ul>
+<p>Judging the process rather than the outcome keeps a lucky week from rewriting the plan.</p>
+"""),
+ dict(slug="chasing-pumps", cat="psy", date="2026-12-21",
+  title="Buying after a big green day: what happened next on 63 coins",
+  short="After a +20 % day the typical coin was lower a week later. The few that kept running are the ones people remember.",
+  desc="Fear of missing out, measured: 132,918 coin-days of 63 OKX perpetuals, 2021–2026. After a +20% day the median next-week return was −3.7% and 59% of cases were lower, though a few kept running.",
+  body="""
+<p class="lead">A coin is up 20 % today and everyone is talking about it. Fear of missing out says buy now. We looked at what actually happened next.</p>
+
+<h2>The data</h2>
+<p>Daily closes of the 63 OKX USDT perpetuals that were trading before 2022, from January 2021 to December 2026: 132,918 coin-days. For every day we measured the move over the next day and over the next seven days. No costs are included, which only flatters buying.</p>
+<div class="tw"><table>
+<tr><th>After a day that closed…</th><th>Cases</th><th>Next 7 days, typical (median)</th><th>Lower a week later</th><th>Next 7 days, average</th></tr>
+<tr><td>Any day</td><td>132,918</td><td>−1.1 %</td><td>54 %</td><td>+0.3 %</td></tr>
+<tr><td>Up 10 % or more</td><td>4,849</td><td class="neg">−2.9 %</td><td>57 %</td><td>+1.3 %</td></tr>
+<tr><td>Up 20 % or more</td><td>996</td><td class="neg">−3.7 %</td><td>59 %</td><td>+3.2 %</td></tr>
+<tr><td>Down 10 % or more</td><td>3,924</td><td>−0.1 %</td><td>50 %</td><td>+1.8 %</td></tr>
+</table></div>
+
+<h2>Lottery-shaped outcomes</h2>
+<p>After a +20 % day the typical buyer was down a week later, and this held in every year from 2021 to 2026. Yet the average was positive, because a small number of coins kept running and gained a lot. That is the shape of a lottery ticket: most holders lose a little, a few win big, and the big winners are the ones posted and remembered. FOMO is the feeling of hearing only from the winners.</p>
+<div class="note">This is not a signal to sell short after a big day. The same runners that pull the average up are the ones that squeeze short sellers. The point is about expectations: an entry after a large move has a worse typical outcome and a wider spread than it feels like at the time.</div>
+
+<h2>If you still want in</h2>
+<p>Size it as the long shot it is: a defined stop, a small risk, and an honest note in your journal of why you entered. Wide daily ranges after big moves mean the stop often has to be far away, so the position has to be small. <a href="../../market/">Today's typical ranges per coin</a> and the <a href="../../tools/">position size calculator</a> help with both.</p>
+<p class="mut">Data: OKX public daily candles (UTC). Median and share are per coin-day; overlapping weeks are not independent, so the percentages describe the history, not a tested trading rule.</p>
+"""),
 ]
 
 NAV = lambda pre, cur: (
-  f'<nav><a href="{pre}">Overview</a><a href="{pre}tools/">Free tools</a>'
+  f'<nav><a href="{pre}">Overview</a><a href="{pre}tools/">Free tools</a><a href="{pre}play/">Play</a>'
   f'<a href="{pre}guides/"' + (' aria-current="page"' if cur == "guides" else '') + '>Guides</a>'
   f'<a href="{pre}market/">Market</a><a href="{pre}research/">Research log</a><a class="nav-sup" href="{pre}#support">Support the project</a></nav>')
 
@@ -213,6 +359,7 @@ def page(path, title, desc, body, pre, json_ld):
 {CSS}</style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <main>
 {NAV(pre, "guides")}
 {body}
@@ -221,9 +368,10 @@ def page(path, title, desc, body, pre, json_ld):
 <p>No ads, no sign-up, no tracking. If a guide saved you from a costly mistake, you can <a href="{pre}#support">support the project</a>.</p>
 </section>
 <p class="mut">Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p>
-<footer>© Algorithmic Trading AI.</footer>
+<footer>© Algorithmic Trading AI. · <a href="{pre}contact/">Contact and feedback</a></footer>
 </main>
 <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
+<script>(function(){{var b=document.getElementById("progress");if(!b||!document.querySelector("article"))return;function u(){{var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+"%";}}addEventListener("scroll",u,{{passive:true}});u();}})();</script>
 </body>
 </html>
 """
@@ -231,23 +379,26 @@ def page(path, title, desc, body, pre, json_ld):
 def build():
     for i, g in enumerate(GUIDES):
         nxt = GUIDES[(i + 1) % len(GUIDES)]
-        body = (f'<article>\n<p class="meta"><a href="../">Guides</a> · Updated 19 Dec 2026</p>\n'
+        upd = {"2026-12-21": "21 Dec 2026"}.get(g.get("date"), "19 Dec 2026")
+        body = (f'<article>\n<p class="meta"><a href="../">Guides</a> · {"Trading psychology" if g.get("cat") == "psy" else "Risk and testing"} · Updated {upd}</p>\n'
                 f'<h1>{html.escape(g["title"])}</h1>\n{g["body"].strip()}\n</article>\n'
                 f'<div class="next"><a href="../">All guides</a><a href="../{nxt["slug"]}/">Next: {html.escape(nxt["title"])}</a></div>')
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
-              "dateModified": UPDATED, "datePublished": UPDATED, "inLanguage": "en",
+              "dateModified": g.get("date", UPDATED), "datePublished": g.get("date", UPDATED), "inLanguage": "en",
               "mainEntityOfPage": BASE + f"guides/{g['slug']}/", "image": BASE + "assets/og-image.png",
               "author": {"@type": "Organization", "name": "Algorithmic Trading AI"},
               "publisher": {"@type": "Organization", "name": "Algorithmic Trading AI"}}
         d = SITE / "guides" / g["slug"]; d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(f"guides/{g['slug']}/", g["title"], g["desc"], body, "../../", ld), encoding="utf-8")
-    items = "\n".join(f'<a class="card" href="{g["slug"]}/"><h2>{html.escape(g["title"])}</h2><p>{html.escape(g["short"])}</p></a>' for g in GUIDES)
-    body = ('<header>\n<h1>Guides for traders</h1>\n<p class="lead">Short, practical guides on risk, costs and testing. '
-            'Every number is worked out in full, and every guide links to the free tool that does the same calculation for your own trades.</p>\n</header>\n'
-            f'<div class="list">\n{items}\n</div>')
+    def items(cat):
+        return "\n".join(f'<a class="card" href="{g["slug"]}/"><h2>{html.escape(g["title"])}</h2><p>{html.escape(g["short"])}</p></a>' for g in GUIDES if g.get("cat") == cat)
+    body = ('<header>\n<h1>Guides for traders</h1>\n<p class="lead">Short, practical guides on risk, costs, testing and the psychology of trading. '
+            'Every number is worked out in full, and the guides link to the free tools that do the same calculations for your own trades.</p>\n</header>\n'
+            f'<h2>Trading psychology</h2>\n<div class="list">\n{items("psy")}\n</div>\n'
+            f'<h2>Risk, costs and testing</h2>\n<div class="list">\n{items("risk")}\n</div>')
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides for traders", "url": BASE + "guides/"}
-    (SITE / "guides" / "index.html").write_text(page("guides/", "Guides for traders: risk, costs and testing",
-        "Practical guides for crypto traders: position sizing with fees, break-even win rate, R-multiples and how to read a backtest. Worked examples, no signals.",
+    (SITE / "guides" / "index.html").write_text(page("guides/", "Guides for traders: risk, costs, testing and psychology",
+        "Practical guides for crypto traders: position sizing with fees, break-even win rate, R-multiples, reading backtests, losing streaks, revenge trading, moving stops and FOMO. Worked examples, no signals.",
         body, "../", ld), encoding="utf-8")
 
 if __name__ == "__main__":

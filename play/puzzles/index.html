@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trading puzzles: real chart or shuffled, five risk riddles, the 1 % a day myth — Algorithmic Trading AI</title>
+<meta name="description" content="Can you tell a real crypto chart from the same moves shuffled into random order? Five short risk riddles with answers, and what 1 % a day really compounds to.">
+<link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/puzzles/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Algorithmic Trading AI">
+<meta property="og:title" content="Trading puzzles: real chart or shuffled?">
+<meta property="og:description" content="Spot the real chart, solve five risk riddles, and test the 1 % a day myth.">
+<meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/puzzles/">
+<meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/play.css">
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+.pair button{display:block;padding:8px;min-height:0;background:var(--card)}
+.pair button svg{display:block;width:100%;height:auto}
+.pair button.right{border:2px solid var(--pos)}.pair button.wrong{border:2px solid var(--neg)}
+.pair button span{display:block;font-size:14px;color:var(--mut);margin-top:4px;font-weight:500}
+.riddle{border-top:1px solid var(--bd);padding-top:14px;margin-top:14px}
+.riddle .opts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.riddle .opts button{min-height:44px;padding:8px 14px;font-weight:500}
+.riddle .opts button.right{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 18%,transparent)}
+.riddle .opts button.wrong{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 14%,transparent)}
+.riddle .why{display:none;font-size:15px}.riddle.done .why{display:block}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.big{font-size:26px;font-weight:750;font-variant-numeric:tabular-nums;margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><a href="../../">Overview</a><a href="../../tools/">Free tools</a><a href="../">Play</a><a href="../../guides/">Guides</a><a href="../../market/">Market</a><a href="../../research/">Research log</a><a class="nav-sup" href="../../#support">Support the project</a></nav>
+<header>
+<h1>Trading puzzles</h1>
+<p class="lead">Three short puzzles about how markets and risk really behave. No sign-up, nothing stored.</p>
+</header>
+
+<section class="card" id="ror">
+<h2>1. Real chart or shuffled?</h2>
+<p>Both charts show 60 days of the same coin with exactly the same daily moves. One is in the real order; in the other the days were shuffled at random. Tap the one you think is real. Ten rounds.</p>
+<p class="mut" id="rorHud">Round 1 of 10 · Correct 0</p>
+<div class="pair" id="rorPair"><p class="mut">Loading real candles…</p></div>
+<p id="rorMsg" aria-live="polite"></p>
+<button class="primary" id="rorNext" hidden>Next pair</button>
+</section>
+
+<section class="card" id="riddles">
+<h2>2. Five risk riddles</h2>
+<p>Pick an answer to see the reasoning.</p>
+</section>
+
+<section class="card">
+<h2>3. The 1 % a day myth</h2>
+<p>“Just make 1 % a day” sounds modest. See what it compounds to, and what one bad day does to it.</p>
+<div class="calc">
+<label>Daily gain, % <input id="cG" type="number" inputmode="decimal" value="1" step="0.1"></label>
+<label>Trading days <input id="cD" type="number" inputmode="numeric" value="365"></label>
+<label>Start, USDT <input id="cS" type="number" inputmode="decimal" value="1000"></label>
+</div>
+<p class="mut" style="margin:4px 0 0">After the period</p>
+<p class="big" id="cOut"></p>
+<p id="cNote"></p>
+</section>
+
+<section class="card support">
+<h2>Free puzzles, kept free by donations</h2>
+<p>No ads, no tracking. If you enjoyed them, you can <a href="../../#support">support the project</a>.</p>
+</section>
+<footer>© Algorithmic Trading AI. Data: OKX USDT perpetual daily candles. For education, not investment advice. · <a href="../../contact/">Contact and feedback</a></footer>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+
+/* ---------- 1. real or shuffled ---------- */
+var DATA=null,round=1,correct=0,cur=null;
+function decode(c){var p=c.first_prev_close,r=[],t0=Date.parse(c.start+"T00:00:00Z");c.c.forEach(function(x){var n=p*(1+x[3]/1e4);r.push(n/p-1);p=n;});return {coin:c.coin,r:r,t0:t0};}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function path(rets){var v=[1];rets.forEach(function(r){v.push(v[v.length-1]*(1+r));});return v;}
+function svg(vals){
+  var W=400,H=200,lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),d="";
+  vals.forEach(function(v,i){d+=(i?"L":"M")+(i/(vals.length-1)*(W-8)+4).toFixed(1)+" "+(H-6-(v-lo)/(hi-lo||1)*(H-12)).toFixed(1);});
+  return '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+d+'" fill="none" stroke="var(--ac)" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+}
+function newPair(){
+  var s=DATA[Math.floor(Math.random()*DATA.length)],i=Math.floor(Math.random()*(s.r.length-61)),seg=s.r.slice(i,i+60);
+  var real=path(seg),fake=path(shuffle(seg)),realLeft=Math.random()<0.5;
+  cur={s:s,i:i,realLeft:realLeft,done:false};
+  var a=realLeft?real:fake,b=realLeft?fake:real;
+  $("rorPair").innerHTML='<button data-side="L" aria-label="Left chart">'+svg(a)+'<span>Left</span></button><button data-side="R" aria-label="Right chart">'+svg(b)+'<span>Right</span></button>';
+  [].forEach.call($("rorPair").querySelectorAll("button"),function(bt){bt.addEventListener("click",function(){pickSide(bt.dataset.side);});});
+  $("rorMsg").textContent="";$("rorNext").hidden=true;
+  $("rorHud").textContent="Round "+round+" of 10 · Correct "+correct;
+}
+function pickSide(side){
+  if(!cur||cur.done)return;cur.done=true;
+  var ok=(side==="L")===cur.realLeft;if(ok)correct++;
+  var bs=$("rorPair").querySelectorAll("button"),realBtn=bs[cur.realLeft?0:1];
+  realBtn.classList.add("right");if(!ok)bs[cur.realLeft?1:0].classList.add("wrong");
+  var d0=new Date(cur.s.t0+cur.i*864e5).toISOString().slice(0,10);
+  realBtn.querySelector("span").textContent="Real: "+cur.s.coin+" from "+d0;
+  $("rorHud").textContent="Round "+round+" of 10 · Correct "+correct;
+  if(round>=10){
+    $("rorMsg").innerHTML="<b>"+correct+" of 10.</b> "+(correct>=3&&correct<=7?"Nine in ten people who simply guess score 3 to 7: the order of daily moves carries little you can see by eye.":correct>7?"Better than nine in ten guessers. Some real charts trend in a way shuffling destroys; play again and see if it holds.":"Below what guessing usually gives: the shuffled charts looked more real to you than the real ones.")+" This is why patterns on a chart need testing before they are trusted.";
+    $("rorNext").textContent="Play again";$("rorNext").hidden=false;round=11;
+  }else{$("rorMsg").textContent=ok?"Right.":"Wrong, it was the other one.";$("rorNext").textContent="Next pair";$("rorNext").hidden=false;}
+}
+$("rorNext").addEventListener("click",function(){if(round>=10){round=1;correct=0;}else round++;newPair();});
+fetch("../data/candles.json").then(function(r){return r.json();}).then(function(j){DATA=j.coins.map(decode);newPair();})
+.catch(function(){$("rorPair").innerHTML='<p class="neg">The data could not be loaded. Please reload the page.</p>';});
+
+/* ---------- 2. riddles ---------- */
+var R=[
+ {q:"Account 2,000 USDT, risk 1 % per trade, entry 50, stop 48. How many coins (before costs)?",o:["5","10","20","40"],a:1,
+  w:"Risk 20 USDT ÷ stop distance 2 = 10 coins. Leverage does not enter the calculation.",l:["../../guides/position-size/","Position sizing"]},
+ {q:"You lose 50 % of your account. What gain gets you back to where you started?",o:["50 %","75 %","100 %","150 %"],a:2,
+  w:"Half the money has to double: 500 → 1,000 is +100 %. Losses are harder to recover than they look.",l:["../../guides/losing-streaks/","Losing streaks"]},
+ {q:"A plan wins 40 % of trades at +2R and loses 1R otherwise, no costs. What does it earn per trade?",o:["−0.2R","0R","+0.2R","+0.8R"],a:2,
+  w:"0.4 × 2 − 0.6 × 1 = +0.2R per trade on average, even though it loses more often than it wins.",l:["../../guides/r-multiples/","R-multiples"]},
+ {q:"At 20× leverage, roughly how far must the price move against you to wipe out the margin (ignoring fees)?",o:["1 %","5 %","20 %","50 %"],a:1,
+  w:"1 ÷ 20 = 5 %. Exchanges liquidate a bit earlier because of maintenance margin, so in practice it is less than 5 %.",l:["../candle/","Feel it in Guess the next candle"]},
+ {q:"A strategy wins 55 % of trades at 1:1. Costs take 0.1R per trade. What does it earn per trade?",o:["+0.1R","0R","+0.05R","−0.05R"],a:1,
+  w:"0.55 − 0.45 = +0.10R before costs; minus 0.10R of costs leaves nothing. Many real edges are this thin.",l:["../../guides/break-even-win-rate/","Break-even win rate"]}
+];
+var box=$("riddles");
+R.forEach(function(r,k){
+  var d=document.createElement("div");d.className="riddle";
+  d.innerHTML='<p><b>'+(k+1)+'.</b> '+r.q+'</p><div class="opts">'+r.o.map(function(o,j){return '<button data-j="'+j+'">'+o+'</button>';}).join("")+'</div><p class="why">'+r.w+' <a href="'+r.l[0]+'">'+r.l[1]+'</a></p>';
+  [].forEach.call(d.querySelectorAll("button"),function(b){b.addEventListener("click",function(){
+    if(d.classList.contains("done"))return;d.classList.add("done");
+    var j=+b.dataset.j;b.classList.add(j===r.a?"right":"wrong");d.querySelectorAll("button")[r.a].classList.add("right");
+  });});
+  box.appendChild(d);
+});
+
+/* ---------- 3. 1 % a day ---------- */
+function calc(){
+  var g=(+$("cG").value||0)/100,n=Math.max(0,Math.min(3650,Math.round(+$("cD").value||0))),s=Math.max(0,+$("cS").value||0);
+  var end=s*Math.pow(1+g,n),bad=end*0.5;
+  $("cOut").textContent=fmt(end,0)+" USDT (×"+fmt(end/(s||1),1)+")";
+  $("cNote").innerHTML="That would beat almost every fund in history. A single day of −50 % anywhere in the run, for example a 25 % drop at 2× leverage, leaves "+fmt(bad,0)+" USDT, and getting back needs +100 %. "+
+   "Compounding also works in reverse: losing 1 % a day for "+n+" days leaves "+fmt(s*Math.pow(1-g,n),0)+" USDT. Real returns come in uneven steps, with <a href=\"../../guides/losing-streaks/\">losing streaks</a> along the way.";
+}
+["cG","cD","cS"].forEach(function(id){$(id).addEventListener("input",calc);});calc();
+})();
+</script>
+</body>
+</html>

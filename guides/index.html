@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guides for traders: risk, costs and testing — Algorithmic Trading AI</title>
-<meta name="description" content="Practical guides for crypto traders: position sizing with fees, break-even win rate, R-multiples and how to read a backtest. Worked examples, no signals.">
+<title>Guides for traders: risk, costs, testing and psychology — Algorithmic Trading AI</title>
+<meta name="description" content="Practical guides for crypto traders: position sizing with fees, break-even win rate, R-multiples, reading backtests, losing streaks, revenge trading, moving stops and FOMO. Worked examples, no signals.">
 <link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Algorithmic Trading AI">
-<meta property="og:title" content="Guides for traders: risk, costs and testing">
-<meta property="og:description" content="Practical guides for crypto traders: position sizing with fees, break-even win rate, R-multiples and how to read a backtest. Worked examples, no signals.">
+<meta property="og:title" content="Guides for traders: risk, costs, testing and psychology">
+<meta property="og:description" content="Practical guides for crypto traders: position sizing with fees, break-even win rate, R-multiples, reading backtests, losing streaks, revenge trading, moving stops and FOMO. Worked examples, no signals.">
 <meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/">
 <meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -47,16 +47,30 @@ th{color:var(--mut);font-weight:600}
 .support{border:2px solid var(--heart)}.support a{color:var(--heart);font-weight:600}
 .next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}.next a{color:var(--ac)}
 footer{color:var(--mut);font-size:13px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:10}
+.sim label{display:grid;gap:4px;font-size:15px;color:var(--mut);margin-bottom:10px}.sim input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.sim button{border:0;cursor:pointer;font:inherit}
+.list h3{font-size:15px;text-transform:none;color:var(--mut);margin:14px 0 2px;font-weight:600}
 .mut{color:var(--mut);font-size:15px}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <main>
-<nav><a href="../">Overview</a><a href="../tools/">Free tools</a><a href="../guides/" aria-current="page">Guides</a><a href="../market/">Market</a><a href="../research/">Research log</a><a class="nav-sup" href="../#support">Support the project</a></nav>
+<nav><a href="../">Overview</a><a href="../tools/">Free tools</a><a href="../play/">Play</a><a href="../guides/" aria-current="page">Guides</a><a href="../market/">Market</a><a href="../research/">Research log</a><a class="nav-sup" href="../#support">Support the project</a></nav>
 <header>
 <h1>Guides for traders</h1>
-<p class="lead">Short, practical guides on risk, costs and testing. Every number is worked out in full, and every guide links to the free tool that does the same calculation for your own trades.</p>
+<p class="lead">Short, practical guides on risk, costs, testing and the psychology of trading. Every number is worked out in full, and the guides link to the free tools that do the same calculations for your own trades.</p>
 </header>
+<h2>Trading psychology</h2>
+<div class="list">
+<a class="card" href="losing-streaks/"><h2>Losing streaks: how long they get when nothing is wrong</h2><p>Eight losses in a row feels like proof that something is broken. Usually it is just arithmetic.</p></a>
+<a class="card" href="revenge-trading/"><h2>Doubling up after losses: why winning it back usually loses more</h2><p>Most runs that double the stake after a loss look fine for a long time. Then one does not.</p></a>
+<a class="card" href="moving-the-stop/"><h2>Moving your stop: why it feels right and what it costs</h2><p>Loss aversion makes a stop feel like a choice to lose. Moving it turns planned losses into large ones.</p></a>
+<a class="card" href="winning-streaks/"><h2>After a winning streak: confidence is not an edge</h2><p>Streaks of wins appear in random sequences too. Raising size because you feel hot only adds risk.</p></a>
+<a class="card" href="chasing-pumps/"><h2>Buying after a big green day: what happened next on 63 coins</h2><p>After a +20 % day the typical coin was lower a week later. The few that kept running are the ones people remember.</p></a>
+</div>
+<h2>Risk, costs and testing</h2>
 <div class="list">
 <a class="card" href="position-size/"><h2>How to size a crypto position when fees and slippage count</h2><p>Position size from your risk budget and stop, and why the real loss at the stop is bigger than planned.</p></a>
 <a class="card" href="break-even-win-rate/"><h2>Break-even win rate: how fees and tight stops move it</h2><p>The win rate you need just to break even, before and after costs, with the formula and examples.</p></a>
@@ -68,8 +82,9 @@ footer{color:var(--mut);font-size:13px}
 <p>No ads, no sign-up, no tracking. If a guide saved you from a costly mistake, you can <a href="../#support">support the project</a>.</p>
 </section>
 <p class="mut">Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p>
-<footer>© Algorithmic Trading AI.</footer>
+<footer>© Algorithmic Trading AI. · <a href="../contact/">Contact and feedback</a></footer>
 </main>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides for traders", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/guides/"}</script>
+<script>(function(){var b=document.getElementById("progress");if(!b||!document.querySelector("article"))return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+"%";}addEventListener("scroll",u,{passive:true});u();})();</script>
 </body>
 </html>
