@@ -366,7 +366,7 @@ def page(path, title, desc, body, pre, json_ld):
 {body}
 <section class="card support">
 <h2>Free guides, kept free by donations</h2>
-<p>No ads, no sign-up, no tracking. If a guide saved you from a costly mistake, you can <a href="{pre}#support">support the project</a>.</p>
+<p>No ads, no sign-up, no cookies. If a guide saved you from a costly mistake, you can <a href="{pre}#support">support the project</a>.</p>
 </section>
 <p class="mut">Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p>
 <footer>© Algorithmic Trading AI. · <a href="{pre}contact/">Contact and feedback</a></footer>

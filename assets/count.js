@@ -3,7 +3,7 @@
  * Pages call window.ataiEvent("name") for game and share events. */
 (function () {
   "use strict";
-  var CODE = ""; // GoatCounter site code, e.g. "algotradingai" -> https://algotradingai.goatcounter.com
+  var CODE = "algotradingai"; // GoatCounter site code, e.g. "algotradingai" -> https://algotradingai.goatcounter.com
   var queue = [];
   window.ataiEvent = function (name) {
     if (!CODE) return;
