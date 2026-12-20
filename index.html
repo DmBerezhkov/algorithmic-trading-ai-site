@@ -7,7 +7,6 @@
 <meta name="description" content="Free position-size calculator, private trade journal and statistics that always include fees and slippage, plus a public log of every strategy we tested, including the failures. No signals, no exchange keys.">
 <link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0d1117">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Algorithmic Trading AI">
 <meta property="og:title" content="Algorithmic Trading AI — free crypto risk calculator, trade journal and honest research">
@@ -21,87 +20,139 @@
 <meta name="twitter:title" content="Algorithmic Trading AI — free crypto risk calculator, trade journal and honest research">
 <meta name="twitter:description" content="Free position-size calculator, private trade journal and statistics that always include fees and slippage, plus a public log of every strategy we tested, including the failures. No signals, no exchange keys.">
 <meta name="twitter:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/og-image.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("atai-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<script defer src="assets/site.js"></script>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--tx:#141a22;--mut:#556070;--bd:#dce1e8;--ac:#0b62c4;--ban:#fff4d6;--bt:#5c4300;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--card:#161c24;--tx:#e6ebf2;--mut:#9aa6b4;--bd:#2a3340;--ac:#5aa2ff;--ban:#3a2f0b;--bt:#f2d98a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1117;--card:#161c24;--tx:#e6ebf2;--mut:#9aa6b4;--bd:#2a3340;--ac:#5aa2ff;--ban:#3a2f0b;--bt:#f2d98a;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-main{max-width:860px;margin:0 auto;padding:28px 18px 40px;display:grid;gap:16px}
-h1{font-size:30px;line-height:1.2;margin:0}h2{font-size:19px;margin:0 0 8px}p{margin:0 0 10px}
-.lead{font-size:18px;color:var(--mut)}
-.badge{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--ban);color:var(--bt);border:1px solid var(--bt)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-ul{margin:0;padding-left:20px}li{margin:4px 0}
-.mut{color:var(--mut);font-size:14px}.st{display:grid;gap:8px}
-.row{display:flex;gap:10px;align-items:baseline}.row b{min-width:150px}
-@media (max-width:560px){.row{flex-direction:column;gap:0}.row b{min-width:0}}
-footer{color:var(--mut);font-size:13px}
-.sup{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center}.sup img{width:160px;height:160px;border-radius:8px;border:1px solid var(--bd);background:#fff}
-.addr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}.addr code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;word-break:break-all;background:var(--bg)}
-.addr button{font:inherit;font-size:14px;padding:6px 12px;border-radius:6px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer}
-@media (max-width:560px){.sup{grid-template-columns:1fr}}
-nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);text-decoration:none}nav a[aria-current]{color:var(--tx);font-weight:600}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cta a{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--ac);color:var(--ac);text-decoration:none;font-weight:600}.cta a.pri{background:var(--ac);color:#fff}
-.nav-sup{margin-inline-start:auto;font-weight:600}
-.sup-btn{border-color:var(--heart)!important;color:var(--heart)!important}
-.support{border:2px solid var(--ac)}
-.support a{color:var(--ac)}
-@media (max-width:560px){.nav-sup{margin-inline-start:0}}
-:root{--heart:#c2410c}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--heart:#ff8f6b}}:root[data-theme="dark"]{--heart:#ff8f6b}
-nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!important}
+.home-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding:20px 0 30px}
+.home-hero h1{font-size:clamp(2.375rem,4.6vw,3.25rem);line-height:1.06;letter-spacing:-.045em;margin-bottom:18px}
+.home-hero .lead{margin-bottom:12px}
+.home-hero .fine{color:var(--muted);font-size:.9375rem;max-width:36em}
+.actions .link{display:inline-flex;align-items:center;min-height:46px;padding:0 6px;font-weight:620;text-decoration:none}
+.actions .link:hover{text-decoration:underline}
+.receipt{border:1px solid var(--rule);border-radius:14px;background:var(--paper);box-shadow:0 18px 40px -24px rgba(17,30,55,.28);overflow:hidden;font-variant-numeric:tabular-nums}
+.receipt .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 20px;border-bottom:1px solid var(--thin);background:var(--shade)}
+.receipt .top b{font-size:1rem}.receipt .top span{font-size:.8125rem;color:var(--sub)}
+.receipt dl{margin:0;padding:6px 20px 4px;display:grid;grid-template-columns:1fr auto;column-gap:0}
+.receipt dt,.receipt dd{margin:0;padding:9px 0;border-bottom:1px solid var(--thin);font-size:.9375rem}
+.receipt dt{color:var(--sub);padding-right:16px}.receipt dd{text-align:right;color:var(--ink);font-weight:600;white-space:nowrap}
+.receipt dl>:nth-last-child(-n+2){border-bottom:0}
+.receipt .sum{display:flex;justify-content:space-between;align-items:baseline;margin:0 20px;padding:12px 14px;background:var(--pale);color:var(--blue);font-weight:680;border-radius:8px}
+.receipt .sum b{color:var(--blue);font-size:1.25rem;letter-spacing:-.01em;white-space:nowrap}
+.receipt .sum{gap:12px;align-items:center}.receipt .sum span{font-size:.9375rem;line-height:1.3}
+.split{padding:16px 20px 18px}
+.split p{margin:0 0 8px;font-size:.8125rem;color:var(--sub)}
+.split .bar{display:flex;gap:2px;height:12px}
+.split .bar i{display:block;border-radius:4px}
+.split .bar .mv{background:var(--blue);flex:9698 1 0}.split .bar .co{background:var(--s2);flex:302 1 0;min-width:10px}
+.split .key{display:flex;justify-content:space-between;margin-top:7px;font-size:.8125rem;color:var(--sub)}
+.split .key span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0;background:var(--blue)}
+.split .key span+span:before{background:var(--s2)}
+.receipt .try{display:block;padding:13px 20px;border-top:1px solid var(--thin);font-weight:620;text-decoration:none}
+.receipt .try:hover{background:var(--hover)}
+@media (max-width:900px){.home-hero{grid-template-columns:1fr;gap:32px}}
+.sect-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sect-head p{margin:0;color:var(--sub);font-size:.9375rem}
+.status{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.status li{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6px 28px;padding:16px 0;border-bottom:1px solid var(--thin);margin:0}
+.status h3{font-size:1.0625rem;margin:0 0 6px}
+.status p{margin:0;color:var(--text)}
+.pill{display:inline-block;font-size:.75rem;font-weight:650;padding:2px 9px;border-radius:999px;letter-spacing:.01em;background:var(--shade);color:var(--sub);border:1px solid var(--thin)}
+.pill.live{background:color-mix(in srgb,var(--pos) 12%,var(--paper));color:var(--pos);border-color:transparent}
+.pill.cad{background:var(--pale);color:var(--blue);border-color:transparent}
+@media (max-width:700px){.status li{grid-template-columns:1fr}.status h3{display:flex;gap:10px;align-items:center;margin:0}}
+.give-box{display:grid;grid-template-columns:168px minmax(0,1fr);gap:28px;align-items:start;background:var(--shade);border:1px solid var(--thin);border-radius:14px;padding:28px}
+.give-box img{width:168px;height:168px;border-radius:10px;border:1px solid var(--rule);background:#fff;padding:6px}
+.give-box h2{margin-bottom:8px}
+.addr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
+.addr code{font:500 .9375rem/1.4 var(--mono);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;word-break:break-all;background:var(--paper);color:var(--ink)}
+.addr button{font:inherit;font-size:.9375rem;font-weight:640;padding:8px 16px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:var(--on);cursor:pointer;min-height:40px}
+.addr button:hover{background:var(--hi);border-color:var(--hi)}
+@media (max-width:640px){.give-box{grid-template-columns:1fr;padding:20px}}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols>div{border-top:2px solid var(--ink);padding-top:16px}
+.cols p{margin:0;color:var(--text)}
+@media (max-width:820px){.cols{grid-template-columns:1fr;gap:20px}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.two ul{margin:0}
+.disclose{border-top:1px solid var(--rule);padding-top:22px;color:var(--sub);font-size:.9375rem}
+.disclose h2{font-size:1.0625rem;color:var(--ink)}
+main>section{margin-top:56px}
+@media (max-width:760px){main>section{margin-top:40px}}
 </style>
 <script defer src="assets/count.js"></script>
 </head>
 <body>
-<main>
-<nav><a href="./" aria-current="page">Overview</a><a href="tools/">Free tools</a><a href="play/">Play</a><a href="guides/">Guides</a><a href="market/">Market</a><a href="research/">Research log</a><a class="nav-sup" href="#support">Support the project</a></nav>
-<header>
-<span class="badge">Free tools · Open research log</span>
-<h1>Algorithmic Trading AI</h1>
-<p class="lead">Size a crypto position with fees and slippage counted, keep a private trade journal, and see why strategies that look good in a backtest fail the honest checks. Every test we run is published, including the failures.</p>
-<p class="mut">No signals, no exchange keys, no sign-up. Nothing is offered as a working strategy until it has passed out-of-sample tests and months of public paper tracking.</p>
-<div class="cta"><a class="pri" href="tools/">Open the free tools</a><a href="play/candle/">Play: guess the next candle</a><a href="research/">See what we tested</a><a class="sup-btn" href="#support"><span aria-hidden="true">♥</span> Support the project</a></div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="site-bar">
+<a class="brand" href=""><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#154ecc"/><path d="M6 23 L13 15 L18 19 L26 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Algorithmic Trading <b>AI</b></span></a>
+<nav class="topnav" id="topnav" aria-label="Main"><a href="" aria-current="page">Overview</a><a href="tools/">Free tools</a><a href="play/">Play</a><a href="guides/">Guides</a><a href="market/">Market</a><a href="research/">Research log</a></nav>
+<div class="controls"><a class="give" href="#support"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.3 5.5c-2.3-2.3-6-1.9-8.3.9-2.3-2.8-6-3.2-8.3-.9-2.5 2.6-2 6 .5 8.5L12 21l7.8-7c2.5-2.5 3-5.9.5-8.5Z"/></svg><span>Support</span></a><button type="button" id="themeBtn" aria-label="Switch theme" title="Switch theme"><svg class="i-moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 14a8.95 8.95 0 0 1-10.9-11A9 9 0 1 0 20.8 14Z"/></svg><svg class="i-sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button><button type="button" class="menu" id="menuBtn" aria-controls="topnav" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+<main id="content" tabindex="-1">
+<header class="home-hero">
+<div>
+<h1>Plan crypto trades with the real costs counted</h1>
+<p class="lead">Size a position with fees and slippage included, keep a private trade journal, and see why strategies that look good in a backtest fail the honest checks. Every test we run is published, including the failures.</p>
+<p class="fine">No signals, no exchange keys, no sign-up. Nothing is offered as a working strategy until it has passed out-of-sample tests and months of public paper tracking.</p>
+<div class="actions"><a class="btn primary" href="tools/">Open the free tools</a><a class="btn" href="play/candle/">Play: guess the next candle</a><a class="link" href="research/">See what we tested</a></div>
+</div>
+<aside class="receipt" aria-label="Worked example from the calculator">
+<div class="top"><b>Long 100 → stop 95</b><span>Worked example</span></div>
+<dl>
+<dt>Risk limit: 1 % of 1,000</dt><dd>10.00 USDT</dd>
+<dt>Fee + slippage per side</dt><dd>0.05 % + 0.03 %</dd>
+<dt>Position size</dt><dd>1.94 coins</dd>
+<dt>Reward/risk to 110, after costs</dt><dd>1.91</dd>
+<dt>Break-even win rate</dt><dd>34.4 %</dd>
+</dl>
+<div class="sum"><span>Loss at the stop, with costs</span><b>10.00 USDT</b></div>
+<div class="split"><p>Where the 10 USDT risk limit goes</p><div class="bar" aria-hidden="true"><i class="mv"></i><i class="co"></i></div>
+<div class="key"><span>Price move 9.70</span><span>Fees and slippage 0.30</span></div></div>
+<a class="try" href="tools/">Try it with your own numbers →</a>
+</aside>
 </header>
 
-<section class="card">
-<h2>Where the project stands</h2>
-<div class="st">
-<div class="row"><b>Free tools</b><span>Public: a position-size and risk calculator with fees and slippage, a private trade journal (manual entry or CSV, stored only in your browser, no exchange keys) and statistics that include costs and refuse to claim an edge on too few trades. Seven languages.</span></div>
-<div class="row"><b>Play</b><span>Public: <a href="play/candle/">Guess the next candle</a> on real charts, the <a href="play/quiz/">Trader or gambler?</a> quiz and <a href="play/puzzles/">puzzles</a>. A few minutes each, one honest lesson each.</span></div>
-<div class="row"><b>Guides</b><span>Public: trading psychology (losing streaks, revenge trading, moving stops, chasing pumps) and risk (position sizing with fees, break-even win rate, R-multiples, reading a backtest), with every number worked out. <a href="guides/">Read the guides</a>.</span></div>
-<div class="row"><b>Research log</b><span>Public: every strategy tested, with costs and out-of-sample results, including failures. No strategy has passed our bar yet.</span></div>
-<div class="row"><b>Market conditions</b><span>Public, refreshed every 4 hours: typical daily and hourly ranges, the stop distance they imply, how much of your risk costs take at that distance, and funding rates for 12 OKX perpetual swaps. <a href="market/">See today's numbers</a>.</span></div>
-<div class="row"><b>Paper record</b><span>Public, updated daily since 19 Dec 2026: every hypothetical trade of the two closest candidates on live prices, with costs, losses included. <a href="paper/">See the record</a>.</span></div>
-<div class="row"><b>Research engine</b><span>A daily rotation strategy (long-only, one position) tested only in OKX Demo Trading, with fail-closed risk limits and full audit logging.</span></div>
-<div class="row"><b>Execution for others</b><span>Not offered. A future, optional, user-authorized module is planned and would start in Demo Trading only.</span></div>
-<div class="row"><b>Performance</b><span>Not established. No returns are claimed or implied.</span></div>
-</div>
+<section aria-labelledby="where">
+<div class="sect-head"><h2 id="where">Where the project stands</h2><p>Updated as things change, failures included.</p></div>
+<ul class="status">
+<li><h3>Free tools <span class="pill live">Live</span></h3><p>A position-size and risk calculator with fees and slippage, a private trade journal (manual entry or CSV, stored only in your browser, no exchange keys) and statistics that include costs and refuse to claim an edge on too few trades. Seven languages. <a href="tools/">Open the tools</a>.</p></li>
+<li><h3>Play <span class="pill live">Live</span></h3><p><a href="play/candle/">Guess the next candle</a> on real charts, the <a href="play/quiz/">Trader or gambler?</a> quiz and <a href="play/puzzles/">puzzles</a>. A few minutes each, one honest lesson each.</p></li>
+<li><h3>Guides <span class="pill live">Live</span></h3><p>Trading psychology (losing streaks, revenge trading, moving stops, chasing pumps) and risk (position sizing with fees, break-even win rate, R-multiples, reading a backtest), with every number worked out. <a href="guides/">Read the guides</a>.</p></li>
+<li><h3>Research log <span class="pill live">Live</span></h3><p>Every strategy tested, with costs and out-of-sample results, including failures. No strategy has passed our bar yet. <a href="research/">Read the log</a>.</p></li>
+<li><h3>Market conditions <span class="pill cad">Every 4 h</span></h3><p>Typical daily and hourly ranges, the stop distance they imply, how much of your risk costs take at that distance, and funding rates for 12 OKX perpetual swaps. <a href="market/">See today's numbers</a>.</p></li>
+<li><h3>Paper record <span class="pill cad">Daily</span></h3><p>Updated daily since 19 Dec 2026: every hypothetical trade of the two closest candidates on live prices, with costs, losses included. <a href="paper/">See the record</a>.</p></li>
+<li><h3>Research engine <span class="pill">Demo only</span></h3><p>A daily rotation strategy (long-only, one position) tested only in OKX Demo Trading, with fail-closed risk limits and full audit logging.</p></li>
+<li><h3>Execution for others <span class="pill">Not offered</span></h3><p>A future, optional, user-authorized module is planned and would start in Demo Trading only.</p></li>
+<li><h3>Performance <span class="pill">Not established</span></h3><p>No returns are claimed or implied.</p></li>
+</ul>
 </section>
 
-<section class="card support" id="support">
-<h2>Support the project</h2>
-<p>The tools and the research log are free, with no ads, no sign-up and no cookies; we only count anonymous page views. The project runs on voluntary donations. If a tool saved you time or a costly mistake, you can help keep it going.</p>
-<div class="sup">
-<img src="assets/usdt-trc20-qr.svg" alt="QR code of the USDT (TRC20) donation address">
+<section id="support" class="give-box" aria-labelledby="sup-h">
+<img src="assets/usdt-trc20-qr.svg" alt="QR code of the USDT (TRC20) donation address" width="168" height="168">
 <div>
+<h2 id="sup-h">Support the project</h2>
+<p>The tools and the research log are free, with no ads, no sign-up and no cookies; we only count anonymous page views. The project runs on voluntary donations. If a tool saved you time or a costly mistake, you can help keep it going.</p>
 <p class="mut" style="margin:0">USDT on the TRON network (TRC20) only</p>
 <div class="addr"><code id="wallet">TEtgFNHxWk7AxHyXz5CAgB5QEBaw6YJHY1</code><button type="button" id="copyWallet">Copy</button></div>
 <p><b>What donations pay for:</b> the server that runs the strategy tests and the live paper record, market data, new free tools and translations.</p>
 <p>Every donation is public on the blockchain. <a href="https://tronscan.org/#/address/TEtgFNHxWk7AxHyXz5CAgB5QEBaw6YJHY1" rel="noopener" target="_blank">See all incoming transfers on Tronscan</a>.</p>
-<p class="mut">Send only USDT via TRC20 to this address: other tokens or networks may be lost permanently. A donation is a gift: it buys no product, access, returns or share in any profit, and it cannot be refunded.</p>
-</div>
+<p class="mut" style="margin:0">Send only USDT via TRC20 to this address: other tokens or networks may be lost permanently. A donation is a gift: it buys no product, access, returns or share in any profit, and it cannot be refunded.</p>
 </div>
 </section>
 
-<section class="grid">
-<div class="card"><h2>Risk first</h2><p>Every entry is sized from a fixed risk budget and a volatility-based stop. Missing, stale or inconsistent data blocks the trade instead of being estimated.</p></div>
-<div class="card"><h2>Verified data</h2><p>Indicators use documented sources with timestamps. Data-source differences are checked against reference calculations before they are trusted.</p></div>
-<div class="card"><h2>Transparent AI</h2><p>Planned AI agents will cite their sources and UTC time, label machine-generated text, avoid buy or sell instructions and abstain when data is incomplete.</p></div>
+<section aria-label="How we work">
+<div class="cols">
+<div><h3>Risk first</h3><p>Every entry is sized from a fixed risk budget and a volatility-based stop. Missing, stale or inconsistent data blocks the trade instead of being estimated.</p></div>
+<div><h3>Verified data</h3><p>Indicators use documented sources with timestamps. Data-source differences are checked against reference calculations before they are trusted.</p></div>
+<div><h3>Transparent AI</h3><p>Planned AI agents will cite their sources and UTC time, label machine-generated text, avoid buy or sell instructions and abstain when data is incomplete.</p></div>
+</div>
 </section>
 
-<section class="card">
+<section class="two">
+<div class="card">
 <h2>Design principles</h2>
 <ul>
 <li>No custody of user funds and no storage of exchange credentials in the web layer.</li>
@@ -110,28 +161,25 @@ nav a.nav-sup{color:var(--heart)}.support{border:2px solid var(--heart)!importan
 <li>Demo and live environments are kept strictly separate.</li>
 <li>One verified source of data for every interface; no second trading core for the website.</li>
 </ul>
-</section>
-
-<section class="card">
+</div>
+<div class="card">
 <h2>Roadmap</h2>
 <ul>
 <li><b>Now:</b> free risk calculator, trade journal and honest statistics; research engine verified in OKX Demo Trading; live paper record of strategy candidates.</li>
 <li><b>Next:</b> read-only analytics reports and AI briefings built only from verified data.</li>
 <li><b>Later, subject to approvals:</b> an optional, user-authorized execution module using an exchange-approved integration, tested in Demo Trading first.</li>
 </ul>
+</div>
 </section>
 
-
-
-<section class="card">
-<h2>Disclosures</h2>
+<section class="disclose" aria-labelledby="disc">
+<h2 id="disc">Disclosures</h2>
 <p>This page describes a software project and is not investment advice, a trading signal service or an offer to manage funds. Trading crypto derivatives involves a high risk of loss. Past or Demo results do not indicate future results.</p>
 <p>If the project is accepted into an exchange partner program, we will prominently disclose that eligible user trades may generate compensation for the project, and we will not encourage excessive trading or leverage.</p>
 <p>Not affiliated with, endorsed by or sponsored by OKX unless and until an agreement says so.</p>
 </section>
-
-<footer>© Algorithmic Trading AI. · <a href="contact/">Contact and feedback</a> · <a href="contact/#privacy">What we count</a></footer>
 </main>
+<footer class="site-foot"><div class="in"><p>Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p><nav aria-label="Footer"><span>© Algorithmic Trading AI</span><a href="contact/">Contact and feedback</a><a href="contact/#privacy">What we count</a><a href="#support">Support the project</a></nav></div></footer>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Algorithmic Trading AI","url":"https://dmberezhkov.github.io/algorithmic-trading-ai-site/","description":"Free position-size calculator, private trade journal and statistics that always include fees and slippage, plus a public log of every strategy we tested, including the failures. No signals, no exchange keys."}</script>
 <script>
 (function () {

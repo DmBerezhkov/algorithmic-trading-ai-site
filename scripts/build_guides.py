@@ -5,40 +5,54 @@ SITE = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"
 UPDATED = "2026-12-19"
 
-CSS = """:root{--bg:#f6f7f9;--card:#fff;--tx:#141a22;--mut:#556070;--bd:#dce1e8;--ac:#0b62c4;--heart:#c2410c;--pos:#0f7a3d;--neg:#b42318;box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161c24;--tx:#e6ebf2;--mut:#9aa6b4;--bd:#2a3340;--ac:#5aa2ff;--heart:#ff8f6b;--pos:#3fbf75;--neg:#ff7b72;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:20px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav a{color:var(--ac);text-decoration:none}nav a[aria-current]{color:var(--tx);font-weight:600}
-nav a.nav-sup{margin-inline-start:auto;font-weight:600;color:var(--heart)}
-@media (max-width:560px){nav a.nav-sup{margin-inline-start:0}}
-h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.015em}h2{font-size:22px;line-height:1.3;margin:6px 0 8px}p{margin:0 0 12px}
-.lead{font-size:19px;color:var(--mut)}
-.meta{font-size:14px;color:var(--mut);margin-bottom:6px}
-article{display:grid;gap:6px}
-article a{color:var(--ac)}
-.f{font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre;margin:4px 0 14px}
-@media (max-width:560px){.f{white-space:pre-wrap;font-size:14px;padding:10px 12px}}
-.tw{overflow-x:auto;margin:4px 0 14px}
-table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
-th{color:var(--mut);font-weight:600}
-.note{border-inline-start:4px solid var(--ac);background:var(--card);padding:12px 14px;border-radius:0 10px 10px 0;margin:4px 0 14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
-.list{display:grid;gap:12px}
-.list a.card{display:block;text-decoration:none;color:var(--tx)}
-.list a.card:hover,.list a.card:focus-visible{border-color:var(--ac)}
-.list h2{font-size:19px;margin:0 0 4px;color:var(--ac)}.list p{margin:0;color:var(--mut);font-size:16px}
-.cta{display:inline-block;margin:6px 0 4px;padding:11px 18px;border-radius:10px;background:var(--ac);color:#fff!important;text-decoration:none;font-weight:600}
-.support{border:2px solid var(--heart)}.support a{color:var(--heart);font-weight:600}
-.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}.next a{color:var(--ac)}
-footer{color:var(--mut);font-size:13px}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:10}
-.sim label{display:grid;gap:4px;font-size:15px;color:var(--mut);margin-bottom:10px}.sim input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
-.sim button{border:0;cursor:pointer;font:inherit}
-.list h3{font-size:15px;text-transform:none;color:var(--mut);margin:14px 0 2px;font-weight:600}
-.mut{color:var(--mut);font-size:15px}
+CSS = """
+main.article{max-width:712px}
+.article .lead{font-size:1.25rem;line-height:1.55;margin:16px 0 26px}
+.article h1{margin-top:4px}
+.article h2{margin:38px 0 12px}
+.prose{font-size:1.125rem;line-height:1.7}
+.prose p{margin:0 0 18px;text-wrap:pretty}
+.prose .tw table{font-size:1rem}
+.prose .cta{margin:14px 0 6px}
+.crumb{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--muted);font-size:.9375rem;font-weight:510}
+.crumb a{display:inline-flex;align-items:center;gap:8px;font-weight:620;text-decoration:none;padding:6px 0}
+.crumb a:hover{text-decoration:underline}
+.further{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 0;font-size:1rem;font-weight:590}
+.further a{text-decoration:none}.further a:hover{text-decoration:underline}
+.further a:last-child{text-align:right;margin-left:auto;max-width:70%}
+.g-hero{display:grid;grid-template-columns:minmax(0,1fr) 33%;align-items:center;gap:24px}
+.g-hero svg{width:100%;height:auto;max-width:330px;justify-self:end;overflow:visible}
+@media (max-width:760px){.g-hero{grid-template-columns:1fr}.g-hero svg{display:none}}
+.tabs{display:flex;gap:6px 38px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin-top:34px}
+.tabs a{display:flex;align-items:center;gap:9px;padding:12px 0 15px;position:relative;color:var(--sub);font-size:1.0625rem;font-weight:560;text-decoration:none;letter-spacing:-.012em}
+.tabs a:hover{color:var(--blue)}
+.tabs .tiny{display:none}
+@media (max-width:520px){.tabs .tiny{display:inline}.tabs .full{display:none}}
+.tabs a[aria-current]{color:var(--blue);font-weight:680}
+.tabs a[aria-current]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--blue)}
+.count{color:var(--sub);background:var(--shade);border-radius:6px;padding:1px 7px;font-size:.875rem;font-weight:620}
+[aria-current] .count{color:var(--blue);background:var(--pale)}
+.cat+.cat{margin-top:0}
+.cat h2.cat-title{font-size:1.125rem;color:var(--sub);margin:28px 0 0}
+.js .cat h2.cat-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.posts{list-style:none;margin:0;padding:0}
+.posts li{border-bottom:1px solid var(--thin);margin:0}
+.glink{display:grid;align-items:center;grid-template-columns:64px minmax(0,1fr) 28px;gap:24px;position:relative;text-decoration:none;padding:24px 4px}
+.glink:before{content:"";position:absolute;inset:-1px -14px;z-index:-1;border-radius:10px}
+.glink:hover:before{background:var(--hover)}
+.glink h3{font-size:1.375rem;font-weight:660;line-height:1.3;letter-spacing:-.022em;margin:0 0 5px}
+.glink:hover h3{color:var(--blue)}
+.glink p{color:var(--sub);font-size:1.0625rem;line-height:1.5;margin:0}
+.glink .pict{width:100%;height:auto;color:var(--blue)}
+.glink .go{justify-self:end;color:var(--blue);transition:transform .15s}
+.glink:hover .go{transform:translateX(3px)}
+@media (max-width:560px){.glink{grid-template-columns:minmax(0,1fr) 22px;gap:12px;padding:20px 0}.glink .pict{display:none}.glink h3{font-size:1.1875rem}.glink p{font-size:1rem}.tabs{gap:6px 22px}.tabs a{font-size:.9375rem}}
+.sim{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-end}
+.sim label{display:grid;gap:4px;font-size:.9375rem;color:var(--sub);margin-bottom:12px;flex:1 1 150px}
+.sim #simOut{flex-basis:100%;margin:12px 0 0}
+.sim #simOut:empty{display:none}
+.sim input{font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+.sim button{cursor:pointer;margin-bottom:12px}
 """
 
 GUIDES = [
@@ -83,7 +97,7 @@ real loss at the stop = 10 + 0.312 = 10.312 USDT (1.03 % of the account)</div>
 <tr><td>Size</td><td>2 coins</td><td>20 coins</td></tr>
 <tr><td>Position value</td><td>200 USDT</td><td>2,000 USDT</td></tr>
 <tr><td>Costs if stopped out</td><td>0.31 USDT</td><td>3.19 USDT</td></tr>
-<tr><td>Real loss at the stop</td><td>10.31 USDT</td><td>13.19 USDT</td></tr>
+<tr class="emph"><td>Real loss at the stop</td><td>10.31 USDT</td><td>13.19 USDT</td></tr>
 <tr><td>Extra over the plan</td><td>+3 %</td><td>+32 %</td></tr>
 </table></div>
 <div class="note">A quick check: costs as a share of your planned risk ≈ 2 × cost per side ÷ stop distance. With 0.08 % per side and a 0.5 % stop, that is 2 × 0.08 ÷ 0.5 = 32 %.</div>
@@ -121,7 +135,7 @@ break-even win rate = 10.312 ÷ (10.312 + 19.664) = 34.4 %</div>
 <tr><th>Plan (2:1 on paper)</th><th>Reward/risk after costs</th><th>Break-even win rate</th></tr>
 <tr><td>No costs</td><td>2.00</td><td>33.3 %</td></tr>
 <tr><td>Stop 5 % away</td><td>1.91</td><td>34.4 %</td></tr>
-<tr><td>Stop 0.5 % away</td><td>1.27</td><td>44.0 %</td></tr>
+<tr class="emph"><td>Stop 0.5 % away</td><td>1.27</td><td>44.0 %</td></tr>
 </table></div>
 <div class="note">A trader who wins 40 % of tight-stop 2:1 trades believes the plan works. After costs it loses money, because 40 % is below the 44 % break-even.</div>
 
@@ -329,13 +343,70 @@ b.addEventListener("click",function(){
 """),
 ]
 
-NAV = lambda pre, cur: (
-  f'<nav><a href="{pre}">Overview</a><a href="{pre}tools/">Free tools</a><a href="{pre}play/">Play</a>'
-  f'<a href="{pre}guides/"' + (' aria-current="page"' if cur == "guides" else '') + '>Guides</a>'
-  f'<a href="{pre}market/">Market</a><a href="{pre}research/">Research log</a><a class="nav-sup" href="{pre}#support">Support the project</a></nav>')
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from layout import head_assets, header, footer, support_line
 
-def page(path, title, desc, body, pre, json_ld):
+CATS = {"risk": ("Risk, costs and testing", "Risk &amp; costs"), "psy": ("Trading psychology", "Psychology")}
+TAB = {"risk": "risk", "psy": "psychology"}
+
+# Short names and one-line descriptions for the catalog; the article keeps its full title.
+LIST = {
+ "position-size": ("Position sizing after fees", "See how a tighter stop can turn a planned 10 USDT loss into 13.19 USDT."),
+ "break-even-win-rate": ("Your break-even win rate", "Compare the win rate you need before and after trading costs."),
+ "r-multiples": ("How to read results in R", "Compare trades of different sizes and see what 30 trades can tell you."),
+ "reading-backtests": ("Six questions to ask about a backtest", "Check the sample, costs and drawdowns before you trust a rising curve."),
+ "losing-streaks": ("How long can a losing streak last?", "Try a simulator to see how often a long run of losses happens by chance."),
+ "revenge-trading": ("The cost of doubling up", "See what happens when you raise your stake after every loss."),
+ "moving-the-stop": ("What moving a stop costs", "Compare a fixed stop with one that moves when the price gets close."),
+ "winning-streaks": ("After a winning streak", "Review a good run before you change your position size."),
+ "chasing-pumps": ("What follows a 20 % jump?", "What happened to 63 coins in the week after a sharp rise."),
+}
+
+_P = '<svg aria-hidden="true" class="pict" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="68" height="68" rx="16" fill="var(--pale)" stroke="none"/><g transform="translate(15 15) scale(1.1875)">{}</g></svg>'
+ICONS = {
+ "position-size": '<rect x="6" y="3" width="20" height="26" rx="3"/><rect x="10" y="7" width="12" height="5" rx="1"/><path d="M10 17h1m4.5 0h1m4.5 0h1M10 21h1m4.5 0h1m5 0v4M10 25h1m4.5 0h1"/>',
+ "break-even-win-rate": '<path d="M4 24a13 13 0 1 1 24 0M16 5v3M5 11l3 2m16 0 3-2M4 20h3m18 0h3M16 20l5-8"/><circle cx="16" cy="20" r="2.5" fill="var(--paper)"/>',
+ "r-multiples": '<path d="M3 17h26M6 17v-7h4v7m4 0V4h4v13m4 0v-5h4v5M9 17v8h4v-8m5 0v11h4V17"/>',
+ "reading-backtests": '<rect x="6" y="5" width="20" height="24" rx="3"/><rect x="12" y="3" width="8" height="5" rx="1.5" fill="var(--paper)"/><path d="m10 14 2 2 3-4m-5 10 2 2 3-4m3-6h4m-4 8h4"/>',
+ "losing-streaks": '<path d="M4 4v24h24M8 9l6 6 4-4 9 10m-6 0h6v-6"/>',
+ "revenge-trading": '<circle cx="11" cy="13" r="8"/><circle cx="20" cy="20" r="9" fill="var(--pale)"/><path d="m17 17 6 6m-6 0 6-6"/>',
+ "moving-the-stop": '<path d="M4 10h24M4 24h24" stroke-dasharray="4 4"/><path d="M16 5v22m-5-5 5 5 5-5"/>',
+ "winning-streaks": '<path d="M4 4v24h24M8 22l6-6 4 4 9-12m-6 0h6v6"/>',
+ "chasing-pumps": '<path d="M2 17h7l5-13 5 24 4-11h7"/>',
+}
+ARROW = '<svg class="go" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>'
+BACK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg>'
+BOOK = """<svg viewBox="0 0 336 187" fill="none" aria-hidden="true"><defs><pattern id="gdots" width="12" height="12" patternUnits="userSpaceOnUse"><circle fill="var(--sky)" cx="2" cy="2" r="1.05"/></pattern><linearGradient id="gwrap" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#1342ae"/><stop offset="1" stop-color="#457bfb"/></linearGradient><linearGradient id="gli"><stop stop-color="#f9fbff"/><stop offset="1" stop-color="#d6e5ff"/></linearGradient><linearGradient id="gri"><stop stop-color="#dce8ff"/><stop offset=".15" stop-color="#f8faff"/><stop offset="1" stop-color="#eaf2ff"/></linearGradient></defs>
+<path fill="url(#gdots)" d="M18 16h300v146H18z"/><g stroke="var(--sky)" stroke-width="1.35"><path d="M17 99h12m-6-6v12M96 11h10m-5-5v10M303 55h12m-6-6v12M287 147h10m-5-5v10"/></g>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M44 106L144 59l150 65-115 51-132-41z" fill="var(--pale)"/>
+<path d="M39 64l108-29 34 10 100-8 14 85-106 45-18 2-127-42Z" fill="url(#gwrap)" stroke="#1b50c5" stroke-width="1.6"/>
+<path d="M45 61l96-27 32 7 101-9 13 86-103 42-13 2-121-39Z" fill="#c3d7ff" stroke="#416fd5" stroke-width="1.4"/>
+<path d="M46 55l94-26 31 10 101-11 13 85-102 43-12 2-119-39Z" fill="#f7faff" stroke="#628ce1" stroke-width="1.4"/>
+<path d="M53 48Q110 43 161 75l16 78q-14-15-44-21l-79-18Z" fill="url(#gli)" stroke="#789ae3" stroke-width="1.4"/>
+<path d="M161 75q6-28 53-39l57-16 11 89-65 21q-28 8-40 23Z" fill="url(#gri)" stroke="#5f88db" stroke-width="1.45"/>
+<path d="M161 75l16 78" stroke="#6593ed" stroke-width="2"/><path d="M71 65q28 1 52 10" stroke="#1d54c3" stroke-width="4"/>
+<path d="M71 76q36 2 70 17M72 84q36 2 71 17M73 92q37 4 71 17M74 100q21 2 43 10" stroke="#89a8ed" stroke-width="2.7"/>
+<path d="M95 125l21 5 3 25-12-9-9 5Z" fill="#1a52c4" stroke="#1648b5"/><path d="M187 109l80-27m-77 41 79-27m-86-1 82-28" stroke="#c4d6fa" stroke-width="1"/>
+<g transform="matrix(1 -.35 .12 1 181 83)" stroke="#346be7" stroke-width="2"><path d="M8 20v22M25 9v27M42 16v22M59 -5v29M76 -13v27"/><path d="M4 24h8v12H4zM21 14h8v15h-8zM55 0h8v19h-8zM72 -7h8V8h-8z" fill="#376fec"/><path d="M38 20h8v12h-8z" fill="#f9fbff"/></g>
+<path d="M125 38l14-8 12 7 28-22m-11 1 11-1-2 11" stroke="var(--hi)" stroke-width="2.7"/></g></svg>"""
+
+PROGRESS_JS = ('<script>(function(){var b=document.getElementById("progress");if(!b)return;function u(){var h=document.documentElement,'
+               'm=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+"%";}'
+               'addEventListener("scroll",u,{passive:true});u();})();</script>')
+TABS_JS = """<script>(function(){
+document.documentElement.classList.add("js");
+var tabs={risk:document.getElementById("tab-risk"),psychology:document.getElementById("tab-psychology")};
+var lists={risk:document.getElementById("risk"),psychology:document.getElementById("psychology")};
+function show(k){if(!lists[k])k="risk";for(var t in lists){lists[t].hidden=t!==k;if(t===k)tabs[t].setAttribute("aria-current","page");else tabs[t].removeAttribute("aria-current");}}
+for(var t in tabs)tabs[t].addEventListener("click",function(e){e.preventDefault();var k=this.id.slice(4);show(k);history.replaceState(null,"","#"+k);});
+show(location.hash.slice(1));addEventListener("hashchange",function(){show(location.hash.slice(1));});
+})();</script>"""
+
+
+def page(path, title, desc, body, pre, json_ld, kind):
     url = BASE + path
+    main_cls = "article" if kind == "article" else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -345,8 +416,7 @@ def page(path, title, desc, body, pre, json_ld):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0d1117">
-<meta property="og:type" content="article">
+<meta property="og:type" content="{'article' if kind == 'article' else 'website'}">
 <meta property="og:site_name" content="Algorithmic Trading AI">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -355,52 +425,59 @@ def page(path, title, desc, body, pre, json_ld):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-{CSS}</style>
+{head_assets(pre)}
+<style>{CSS}</style>
 <script defer src="{pre}assets/count.js"></script>
 </head>
 <body>
-<div id="progress" aria-hidden="true"></div>
-<main>
-{NAV(pre, "guides")}
+{'<div id="progress" aria-hidden="true"></div>' if kind == 'article' else ''}
+{header(pre, "guides")}
+<main id="content" tabindex="-1"{f' class="{main_cls}"' if main_cls else ''}>
 {body}
-<section class="card support">
-<h2>Free guides, kept free by donations</h2>
-<p>No ads, no sign-up, no cookies. If a guide saved you from a costly mistake, you can <a href="{pre}#support">support the project</a>.</p>
-</section>
-<p class="mut">Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p>
-<footer>© Algorithmic Trading AI. · <a href="{pre}contact/">Contact and feedback</a></footer>
+{support_line(pre)}
 </main>
+{footer(pre)}
 <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
-<script>(function(){{var b=document.getElementById("progress");if(!b||!document.querySelector("article"))return;function u(){{var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+"%";}}addEventListener("scroll",u,{{passive:true}});u();}})();</script>
+{PROGRESS_JS if kind == 'article' else TABS_JS}
 </body>
 </html>
 """
 
+
 def build():
+    order = {c: [g for g in GUIDES if g["cat"] == c] for c in CATS}
     for i, g in enumerate(GUIDES):
         nxt = GUIDES[(i + 1) % len(GUIDES)]
         upd = {"2026-12-21": "21 Dec 2026"}.get(g.get("date"), "19 Dec 2026")
-        body = (f'<article>\n<p class="meta"><a href="../">Guides</a> · {"Trading psychology" if g.get("cat") == "psy" else "Risk and testing"} · Updated {upd}</p>\n'
-                f'<h1>{html.escape(g["title"])}</h1>\n{g["body"].strip()}\n</article>\n'
-                f'<div class="next"><a href="../">All guides</a><a href="../{nxt["slug"]}/">Next: {html.escape(nxt["title"])}</a></div>')
+        sib = order[g["cat"]]
+        crumb = (f'<div class="crumb"><a href="../#{TAB[g["cat"]]}">{BACK}All guides</a>'
+                 f'<span>{CATS[g["cat"]][0]} · {sib.index(g) + 1} of {len(sib)} · Updated {upd}</span></div>')
+        body = (f'<article class="prose">\n{crumb}\n<h1>{html.escape(g["title"])}</h1>\n{g["body"].strip()}\n</article>\n'
+                f'<nav class="further" aria-label="More guides"><a href="../#{TAB[g["cat"]]}">All guides</a>'
+                f'<a href="../{nxt["slug"]}/">Next: {html.escape(LIST[nxt["slug"]][0])} →</a></nav>')
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
               "dateModified": g.get("date", UPDATED), "datePublished": g.get("date", UPDATED), "inLanguage": "en",
               "mainEntityOfPage": BASE + f"guides/{g['slug']}/", "image": BASE + "assets/og-image.png",
               "author": {"@type": "Organization", "name": "Algorithmic Trading AI"},
               "publisher": {"@type": "Organization", "name": "Algorithmic Trading AI"}}
         d = SITE / "guides" / g["slug"]; d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(f"guides/{g['slug']}/", g["title"], g["desc"], body, "../../", ld), encoding="utf-8")
+        (d / "index.html").write_text(page(f"guides/{g['slug']}/", g["title"], g["desc"], body, "../../", ld, "article"), encoding="utf-8")
+
     def items(cat):
-        return "\n".join(f'<a class="card" href="{g["slug"]}/"><h2>{html.escape(g["title"])}</h2><p>{html.escape(g["short"])}</p></a>' for g in GUIDES if g.get("cat") == cat)
-    body = ('<header>\n<h1>Guides for traders</h1>\n<p class="lead">Short, practical guides on risk, costs, testing and the psychology of trading. '
-            'Every number is worked out in full, and the guides link to the free tools that do the same calculations for your own trades.</p>\n</header>\n'
-            f'<h2>Trading psychology</h2>\n<div class="list">\n{items("psy")}\n</div>\n'
-            f'<h2>Risk, costs and testing</h2>\n<div class="list">\n{items("risk")}\n</div>')
+        return "\n".join(f'<li><a class="glink" href="{g["slug"]}/">{_P.format(ICONS[g["slug"]])}<div><h3>{html.escape(LIST[g["slug"]][0])}</h3>'
+                         f'<p>{html.escape(LIST[g["slug"]][1])}</p></div>{ARROW}</a></li>' for g in order[cat])
+    tabs = "".join(f'<a id="tab-{TAB[c]}" href="#{TAB[c]}"' + (' aria-current="page"' if c == "risk" else '') +
+                   f'><span class="full">{CATS[c][0]}</span><span class="tiny">{CATS[c][1]}</span><span class="count" aria-label="{len(order[c])} guides">{len(order[c])}</span></a>' for c in CATS)
+    lists = "\n".join(f'<section class="cat" id="{TAB[c]}" aria-labelledby="tab-{TAB[c]}"><h2 class="cat-title">{CATS[c][0]}</h2>'
+                      f'<ul class="posts">\n{items(c)}\n</ul></section>' for c in CATS)
+    body = (f'<header class="g-hero display"><div><h1>Guides for traders</h1>\n<p class="lead">Work through the numbers behind a trade '
+            f'and learn to spot the mistakes in your own decisions. Every number is worked out in full, and each guide links to the '
+            f'free tool that does the same calculation for your trades.</p></div>{BOOK}</header>\n'
+            f'<nav class="tabs" aria-label="Guide topics">{tabs}</nav>\n{lists}')
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides for traders", "url": BASE + "guides/"}
     (SITE / "guides" / "index.html").write_text(page("guides/", "Guides for traders: risk, costs, testing and psychology",
         "Practical guides for crypto traders: position sizing with fees, break-even win rate, R-multiples, reading backtests, losing streaks, revenge trading, moving stops and FOMO. Worked examples, no signals.",
-        body, "../", ld), encoding="utf-8")
+        body, "../", ld, "catalog"), encoding="utf-8")
 
 if __name__ == "__main__":
     build()
