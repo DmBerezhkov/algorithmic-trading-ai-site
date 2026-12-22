@@ -14,13 +14,13 @@ const perfect = (s, tweak = {}) => {
   return recs;
 };
 
-test("data: 12 scenarios, checksums match, six decisions that never overlap", () => {
-  assert.equal(J.scenarios.length, 12); assert.equal(J.rules, A.RULES.version);
+test("data: 12 scenarios and a first run, checksums match, decisions never overlap", () => {
+  assert.equal(J.scenarios.length, 13); assert.equal(J.scenarios.filter(s => s.type === "first").length, 1); assert.equal(J.rules, A.RULES.version);
   for (const s of J.scenarios) {
     assert.equal(crypto.createHash("sha256").update(A.canonical(s)).digest("hex"), s.sha256, s.id);
-    assert.equal(s.points.length, 6);
+    assert.equal(s.points.length, s.type === "first" ? 3 : 6);
     s.points.forEach((p, i) => i && assert.ok(p - s.points[i - 1] > A.RULES.hold));
-    assert.ok(s.points[5] + A.RULES.hold < s.c.length && s.points[0] > A.RULES.lookback + A.RULES.atrN);
+    assert.ok(s.points.at(-1) + A.RULES.hold < s.c.length && s.points[0] > A.RULES.lookback + A.RULES.atrN);
   }
 });
 test("data: scenario candles are the published OKX candles", () => {

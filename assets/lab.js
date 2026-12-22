@@ -46,8 +46,19 @@
       ]
     };
   }
-  /* The same scenario for everyone on a given UTC day. */
+  /* Level, meter and skills, drawn the same way on the hub and after a scenario. */
+  function progress(lvl, skills) {
+    var s = status(), w = s.next ? (s.xp - s.from) / (s.next.at - s.from) * 100 : 100;
+    lvl.innerHTML = '<p class="lvl">' + s.level + '</p><div class="meter" role="progressbar" aria-label="Progress to the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(w) + '"><b style="width:' + w + '%"></b></div><p class="mut">' +
+      s.xp + " XP" + (s.next ? ", " + (s.next.at - s.xp) + " to " + s.next.name : ", top level reached") + "</p>";
+    skills.innerHTML = s.skills.map(function (k) {
+      var h = Math.min(k.have, k.need), d = ""; if (k.need <= 5) for (var i = 0; i < k.need; i++) d += '<i class="' + (i < h ? "on" : "") + '"></i>';
+      return "<li><div><b>" + k.name + "</b><span>" + k.how + '</span></div><div class="dots" role="img" aria-label="' + h + " of " + k.need + '">' + d + h + " / " + k.need + "</div></li>";
+    }).join("");
+  }
+  /* The same scenario for everyone on a given UTC day. The short first run is never the daily one. */
   function daily(ids, now) {
+    ids = ids.filter(function (x) { return x.indexOf("first") !== 0; });
     var d = Math.floor((now || Date.now()) / 864e5);
     return { day: new Date(d * 864e5).toISOString().slice(0, 10), id: ids[(d * 5) % ids.length] };
   }
@@ -85,5 +96,5 @@
     var hand = function () { window.prompt("Copy this text:", text + " " + url); };
     if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(ok, hand); else hand();
   }
-  return { load: load, reset: reset, award: award, arenaDone: arenaDone, status: status, daily: daily, chart: chart, share: share, LEVELS: LEVELS, KEY: KEY };
+  return { load: load, reset: reset, award: award, arenaDone: arenaDone, status: status, daily: daily, progress: progress, chart: chart, share: share, LEVELS: LEVELS, KEY: KEY };
 });

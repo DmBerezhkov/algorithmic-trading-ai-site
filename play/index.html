@@ -46,7 +46,8 @@
 <div>
 <h1>Risk Lab</h1>
 <p class="lead">Trading challenges and simulations on real market history. Practise sizing, stops and patience before real money is involved.</p>
-<div class="actions"><a class="btn primary" href="arena/">Start training</a><a class="btn" href="candle/">Guess the next candle</a></div>
+<div class="actions"><a class="btn primary" id="go" href="arena/?s=first-1">Start training</a></div>
+<p class="mut" id="goT">Your first run is three decisions, about 4 minutes. New to charts? <a href="candle/">Guess the next candle</a> first.</p>
 </div>
 <div class="try">
 <div class="chart" id="heroChart"></div>
@@ -64,8 +65,8 @@
 <section aria-labelledby="modH">
 <h2 id="modH">Training modes</h2>
 <div class="modes">
-<a class="mode" href="arena/"><svg viewBox="0 0 300 180" fill="none" aria-hidden="true"><rect width="300" height="180" rx="14" fill="var(--pale)"/><path d="M20 122h260v30H20z" fill="var(--neg)" opacity=".14"/><path d="M20 122h260" stroke="var(--neg)" stroke-width="2.5" stroke-dasharray="8 6"/><path d="M20 88h260" stroke="var(--blue)" stroke-width="2.5"/><g stroke-width="3" stroke-linecap="round"><path d="M44 84v54M76 70v48M108 78v40M140 52v44" stroke="var(--hi)"/><path d="M172 60v52M204 74v43M236 40v50M268 24v44" stroke="var(--hi)" opacity=".45"/></g><g fill="var(--hi)"><rect x="37" y="96" width="14" height="30" rx="2"/><rect x="69" y="80" width="14" height="26" rx="2"/><rect x="101" y="84" width="14" height="22" rx="2"/><rect x="133" y="62" width="14" height="26" rx="2"/></g><g fill="var(--paper)" stroke="var(--hi)" stroke-width="2.5"><rect x="165" y="70" width="14" height="30" rx="2"/><rect x="197" y="88" width="14" height="22" rx="2"/><rect x="229" y="50" width="14" height="30" rx="2"/><rect x="261" y="32" width="14" height="24" rx="2"/></g><circle cx="140" cy="88" r="7" fill="var(--blue)" stroke="var(--paper)" stroke-width="3"/></svg><div><h3>Risk Arena</h3><p>Trade or skip, choose the stop, size the position. Twelve scenarios from real history, scored on discipline. Profit does not count.</p><small>Intermediate, about 5 minutes per scenario</small></div></a>
-<a class="mode" href="candle/"><svg viewBox="0 0 132 100" fill="none" aria-hidden="true"><rect width="132" height="100" rx="12" fill="var(--pale)"/><g stroke="var(--hi)" stroke-width="2.6" stroke-linecap="round"><path d="M22 44v38M42 34v36M62 40v30M82 24v34"/></g><g fill="var(--hi)"><rect x="17" y="54" width="10" height="20" rx="2"/><rect x="37" y="42" width="10" height="18" rx="2"/><rect x="57" y="46" width="10" height="16" rx="2"/><rect x="77" y="32" width="10" height="18" rx="2"/></g><rect x="98" y="18" width="20" height="62" rx="5" stroke="var(--blue)" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M104 42c0-6 8-6 8-1 0 4-4 4-4 9m0 6v.5" stroke="var(--blue)" stroke-width="2.8" stroke-linecap="round"/></svg><div><h3>Guess the next candle</h3><p>Higher or lower tomorrow? See how close to a coin flip the chart really is.</p><small>Beginner, 3 minutes</small></div></a>
+<a class="mode" href="arena/"><svg viewBox="0 0 300 180" fill="none" aria-hidden="true"><rect width="300" height="180" rx="14" fill="var(--pale)"/><path d="M20 122h260v30H20z" fill="var(--neg)" opacity=".14"/><path d="M20 122h260" stroke="var(--neg)" stroke-width="2.5" stroke-dasharray="8 6"/><path d="M20 88h260" stroke="var(--blue)" stroke-width="2.5"/><g stroke-width="3" stroke-linecap="round"><path d="M44 84v54M76 70v48M108 78v40M140 52v44" stroke="var(--hi)"/><path d="M172 60v52M204 74v43M236 40v50M268 24v44" stroke="var(--hi)" opacity=".45"/></g><g fill="var(--hi)"><rect x="37" y="96" width="14" height="30" rx="2"/><rect x="69" y="80" width="14" height="26" rx="2"/><rect x="101" y="84" width="14" height="22" rx="2"/><rect x="133" y="62" width="14" height="26" rx="2"/></g><g fill="var(--paper)" stroke="var(--hi)" stroke-width="2.5"><rect x="165" y="70" width="14" height="30" rx="2"/><rect x="197" y="88" width="14" height="22" rx="2"/><rect x="229" y="50" width="14" height="30" rx="2"/><rect x="261" y="32" width="14" height="24" rx="2"/></g><circle cx="140" cy="88" r="7" fill="var(--blue)" stroke="var(--paper)" stroke-width="3"/></svg><div><h3>Risk Arena</h3><p>Trade or skip, choose the stop, size the position. Real history, scored on discipline. Profit does not count.</p><small>First run 4 minutes, then twelve scenarios of about 6 minutes</small></div></a>
+<a class="mode" href="candle/"><svg viewBox="0 0 132 100" fill="none" aria-hidden="true"><rect width="132" height="100" rx="12" fill="var(--pale)"/><g stroke="var(--hi)" stroke-width="2.6" stroke-linecap="round"><path d="M22 44v38M42 34v36M62 40v30M82 24v34"/></g><g fill="var(--hi)"><rect x="17" y="54" width="10" height="20" rx="2"/><rect x="37" y="42" width="10" height="18" rx="2"/><rect x="57" y="46" width="10" height="16" rx="2"/><rect x="77" y="32" width="10" height="18" rx="2"/></g><rect x="98" y="18" width="20" height="62" rx="5" stroke="var(--blue)" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M104 42c0-6 8-6 8-1 0 4-4 4-4 9m0 6v.5" stroke="var(--blue)" stroke-width="2.8" stroke-linecap="round"/></svg><div><h3>Guess the next candle</h3><p>Higher or lower tomorrow? See how close to a coin flip the chart really is.</p><small>Easiest start, no trading knowledge needed, 3 minutes</small></div></a>
 <a class="mode" href="quiz/"><svg viewBox="0 0 132 100" fill="none" aria-hidden="true"><rect width="132" height="100" rx="12" fill="var(--pale)"/><path d="M66 86V60C66 44 34 48 34 26" stroke="var(--hi)" stroke-width="5" stroke-linecap="round"/><path d="M66 60c0-16 32-12 32-34" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/><path d="m25 34 9-10 9 10" stroke="var(--hi)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="22" r="7" stroke="var(--blue)" stroke-width="3.5"/></svg><div><h3>Trader or gambler?</h3><p>Ten everyday situations. See which habits cost you and why.</p><small>Beginner, 2 minutes</small></div></a>
 <a class="mode" href="puzzles/"><svg viewBox="0 0 132 100" fill="none" aria-hidden="true"><rect width="132" height="100" rx="12" fill="var(--pale)"/><rect x="14" y="16" width="48" height="68" rx="6" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><rect x="70" y="16" width="48" height="68" rx="6" fill="var(--paper)" stroke="var(--sky)" stroke-width="2"/><path d="m20 70 8-12 7 5 8-20 7 6 7-19" stroke="var(--hi)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="m76 50 7 16 8-34 7 22 7-12 8 26" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 6"/></svg><div><h3>Real chart or shuffled?</h3><p>Spot the real chart, solve five risk riddles, test the 1 % a day myth.</p><small>Beginner, 5 minutes</small></div></a>
 </div>
@@ -74,7 +75,7 @@
 <section aria-labelledby="proH">
 <h2 id="proH">Your progress</h2>
 <div class="prog">
-<div><p class="lvl" id="lvl">Explorer</p><div class="meter" role="progressbar" aria-labelledby="lvl" aria-valuemin="0" aria-valuemax="100" id="meter"><b style="width:0"></b></div><p class="mut" id="lvlT" style="margin-top:8px">0 XP</p>
+<div><div id="lvl"></div>
 <p class="mut">XP marks what you have learned. It has no money value and cannot be bought, sold or won. Each result counts once. Stored only in this browser.</p><button type="button" class="link-btn" id="reset">Reset progress</button></div>
 <ul class="skills" id="skills"></ul>
 </div>
@@ -102,13 +103,7 @@
 (function(){
 "use strict";
 var A=window.ArenaCore,$=function(i){return document.getElementById(i);},K=null;
-function progress(){
-  var s=Lab.status();$("lvl").textContent=s.level;
-  var w=s.next?(s.xp-s.from)/(s.next.at-s.from)*100:100;$("meter").firstElementChild.style.width=w+"%";$("meter").setAttribute("aria-valuenow",Math.round(w));
-  $("lvlT").textContent=s.xp+" XP"+(s.next?", "+(s.next.at-s.xp)+" to "+s.next.name:", top level reached");
-  $("skills").innerHTML=s.skills.map(function(k){var h=Math.min(k.have,k.need),d="";if(k.need<=5){for(var i=0;i<k.need;i++)d+='<i class="'+(i<h?"on":"")+'"></i>';}
-    return "<li><div><b>"+k.name+"</b><span>"+k.how+'</span></div><div class="dots" aria-label="'+h+" of "+k.need+'">'+d+h+" / "+k.need+"</div></li>";}).join("");
-}
+function progress(){Lab.progress($("lvl"),$("skills"));if(Lab.load().arena["first-1"]){$("go").href="arena/";$("goT").hidden=true;}}
 progress();
 $("reset").addEventListener("click",function(){if(this.dataset.sure){Lab.reset();progress();this.textContent="Progress cleared";delete this.dataset.sure;}else{this.dataset.sure="1";this.textContent="Click again to erase your progress";}});
 var W=40;

@@ -34,6 +34,13 @@
 .sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin:18px 0}@media (max-width:760px){.sum-grid{grid-template-columns:1fr}}
 .how{border-top:1px solid var(--rule);padding-top:28px;margin-top:44px!important;max-width:760px}
 
+.hint{font-size:.9375rem;line-height:1.5;color:var(--sub);margin:0 0 14px}.hint:empty{display:none}
+.lesson{border:2px solid var(--blue);border-radius:12px;padding:16px 20px;margin:18px 0;max-width:760px}.lesson h3{margin:0 0 4px}.lesson p{margin:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#first{margin:12px 0 18px}#first[hidden]{display:none}#first h3{margin:0 0 2px}#sum .prog{margin-top:10px}
+@media (max-width:920px){.arena.locked .facts{display:none}}
+@media (max-width:560px){.facts{grid-template-columns:repeat(3,1fr);gap:0 12px}.facts dt{font-size:.75rem;line-height:1.3}.facts div{padding:7px 0}.res th,.res td{padding:9px 5px;font-size:.875rem}.lab-hero .actions .btn{width:100%}}
+
 /* hub */
 .lab-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center}
 .lab-hero h1{font-size:clamp(2.375rem,4.6vw,3.25rem);line-height:1.06;letter-spacing:-.045em;margin-bottom:14px}
@@ -57,3 +64,5 @@
 .link-btn{background:none!important;border:0!important;min-height:0;padding:0;color:var(--blue);font-size:.9375rem;font-weight:600;text-decoration:underline}
 .linkrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.linkrow h3{margin-bottom:4px}.linkrow p{margin:0}@media (max-width:760px){.linkrow{grid-template-columns:1fr;gap:18px}}
 .hub>section{margin-top:52px}
+section[hidden]{display:none!important}.lvl+.meter+p{margin-top:8px}#sum h3{margin-top:26px}#sum .lesson h3{margin-top:0}
+.lab-hero .actions+.mut{margin-top:12px}

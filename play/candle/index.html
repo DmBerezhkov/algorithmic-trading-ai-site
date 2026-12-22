@@ -94,9 +94,9 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--bd);border-bottom-wi
 <p class="mut" style="margin-top:26px">The shaded band is where 95 % of people who simply flip a coin end up over 20 rounds (6 to 14 correct). A result inside it says nothing about skill, in either direction.</p>
 <p id="levNote"></p>
 <p id="feeNote"></p>
-<p>Guessing direction is the hard part. Size and stops are the part you control: <a href="../arena/">practise them in Risk Arena</a> or read <a href="../../guides/position-size/">how to size a position after fees</a>.</p>
+<p>You cannot control direction. You can control size and stops: Risk Arena trains both in three decisions. Or read <a href="../../guides/position-size/">how to size a position after fees</a>.</p>
 <p class="mut" id="xp"></p>
-<div class="row"><button class="primary" id="again">Play again</button><button id="share">Share my result</button></div>
+<div class="row"><a class="btn primary" id="toArena" href="../arena/?s=first-1">Next: practise size and stops</a><button id="again">Play again</button><button id="share">Share my result</button></div>
 <p class="mut" id="best" style="margin-top:12px"></p>
 </div>
 </section>
@@ -209,7 +209,7 @@ function finish(){
   $("best").textContent=best?"Your best on this device: "+best+" / 20.":"";
   $("feeNote").textContent="Fees over the game: "+fmt(st.fees,2)+" USDT. They are charged on the position, so they grow with leverage.";
   var got=played===ROUNDS&&window.Lab?Lab.award("candle"):0;$("xp").textContent=got?"+"+got+" XP for finishing. The score and the balance do not change it.":"";
-  $("end").classList.add("on");$("again").focus();
+  $("end").classList.add("on");$("toArena").focus();
   if(window.ataiEvent)ataiEvent("candle-finished");
 }
 [].forEach.call(document.querySelectorAll(".lev button"),function(b){b.addEventListener("click",function(){

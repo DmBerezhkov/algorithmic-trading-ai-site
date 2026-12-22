@@ -45,17 +45,18 @@
 <header>
 <p class="crumbs"><a href="../">Risk Lab</a></p>
 <h1>Risk Arena</h1>
-<p class="lead">Six decisions on real market history, with 1,000 virtual USDT and a hard limit of 2.50 USDT per decision. You are scored on the quality of the decision. Profit does not count.</p>
+<p class="lead">Real market history, 1,000 virtual USDT and a hard limit: lose no more than 2.50 USDT per decision. You are scored on discipline. Profit does not count.</p>
 </header>
 
 <section id="pick" aria-labelledby="pickH">
-<div class="pick-head"><h2 id="pickH">Choose a scenario</h2><p class="mut">About 5 minutes each. The coin and dates are revealed at the end.</p></div>
+<div class="pick-head"><h2 id="pickH">Choose a scenario</h2><p class="mut">Six decisions, about 6 minutes each. The coin and dates are revealed at the end.</p></div>
+<div class="today" id="first"><div><h3>First time here?</h3><p>Three decisions with hints, about 4 minutes.</p></div><button type="button" class="primary" id="goFirst" disabled>Start the first run</button></div>
 <div id="list" class="scn-list"><p class="mut">Loading scenarios…</p></div>
 </section>
 
 <section id="play" class="arena" hidden>
 <div class="arena-main">
-<div class="hud"><span id="hName"></span><span>Decision <b id="hStep">1</b> of 6</span><span>Limit <b>2.50</b> USDT</span></div>
+<div class="hud"><span id="hName"></span><span>Decision <b id="hStep">1</b> of <b id="hOf">6</b></span><span>Limit <b>2.50</b> USDT</span></div>
 <div class="chart" id="chart"></div>
 <dl class="facts" id="facts"></dl>
 </div>
@@ -64,7 +65,7 @@
 
 <section id="sum" hidden></section>
 
-<section class="how">
+<section class="how" id="how">
 <h2>How the score works</h2>
 <div class="tw"><table>
 <thead><tr><th>Part</th><th class="num">Points</th><th>What earns it</th></tr></thead>
@@ -84,7 +85,7 @@
 <p class="mut" id="ver"></p>
 </section>
 
-<section class="card support">
+<section class="card support" id="sup">
 <h2>Practice stays free</h2>
 <p>No deposits, no prizes, no real orders. Your progress is stored only in this browser. If the training is useful, you can <a href="../../#support">support the project</a>.</p>
 </section>
