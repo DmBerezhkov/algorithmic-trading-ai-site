@@ -5,6 +5,7 @@ import html, json, pathlib, re
 SITE = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"
 TODAY = "2026-12-21"
+CHANGED = {"play/": "2026-12-23", "play/arena/": "2026-12-23", "play/candle/": "2026-12-23"}  # pages edited since TODAY
 
 # path: title, description, social title, card: (kicker, card title, line, stat value, stat label), type
 PAGES = {
@@ -12,10 +13,14 @@ PAGES = {
       "Size crypto trades with fees and slippage counted, keep a private trade journal and see every strategy we tested, failures included. No signals, no sign-up.",
       "Plan crypto trades with the real costs counted",
       ("Free tools · Open research log", "Plan crypto trades with the real costs counted", "Position sizing with fees, a private journal, every test published", "10.00", "USDT lost at the stop, costs included"), "website"),
- "play/": ("Trading games on real crypto charts | Algorithmic Trading AI",
-      "Guess the next candle, take the Trader or gambler quiz and tell a real chart from a shuffled one. Short games on real OKX data, free and without sign-up.",
-      "Trading games on real crypto charts",
-      ("Play", "Trading games on real crypto charts", "Guess the next candle, a habits quiz and chart puzzles", "3", "games, a few minutes each"), "website"),
+ "play/": ("Risk Lab: trading challenges on real crypto charts",
+      "Free trading simulations on real OKX history: size positions, place stops and stay disciplined. No sign-up, no prizes, no real orders.",
+      "Risk Lab: trading challenges and simulations",
+      ("Risk Lab", "Trading challenges on real history", "Practise sizing, stops and patience before real money is involved", "12", "scenarios scored on discipline"), "website"),
+ "play/arena/": ("Risk Arena: a risk management simulator on real charts",
+      "Six decisions on real crypto history with 2.50 USDT of planned risk. Long, short or skip: you are scored on discipline, costs and sizing, never on profit.",
+      "Risk Arena: can you follow the plan?",
+      ("Risk Lab", "Risk Arena", "Plan the risk, follow the plan. Scored on discipline", "2.50", "USDT of planned risk per decision"), "website"),
  "play/candle/": ("Guess the next candle: a crypto chart game on real data",
       "Thirty real daily candles of a hidden coin: will tomorrow close higher or lower? Twenty rounds, optional leverage with real wicks. Can you beat a coin flip?",
       "Guess the next candle on a real crypto chart",
@@ -165,7 +170,7 @@ def sitemap(research_langs):
     alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}research/"/>'
     rows = []
     for path in list(PAGES) + EXTRA_SITEMAP:
-        rows.append(f"  <url><loc>{BASE}{path}</loc><lastmod>{TODAY}</lastmod>" + (alts if path == "research/" else "") + "</url>")
+        rows.append(f"  <url><loc>{BASE}{path}</loc><lastmod>{CHANGED.get(path, TODAY)}</lastmod>" + (alts if path == "research/" else "") + "</url>")
     for seg, hl in research_langs:
         if seg:
             rows.append(f"  <url><loc>{BASE}research/{seg}/</loc><lastmod>{TODAY}</lastmod>{alts}</url>")

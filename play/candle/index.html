@@ -30,6 +30,7 @@
 <script>try{var t=localStorage.getItem("atai-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <script defer src="../../assets/site.js"></script>
 <link rel="stylesheet" href="../../assets/play.css">
+<link rel="stylesheet" href="../../assets/lab.css">
 <style>
 .hud{display:flex;gap:10px 18px;flex-wrap:wrap;font-variant-numeric:tabular-nums;font-size:15px;color:var(--mut)}
 .hud b{color:var(--tx);font-size:17px}
@@ -58,7 +59,7 @@
 kbd{font:12px ui-monospace,monospace;border:1px solid var(--bd);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--mut)}
 </style>
 <script defer src="../../assets/count.js"></script>
-<script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "WebPage", "name": "Guess the next candle: a crypto chart game on real data", "description": "Thirty real daily candles of a hidden coin: will tomorrow close higher or lower? Twenty rounds, optional leverage with real wicks. Can you beat a coin flip?", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/candle/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Algorithmic Trading AI", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, "about": {"@type": "Game", "name": "Guess the next candle on a real crypto chart"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Algorithmic Trading AI", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, {"@type": "ListItem", "position": 2, "name": "Trading games on real crypto charts", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/"}, {"@type": "ListItem", "position": 3, "name": "Guess the next candle on a real crypto chart", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/candle/"}]}]</script>
+<script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "WebPage", "name": "Guess the next candle: a crypto chart game on real data", "description": "Thirty real daily candles of a hidden coin: will tomorrow close higher or lower? Twenty rounds, optional leverage with real wicks. Can you beat a coin flip?", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/candle/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Algorithmic Trading AI", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, "about": {"@type": "Game", "name": "Guess the next candle on a real crypto chart"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Algorithmic Trading AI", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, {"@type": "ListItem", "position": 2, "name": "Risk Lab: trading challenges and simulations", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/"}, {"@type": "ListItem", "position": 3, "name": "Guess the next candle on a real crypto chart", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/candle/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -69,6 +70,7 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--bd);border-bottom-wi
 </div></header>
 <main id="content" tabindex="-1" class="narrow">
 <header>
+<p class="crumbs"><a href="../">Risk Lab</a></p>
 <h1>Guess the next candle</h1>
 <p class="lead">Thirty real daily candles of a hidden coin. Will tomorrow close higher or lower than today? Twenty rounds. The coin and the date are revealed after each guess.</p>
 </header>
@@ -91,7 +93,10 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--bd);border-bottom-wi
 <div class="band" id="band" aria-hidden="true"></div>
 <p class="mut" style="margin-top:26px">The shaded band is where 95 % of people who simply flip a coin end up over 20 rounds (6 to 14 correct). A result inside it says nothing about skill, in either direction.</p>
 <p id="levNote"></p>
-<div class="row"><button class="primary" id="again">Play again</button><button id="share">Share my result</button></div>
+<p id="feeNote"></p>
+<p>You cannot control direction. You can control size and stops: Risk Arena trains both in three decisions. Or read <a href="../../guides/position-size/">how to size a position after fees</a>.</p>
+<p class="mut" id="xp"></p>
+<div class="row"><a class="btn primary" id="toArena" href="../arena/?s=first-1">Next: practise size and stops</a><button id="again">Play again</button><button id="share">Share my result</button></div>
 <p class="mut" id="best" style="margin-top:12px"></p>
 </div>
 </section>
@@ -108,6 +113,7 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--bd);border-bottom-wi
 </section>
 </main>
 <footer class="site-foot"><div class="in"><p>Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p><nav aria-label="Footer"><span dir="ltr">© Algorithmic Trading AI</span><a href="../../contact/">Contact and feedback</a><a href="../../contact/#privacy">What we count</a><a href="../../#support">Support the project</a></nav></div></footer>
+<script src="../../assets/lab.js"></script>
 <script>
 (function(){
 "use strict";
@@ -162,7 +168,7 @@ function draw(reveal){
 function liqText(){var L=liqMove(lev);$("liq").textContent=L===null?"1×: no liquidation; you win or lose the day's move on 100 USDT.":lev+"×: a move of "+(L*100).toFixed(1)+" % against you at any moment tomorrow liquidates the 100 USDT margin (dashed lines).";}
 function hud(){$("round").textContent=Math.min(st.round,ROUNDS);$("correct").textContent=st.correct;$("balance").textContent=fmt(st.balance,0);}
 function start(){
-  st={round:1,correct:0,balance:1000,liq:0,levRounds:0,levLoss:0};
+  st={round:1,correct:0,balance:1000,liq:0,levRounds:0,levLoss:0,fees:0,plain:0};
   $("end").classList.remove("on");$("game").querySelector(".guess").style.display="";$("reveal").classList.remove("on");
   next();
 }
@@ -180,12 +186,13 @@ function guess(dir){
   var margin=Math.min(MARGIN,st.balance),pos=margin*lev,L=liqMove(lev),adverse=dir>0?(c0-n.l)/c0:(n.h-c0)/c0;
   var liq=L!==null&&adverse>=L,pnl;
   if(liq){pnl=-margin;st.liq++;}else{pnl=pos*dir*r-pos*FEE*2;pnl=Math.max(pnl,-margin);}
+  var fee=pos*FEE*2;st.fees+=fee;st.plain+=margin*dir*r-margin*FEE*2;
   if(lev>1){st.levRounds++;if(liq)st.levLoss+=margin;}
   st.balance=Math.max(0,st.balance+pnl);if(right)st.correct++;
   draw(true);
   var d=new Date(n.t).toISOString().slice(0,10);
   $("verdict").innerHTML=(right?'<span class="pos">Right.</span> ':'<span class="neg">Wrong.</span> ')+cur.s.coin+" "+(r>0?"rose":"fell")+" "+fmt(Math.abs(r*100),2)+" % on "+d+".";
-  $("detail").innerHTML=(liq?'<b class="neg">Liquidated</b>: the day\'s wick moved '+fmt(adverse*100,1)+" % against you, more than the "+fmt(L*100,1)+" % your "+lev+"× position could take. ":"")+"Result at "+lev+"×: <b class=\""+(pnl>=0?"pos":"neg")+"\">"+sgn(pnl,2)+" USDT</b>.";
+  $("detail").innerHTML=(liq?'<b class="neg">Liquidated</b>: the day\'s wick moved '+fmt(adverse*100,1)+" % against you, more than the "+fmt(L*100,1)+" % your "+lev+"× position could take. ":"")+"Result at "+lev+"×: <b class=\""+(pnl>=0?"pos":"neg")+"\">"+sgn(pnl,2)+" USDT</b>, after "+fmt(fee,2)+" USDT of fees.";
   st.round++;hud();
   $("guess").style.display="none";$("reveal").classList.add("on");
   $("next").textContent=st.round>ROUNDS||st.balance<=0?"See my result":"Next candle";$("next").focus();
@@ -197,10 +204,12 @@ function finish(){
   var inBand=played===ROUNDS&&st.correct>=6&&st.correct<=14;
   $("finalNote").innerHTML=(st.balance<=0?"Your balance hit zero after "+played+" rounds. ":"")+"Balance: <b>"+fmt(st.balance,0)+" USDT</b> from 1,000. "+(played===ROUNDS?(inBand?"That is inside the coin-flip range: an honest result.":st.correct>14?"Above the coin-flip range. Lucky or skilled? Twenty rounds cannot tell; play a few more games.":"Below the coin-flip range: the chart fooled you more than chance would. It happens."):"");
   var b=$("band");b.innerHTML='<i style="left:'+(6/20*100)+'%;width:'+(8/20*100)+'%"></i><b style="left:'+(st.correct/20*100)+'%"></b><small style="left:'+(6/20*100)+'%">6</small><small style="left:50%">10</small><small style="left:'+(14/20*100)+'%">14</small>';
-  $("levNote").textContent=st.levRounds?("You used leverage in "+st.levRounds+" rounds and were liquidated "+st.liq+" times, losing "+fmt(st.levLoss,0)+" USDT to wicks alone."):"You played without leverage: no liquidations possible.";
+  $("levNote").textContent=st.levRounds?("You used leverage in "+st.levRounds+" rounds and were liquidated "+st.liq+" times, losing "+fmt(st.levLoss,0)+" USDT to wicks alone. The same guesses at 1× would have made "+sgn(st.plain,0)+" USDT."):"You played without leverage: no liquidations possible.";
   var best=parseInt(store("candle_best")||"0",10);if(played===ROUNDS&&st.correct>best){store("candle_best",String(st.correct));best=st.correct;}
   $("best").textContent=best?"Your best on this device: "+best+" / 20.":"";
-  $("end").classList.add("on");$("again").focus();
+  $("feeNote").textContent="Fees over the game: "+fmt(st.fees,2)+" USDT. They are charged on the position, so they grow with leverage.";
+  var got=played===ROUNDS&&window.Lab?Lab.award("candle"):0;$("xp").textContent=got?"+"+got+" XP for finishing. The score and the balance do not change it.":"";
+  $("end").classList.add("on");$("toArena").focus();
   if(window.ataiEvent)ataiEvent("candle-finished");
 }
 [].forEach.call(document.querySelectorAll(".lev button"),function(b){b.addEventListener("click",function(){
