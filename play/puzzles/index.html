@@ -47,7 +47,7 @@
 .big{font-size:26px;font-weight:750;font-variant-numeric:tabular-nums;margin:4px 0}
 </style>
 <script defer src="../../assets/count.js"></script>
-<script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "WebPage", "name": "Trading puzzles: real chart or shuffled, and risk riddles", "description": "Spot the real chart next to a shuffled one, solve five risk riddles and test the 1 % a day myth. Short puzzles built on real OKX price data.", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/puzzles/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Algorithmic Trading AI", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, "about": {"@type": "Game", "name": "Real chart or shuffled? Trading puzzles"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Algorithmic Trading AI", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, {"@type": "ListItem", "position": 2, "name": "Trading games on real crypto charts", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/"}, {"@type": "ListItem", "position": 3, "name": "Real chart or shuffled? Trading puzzles", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/puzzles/"}]}]</script>
+<script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "WebPage", "name": "Trading puzzles: real chart or shuffled, and risk riddles", "description": "Spot the real chart next to a shuffled one, solve five risk riddles and test the 1 % a day myth. Short puzzles built on real OKX price data.", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/puzzles/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Algorithmic Trading AI", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, "about": {"@type": "Game", "name": "Real chart or shuffled? Trading puzzles"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Algorithmic Trading AI", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, {"@type": "ListItem", "position": 2, "name": "Risk Lab: trading challenges and simulations", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/"}, {"@type": "ListItem", "position": 3, "name": "Real chart or shuffled? Trading puzzles", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/puzzles/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -96,6 +96,7 @@
 <p class="mut small">Data: OKX USDT perpetual daily candles. For education, not investment advice.</p>
 </main>
 <footer class="site-foot"><div class="in"><p>Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p><nav aria-label="Footer"><span dir="ltr">© Algorithmic Trading AI</span><a href="../../contact/">Contact and feedback</a><a href="../../contact/#privacy">What we count</a><a href="../../#support">Support the project</a></nav></div></footer>
+<script src="../../assets/lab.js"></script>
 <script>
 (function(){
 "use strict";
@@ -131,7 +132,7 @@ function pickSide(side){
   realBtn.querySelector("span").textContent="Real: "+cur.s.coin+" from "+d0;
   $("rorHud").textContent="Round "+round+" of 10 · Correct "+correct;
   if(round>=10){
-    if(window.ataiEvent)ataiEvent("realchart-finished");
+    if(window.Lab)Lab.award("realchart");if(window.ataiEvent)ataiEvent("realchart-finished");
     $("rorMsg").innerHTML="<b>"+correct+" of 10.</b> "+(correct>=3&&correct<=7?"Nine in ten people who simply guess score 3 to 7: the order of daily moves carries little you can see by eye.":correct>7?"Better than nine in ten guessers. Some real charts trend in a way shuffling destroys; play again and see if it holds.":"Below what guessing usually gives: the shuffled charts looked more real to you than the real ones.")+" This is why patterns on a chart need testing before they are trusted.";
     $("rorNext").textContent="Play again";$("rorNext").hidden=false;round=11;
   }else{$("rorMsg").textContent=ok?"Right.":"Wrong, it was the other one.";$("rorNext").textContent="Next pair";$("rorNext").hidden=false;}

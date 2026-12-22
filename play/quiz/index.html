@@ -45,7 +45,7 @@
 .review p{margin:2px 0;font-size:15px}
 </style>
 <script defer src="../../assets/count.js"></script>
-<script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "WebPage", "name": "Trader or gambler? A 10-question quiz on trading habits", "description": "Ten everyday trading situations, from a losing streak to a coin up 40 %. See which way your habits lean and why, with the numbers behind each answer.", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/quiz/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Algorithmic Trading AI", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, "about": {"@type": "Game", "name": "Trader or gambler? Ten questions about your habits"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Algorithmic Trading AI", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, {"@type": "ListItem", "position": 2, "name": "Trading games on real crypto charts", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/"}, {"@type": "ListItem", "position": 3, "name": "Trader or gambler? Ten questions about your habits", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/quiz/"}]}]</script>
+<script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "WebPage", "name": "Trader or gambler? A 10-question quiz on trading habits", "description": "Ten everyday trading situations, from a losing streak to a coin up 40 %. See which way your habits lean and why, with the numbers behind each answer.", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/quiz/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Algorithmic Trading AI", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, "about": {"@type": "Game", "name": "Trader or gambler? Ten questions about your habits"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Algorithmic Trading AI", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, {"@type": "ListItem", "position": 2, "name": "Risk Lab: trading challenges and simulations", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/"}, {"@type": "ListItem", "position": 3, "name": "Trader or gambler? Ten questions about your habits", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/quiz/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -67,6 +67,7 @@
 <p class="mut small">A self-check for education, not a psychological assessment or investment advice.</p>
 </main>
 <footer class="site-foot"><div class="in"><p>Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p><nav aria-label="Footer"><span dir="ltr">© Algorithmic Trading AI</span><a href="../../contact/">Contact and feedback</a><a href="../../contact/#privacy">What we count</a><a href="../../#support">Support the project</a></nav></div></footer>
+<script src="../../assets/lab.js"></script>
 <script>
 (function(){
 "use strict";
@@ -104,7 +105,7 @@ function show(){
   box.querySelector(".opts button").focus({preventScroll:true});
 }
 function result(){
-  if(window.ataiEvent)ataiEvent("quiz-finished");
+  if(window.Lab)Lab.award("quiz");if(window.ataiEvent)ataiEvent("quiz-finished");
   var score=0;ans.forEach(function(k,j){score+=Q[j].a[k][1];});
   var t=score<=7?["Gambler, for now","Your habits lean towards betting rather than trading. That is fixable: the answers below show which habits cost the most."]:
         score<=14?["Learning trader","Some habits are already a trader's, others still a gambler's. The red and yellow answers below are where the money leaks."]:
