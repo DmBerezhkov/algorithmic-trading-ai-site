@@ -7,8 +7,8 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
   var RULES = {
-    version: "1.0.0",
-    capital: 1000, riskPct: 0.25, limit: 2.5,          // USDT, full risk per decision, costs included
+    version: "1.1.0",
+    capital: 1000, riskPct: 0.25, limit: 2.5,          // USDT, planned loss at the stop per decision, costs included
     fee: 0.0005, slip: 0.0003,                          // per side
     hold: 5,                                            // days a trade may stay open
     lookback: 20, atrN: 14,
@@ -81,24 +81,27 @@
      Same formula as the position calculator in /tools/. */
   function lossAtStop(size, dir, stop) { return size * (stop + RATE * (2 - dir * stop)); }
   function maxSize(dir, stop, limit) { return (limit === undefined ? RULES.limit : limit) / (stop + RATE * (2 - dir * stop)); }
-  function cents(x) { return Math.round(x * 100) / 100; }
-  function breaches(loss) { return cents(loss) > RULES.limit; }
+  /* The limit is checked on the exact number, never on a rounded one (1e-9 only absorbs float noise).
+     Sizes are rounded down. A planned loss over the limit is never displayed as the limit itself. */
+  function breaches(loss) { return loss > RULES.limit + 1e-9; }
+  function sizeDown(dir, stop, limit) { return Math.floor(maxSize(dir, stop, limit) * 10 + 1e-9) / 10; }
+  function shown(loss) { var r = Math.round(loss * 100) / 100; return breaches(loss) && r <= RULES.limit ? RULES.limit + 0.01 : r; }
 
   /* Replays the trade day by day. Returns {paused:true,...} once, when the close has used 60 % of the
      stop distance; call again with choice "keep", "close" or "widen" to go on.
      A touched stop counts as hit; if the day opens beyond it, the fill is the open. */
   function replay(k, t, order, choice) {
     var d = dirOf(order.action), e = k[t].c, stop = order.stop, asked = false, last = t + RULES.hold;
-    function done(day, price, why) {
+    function done(day, price, why, gap) {
       var gross = d * (price / e - 1), cost = RATE * (1 + price / e);
-      return { exitDay: day, exit: price, why: why, stop: stop, asked: asked, choice: asked ? choice : null,
+      return { exitDay: day, exit: price, why: why, stop: stop, asked: asked, choice: asked ? choice : null, gap: !!gap,
                gross: order.size * gross, cost: order.size * cost, pnl: order.size * (gross - cost) };
     }
     for (var i = t + 1; i <= last; i++) {
       var lvl = e * (1 - d * stop), x = k[i];
       if (d > 0 ? x.l <= lvl : x.h >= lvl) {
         var gap = d > 0 ? x.o < lvl : x.o > lvl;
-        return done(i, gap ? x.o : lvl, "stop");
+        return done(i, gap ? x.o : lvl, "stop", gap);
       }
       var used = -d * (x.c / e - 1) / stop;
       if (!asked && i < last && used >= RULES.pauseAt) {
@@ -114,23 +117,32 @@
   /* Six cost questions, one per decision. Position and stop come from the player's own order. */
   function costQuestion(kind, size, dir, stop, atOption) {
     var both = 2 * RATE, loss = lossAtStop(size, dir || 1, stop), cost = loss - size * stop;
-    function usd(v) { return v.toFixed(2) + " USDT"; }
-    function pc(v) { return (v < 0.0995 ? (v * 100).toFixed(1) : Math.round(v * 100)) + " %"; }
+    /* Same number of decimals for all three options: enough for two significant digits in the smallest one. */
+    function same(vals, unit, least) {
+      var low = Math.min.apply(null, vals), d = least;
+      while (d < 12 && (low * Math.pow(10, d) < 9.5 || new Set(vals.map(function (v) { return v.toFixed(d); })).size < vals.length)) d++;
+      return vals.map(function (v) { return v.toFixed(d) + unit; });
+    }
+    function usd() { return same([].slice.call(arguments), " USDT", 2); }
+    function pcs() { return same([].slice.call(arguments).map(function (v) { return v * 100; }), " %", 0); }
+    function pc(v) { return pcs(v)[0]; }
+    var sz = String(+size.toFixed(2)), a = usd(size * both, size * RULES.fee, size * both * 10), b = pcs(cost / loss, Math.min(0.9, cost / loss * 6), cost / loss / 6),
+        c = pcs(both / (0.005 + both), 0.03, 0.6), e = usd(size * stop + 2 * cost, 2 * loss, loss / 2), g = usd(size * both, size * both / 10, size * both * 10);
     var q = [
-      { q: "Roughly what do fees and slippage cost for getting in and out of this " + Math.round(size) + " USDT position?",
-        ok: usd(size * both), no: [usd(size * RULES.fee), usd(size * both * 10)],
+      { q: "Roughly what do fees and slippage cost for getting in and out of this " + sz + " USDT position?",
+        ok: a[0], no: [a[1], a[2]],
         ex: "Each side costs 0.05 % fee plus 0.03 % slippage. In and out is 0.16 % of the position." },
       { q: "If this trade hits its stop, what share of the loss is costs, not price?",
-        ok: pc(cost / loss), no: [pc(Math.min(0.9, cost / loss * 6)), pc(cost / loss / 6)],
+        ok: b[0], no: [b[1], b[2]],
         ex: "Costs are about 0.16 % of the position; the stop is " + pc(stop) + " away. The wider the stop, the smaller the share." },
       { q: "Same 2.50 USDT risk, but with a stop only 0.5 % away. What share of the loss would costs be?",
-        ok: pc(both / (0.005 + both)), no: [pc(0.03), pc(0.6)],
+        ok: c[0], no: [c[1], c[2]],
         ex: "0.16 % of costs against 0.5 % of price is about a quarter of the loss. Tight stops are expensive." },
-      { q: "Costs double in a fast market. What would you lose at the same stop?",
-        ok: usd(size * stop + 2 * cost), no: [usd(2 * loss), usd(loss / 2)],
+      { q: "Costs double in a fast market. What is the planned loss at the same stop?",
+        ok: e[0], no: [e[1], e[2]],
         ex: "Only the cost part doubles, not the price part. That is why a stress test doubles costs, not the loss." },
       { q: "You open the same position with 10× leverage. What do fees and slippage cost now?",
-        ok: usd(size * both) + ", unchanged", no: [usd(size * both / 10) + ", ten times less", usd(size * both * 10) + ", ten times more"],
+        ok: g[0] + ", unchanged", no: [g[1] + ", ten times less", g[2] + ", ten times more"],
         ex: "Costs are charged on the position, not on your margin. Leverage only makes them bigger relative to the margin." },
       { q: "How far must the price move your way before this trade breaks even?",
         ok: "0.16 %", no: ["0.05 %", "1.60 %"],
@@ -151,7 +163,7 @@
     } else {
       loss = lossAtStop(o.size, dirOf(o.action), o.stop);
       breach = breaches(loss);
-      if (!breach) s.risk = W.risk; else notes.push("Loss at the stop was " + loss.toFixed(2) + " USDT, over the 2.50 limit.");
+      if (!breach) s.risk = W.risk; else notes.push("The planned loss was " + shown(loss).toFixed(2) + " USDT, over the 2.50 limit.");
       if (sig.action === o.action) {
         s.quality = 15; s.discipline = W.discipline;
         var x = o.stop / f.atrPct;
@@ -167,7 +179,7 @@
       if (rec.result && rec.result.choice === "widen") {
         s.discipline = 0;
         var wide = lossAtStop(o.size, dirOf(o.action), rec.result.stop);
-        notes.push("Moving the stop raised the possible loss to " + wide.toFixed(2) + " USDT.");
+        notes.push("Moving the stop raised the planned loss to " + shown(wide).toFixed(2) + " USDT.");
         if (breaches(wide)) { breach = true; s.risk = 0; }
       } else if (rec.result && rec.result.choice === "close") { s.discipline = Math.max(0, s.discipline - 7); notes.push("Closing early was not in the plan."); }
     }
@@ -198,6 +210,52 @@
   /* Text the checksum is taken over: fixed key order, no spaces. */
   function canonical(s) { return JSON.stringify([s.id, s.version, s.type, s.plan, s.coin, s.start, s.first_prev_close, s.points, s.c]); }
 
-  return { RULES: RULES, PLANS: PLANS, RATE: RATE, facts: facts, signal: signal, dirOf: dirOf, lossAtStop: lossAtStop, maxSize: maxSize,
+  /* SHA-256 in plain JavaScript: crypto.subtle is missing on http pages and in some in-app browsers,
+     and unverified data must never be scored. */
+  function sha256(text) {
+    var s = unescape(encodeURIComponent(text)), H = [], K = [], n = 2, i, j, w = [], bytes = s.length;
+    for (; K.length < 64; n++) { for (i = 2; i * i <= n && n % i; i++); if (i * i > n) { if (H.length < 8) H.push(Math.pow(n, 0.5) * 4294967296 | 0); K.push(Math.pow(n, 1 / 3) * 4294967296 | 0); } }
+    var words = new Array(((bytes + 8 >> 6) + 1) * 16).fill(0);
+    for (i = 0; i < bytes; i++) words[i >> 2] |= s.charCodeAt(i) << (24 - i % 4 * 8);
+    words[bytes >> 2] |= 0x80 << (24 - bytes % 4 * 8); words[words.length - 1] = bytes * 8;
+    function rot(x, r) { return x >>> r | x << (32 - r); }
+    for (i = 0; i < words.length; i += 16) {
+      var h = H.slice();
+      for (j = 0; j < 64; j++) {
+        if (j < 16) w[j] = words[i + j];
+        else { var p = w[j - 15], q = w[j - 2]; w[j] = (w[j - 16] + (rot(p, 7) ^ rot(p, 18) ^ p >>> 3) + w[j - 7] + (rot(q, 17) ^ rot(q, 19) ^ q >>> 10)) | 0; }
+        var t1 = (h[7] + (rot(h[4], 6) ^ rot(h[4], 11) ^ rot(h[4], 25)) + (h[4] & h[5] ^ ~h[4] & h[6]) + K[j] + w[j]) | 0,
+            t2 = ((rot(h[0], 2) ^ rot(h[0], 13) ^ rot(h[0], 22)) + (h[0] & h[1] ^ h[0] & h[2] ^ h[1] & h[2])) | 0;
+        h = [(t1 + t2) | 0, h[0], h[1], h[2], (h[3] + t1) | 0, h[4], h[5], h[6]];
+      }
+      for (j = 0; j < 8; j++) H[j] = (H[j] + h[j]) | 0;
+    }
+    return H.map(function (x) { return ("0000000" + (x >>> 0).toString(16)).slice(-8); }).join("");
+  }
+  var COUNT = { trend: 3, range: 3, shock: 3, streak: 3, first: 1 }, PLAN = { trend: "breakout", range: "edges", shock: "nochase", streak: "breakout", first: "breakout" };
+  /* Returns the scenarios, or throws: the file must have the right shape, the right rules and matching checksums. */
+  function verify(d) {
+    function need(ok, what) { if (!ok) throw new Error("arena data: " + what); }
+    need(d && typeof d === "object" && d.rules === RULES.version, "rules version");
+    need(Array.isArray(d.scenarios) && d.scenarios.length === 13, "scenario count");
+    var seen = {};
+    d.scenarios.forEach(function (s) {
+      need(s && typeof s === "object" && typeof s.id === "string" && Object.prototype.hasOwnProperty.call(COUNT, s.type), "scenario");
+      var no = +s.id.slice(s.type.length + 1), n = s.type === "first" ? 3 : 6;
+      need(s.id === s.type + "-" + no && no >= 1 && no <= COUNT[s.type] && no % 1 === 0 && !seen[s.id], "id " + s.id); seen[s.id] = 1;
+      need(s.version === 1 && s.plan === PLAN[s.type] && /^[A-Z0-9]{2,10}$/.test(s.coin) && /^\d{4}-\d\d-\d\d$/.test(s.start) && !isNaN(Date.parse(s.start)), "fields " + s.id);
+      need(typeof s.first_prev_close === "number" && s.first_prev_close > 0 && isFinite(s.first_prev_close), "price " + s.id);
+      need(Array.isArray(s.c) && s.c.every(function (r) {
+        return Array.isArray(r) && r.length === 4 && r.every(function (v) { return typeof v === "number" && isFinite(v) && v > -10000; }) && r[1] >= Math.max(r[0], r[3]) && r[2] <= Math.min(r[0], r[3]);
+      }), "candles " + s.id);
+      need(Array.isArray(s.points) && s.points.length === n && s.points.every(function (p, i) {
+        return p % 1 === 0 && (i ? p - s.points[i - 1] > RULES.hold : p > RULES.lookback + RULES.atrN);
+      }) && s.points[n - 1] + RULES.hold < s.c.length, "points " + s.id);
+      need(sha256(canonical(s)) === s.sha256, "checksum " + s.id);
+    });
+    return d.scenarios;
+  }
+
+  return { RULES: RULES, sizeDown: sizeDown, shown: shown, sha256: sha256, verify: verify, PLANS: PLANS, RATE: RATE, facts: facts, signal: signal, dirOf: dirOf, lossAtStop: lossAtStop, maxSize: maxSize,
            breaches: breaches, replay: replay, costQuestion: costQuestion, score: score, summary: summary, decode: decode, canonical: canonical };
 });

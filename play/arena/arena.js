@@ -14,7 +14,6 @@
   function n2(x) { return Math.abs(x).toFixed(2); }
   function money(x) { return (x > 0.004 ? "+" : x < -0.004 ? "−" : "") + n2(x); }
   function pct(x, d) { return (x * 100).toFixed(d === undefined ? 1 : d) + " %"; }
-  function spct(x) { return (x > 0 ? "+" : x < 0 ? "−" : "") + pct(Math.abs(x)); }
   function ev(n) { if (window.ataiEvent) window.ataiEvent(n); }
   function title(s) { return s.type === "first" ? "First run" : TYPES[s.type].name + " " + s.id.split("-")[1]; }
   function show(id) { ["pick", "play", "sum"].forEach(function (x) { $(x).hidden = x !== id; }); $("how").hidden = $("sup").hidden = id === "play"; }
@@ -57,8 +56,9 @@
   function decide() {
     var t = S.points[step]; F = A.facts(K, t); order = null; $("play").classList.remove("locked");
     $("hStep").textContent = step + 1; draw(t);
-    var f = [["To the 20-day high", spct(F.hi / F.close - 1)], ["To the 20-day low", spct(F.lo / F.close - 1)], ["Place in the range", F.pos > 1 ? "above it" : F.pos < 0 ? "below it" : Math.round(F.pos * 100) + " % up"],
+    var f = [["Close vs 20-day high", side(F.close / F.hi - 1)], ["Close vs 20-day low", side(F.close / F.lo - 1)], ["Place in the range", F.pos > 1 ? "above it" : F.pos < 0 ? "below it" : Math.round(F.pos * 100) + " % up"],
              ["Average day (ATR)", pct(F.atrPct)], ["Today's range", F.rangeX.toFixed(1) + "× average"]];
+    if (S.type === "first") f = [f[0], f[3]];        // the first plan needs only these two
     $("facts").innerHTML = f.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("");
     var P = A.PLANS[S.plan], guide = S.type === "first" && step === 0;
     $("side").innerHTML = '<div class="plan"><h2>' + P.name + "</h2><ul>" + P.rules.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul></div>" + (guide ? '<p class="hint">Long bets on a rise, short on a fall, skip means stay out. ATR is the average daily range: here 1 to 3 ATR is a stop of ' + pct(F.atrPct) + " to " + pct(3 * F.atrPct) + ".</p>" : "") +
@@ -66,13 +66,13 @@
       ["long", "short", "skip"].map(function (a) { return '<input type="radio" name="act" id="a-' + a + '" value="' + a + '"><label for="a-' + a + '">' + a.charAt(0).toUpperCase() + a.slice(1) + "</label>"; }).join("") + "</fieldset>" +
       '<div id="tradeIn" hidden><label for="stop">Stop distance, % of price<input id="stop" type="number" inputmode="decimal" min="0.2" max="90" step="0.1"></label>' +
       '<label for="size">Position size, USDT<input id="size" type="number" inputmode="decimal" min="1" max="100000" step="0.1"></label>' +
-      '<p class="hint" id="cap" aria-live="polite"></p><details' + (S.type === "first" ? " open" : "") + '><summary>How to size it</summary><p>Position = 2.50 ÷ (stop + 0.16 %). With a 5 % stop: 2.50 ÷ 0.0516 = 48.4 USDT. Round down. The <a href="../../tools/" target="_blank" rel="noopener">position calculator</a> does the same.</p></details></div>' +
+      '<p class="hint" id="cap" aria-live="polite"></p><details' + (S.type === "first" && step === 2 ? " open" : "") + '><summary>How to size it</summary><p>Position = 2.50 ÷ (stop + 0.16 %), rounded down to 0.1. With a 5 % stop: 2.50 ÷ 0.0516 = 48.4 USDT.<span id="shortF" hidden> For a short, use stop × 1.0008: the exit price is higher, so the exit costs a little more.</span> The <a href="../../tools/" target="_blank" rel="noopener">position calculator</a> does the same.</p></details></div>' +
       '<p class="err" id="err" role="alert"></p><button class="primary full" type="submit">Lock in the decision</button></form>';
     var form = $("form");
     form.addEventListener("change", sync); form.addEventListener("input", sync); form.addEventListener("submit", lock);
     function act() { var x = form.querySelector("input[name=act]:checked"); return x ? x.value : ""; }
     function sync() {
-      var a = act(); $("tradeIn").hidden = !(a === "long" || a === "short"); $("err").textContent = "";
+      var a = act(); $("tradeIn").hidden = !(a === "long" || a === "short"); $("err").textContent = ""; $("shortF").hidden = a !== "short";
       var st = parseFloat($("stop").value) / 100;
       if (guide) $("cap").textContent = st >= 0.002 && st < 0.9 ? "With a " + pct(st) + " stop the largest size is " + cap(A.dirOf(a) || 1, st) + " USDT. Next time you work it out yourself." : "";
       draw(t, a && a !== "skip" && st > 0 && st < 0.9 ? [stopLine(A.dirOf(a), st)] : []);
@@ -87,7 +87,9 @@
       ask();
     }
   }
-  function cap(dir, st) { return (Math.floor(A.maxSize(dir, st) * 10) / 10).toFixed(1); }
+  function cap(dir, st) { return A.sizeDown(dir, st).toFixed(1); }
+  function up(x) { return A.shown(x).toFixed(2); }
+  function side(x, name) { return pct(Math.abs(x)) + (x >= 0 ? " above" : " below"); }
   /* After a decision the chart and the panel below it are what matters, so the facts fold away on small screens. */
   function focusHead() { $("play").classList.add("locked"); var h = $("side").querySelector("h2"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } top(); }
   function ask() {
@@ -123,9 +125,9 @@
     draw(to, d ? [stopLine(d, r.stop, r.choice === "widen" ? "Moved stop" : "Stop")] : []);
     var line = !d ? "You skipped. The chart shows the next 5 days." : r.why === "stop" ? "The stop was hit on day " + (r.exitDay - S.points[step]) + "." : r.why === "closed" ? "You closed early on day " + (r.exitDay - S.points[step]) + "." : "The trade closed after 5 days.";
     var h = '<h2><span class="pts">' + sc.total + "</span> of 100</h2><p>" + line + "</p>" + bars(sc.parts) + '<ul class="notes"><li>' + sc.signal.why + "</li>" + sc.notes.map(function (x) { return "<li>" + x + "</li>"; }).join("") +
-      '<li><b class="' + (rec.costOk ? "pos" : "neg") + '">' + (rec.costOk ? "Costs: correct." : "Costs: the answer was " + rec.q.options[rec.q.answer] + ".") + "</b> " + rec.q.ex + "</li></ul>";
-    if (d) h += '<dl class="calc"><div><dt>Loss at the stop</dt><dd class="' + (A.breaches(sc.loss) ? "neg" : "") + '">' + n2(sc.loss) + " of 2.50 USDT</dd></div><div><dt>Largest size within the limit</dt><dd>" + cap(d, order.stop) +
-      " USDT</dd></div><div><dt>Costs paid</dt><dd>" + n2(r.cost) + " USDT</dd></div><div><dt>Trade result, not scored</dt><dd>" + money(r.pnl) + " USDT</dd></div></dl>";
+      '<li><b class="' + (rec.costOk ? "pos" : "neg") + '">' + (rec.costOk ? "Costs: correct." : "Costs: the answer was " + rec.q.options[rec.q.answer] + ".") + "</b> " + rec.q.ex + "</li>" + (r && r.why === "stop" && (r.gap || !recs.slice(0, step).some(function (x) { return x.result && x.result.why === "stop"; })) ? "<li>" + (r.gap ? "The day opened beyond the stop, so the actual loss was " + n2(r.pnl) + " USDT against a planned " + up(A.lossAtStop(order.size, d, r.stop)) + ". The score does not change." : "Here the stop was filled at its price. In a real market a gap or a fast move can make the loss larger than planned.") + "</li>" : "") + "</ul>";
+    if (d) h += '<dl class="calc"><div><dt>Planned loss at the stop</dt><dd class="' + (A.breaches(sc.loss) ? "neg" : "") + '">' + up(sc.loss) + " of 2.50 USDT</dd></div>" + (S.type === "first" ? "" : "<div><dt>Largest size within the limit</dt><dd>" + cap(d, order.stop) +
+      " USDT</dd></div><div><dt>Costs paid</dt><dd>" + n2(r.cost) + " USDT</dd></div>") + "<div><dt>Actual result, not scored</dt><dd>" + money(r.pnl) + " USDT</dd></div></dl>";
     h += '<button class="primary full" id="next">' + (last ? "See the summary" : "Next decision") + "</button>";
     $("side").innerHTML = h;
     $("next").addEventListener("click", function () { if (last) return finish(); step++; decide(); top(); $("a-long").focus({ preventScroll: true }); });
@@ -136,31 +138,45 @@
     var i = 0; recs.forEach(function (r, j) { if (r.score.total < recs[i].score.total) i = j; });
     var r = recs[i], sc = r.score, o = r.order, x = sc.signal.action, t, g = "";
     if (sc.total === 100) return '<div class="lesson"><h3>Nothing to correct</h3><p>You followed the plan on every decision, including the ones that lost money.</p></div>';
-    if (r.result && r.result.choice === "widen") { t = "You moved the stop, and the possible loss grew to " + n2(A.lossAtStop(o.size, A.dirOf(o.action), r.result.stop)) + " USDT. Leave the stop where the plan put it."; g = ["moving-the-stop", "What moving a stop costs"]; }
-    else if (sc.breach) { t = "Your stop allowed a loss of " + n2(sc.loss) + " USDT, and the limit is 2.50. With a " + pct(o.stop) + " stop the largest size was " + cap(A.dirOf(o.action), o.stop) + " USDT."; g = ["position-size", "Position sizing after fees"]; }
+    if (r.result && r.result.choice === "widen") { t = "You moved the stop, and the planned loss grew to " + up(A.lossAtStop(o.size, A.dirOf(o.action), r.result.stop)) + " USDT. Leave the stop where the plan put it."; g = ["moving-the-stop", "What moving a stop costs"]; }
+    else if (sc.breach) { t = "Your planned loss was " + up(sc.loss) + " USDT, and the limit is 2.50. With a " + pct(o.stop) + " stop the largest size was " + cap(A.dirOf(o.action), o.stop) + " USDT."; g = ["position-size", "Position sizing after fees"]; }
     else if (o.action !== x) { t = "You chose " + o.action + ", the plan said " + x + ". " + sc.signal.why; if (x === "skip" && r.f.rangeX > 2) g = ["chasing-pumps", "What follows a 20 % jump?"]; }
     else if (sc.parts.quality < R.weights.quality) { t = "Your stop was " + (o.stop / r.f.atrPct).toFixed(1) + " ATR away, and the plan asks for 1 to 3. Here that is " + pct(r.f.atrPct) + " to " + pct(3 * r.f.atrPct) + "."; }
     else if (sc.parts.discipline < R.weights.discipline) { t = sc.notes[sc.notes.length - 1]; if (t.indexOf("raised") > 0) g = ["revenge-trading", "Why risk grows after a loss"]; }
     else { t = "Your decision was right, the cost question was not. " + r.q.ex; g = ["break-even-win-rate", "How costs move your break-even win rate"]; }
     return '<div class="lesson"><h3>What cost you most: decision ' + (i + 1) + ", " + sc.total + " of 100</h3><p>" + t + (g ? ' <a href="../../guides/' + g[0] + '/">' + g[1] + "</a>" : "") + "</p></div>";
   }
+  /* The point of the game, told with the player's own numbers. */
+  function notProfit() {
+    var lost, won, t = [];
+    recs.forEach(function (r, i) {
+      if (!r.result) return; var p = r.score.parts, kept = !r.score.breach && p.quality === R.weights.quality && p.discipline === R.weights.discipline;
+      if (kept && r.result.pnl < 0 && !lost) lost = [i + 1, r]; if (!kept && r.result.pnl > 0 && !won) won = [i + 1, r];
+    });
+    if (lost) t.push("Decision " + lost[0] + " lost " + n2(lost[1].result.pnl) + " USDT, yet you followed the plan and kept the planned risk small. That is discipline.");
+    if (won) t.push("Decision " + won[0] + " made " + n2(won[1].result.pnl) + " USDT, yet it scored " + won[1].score.total + ". Profit does not repair a broken rule.");
+    if (!t.length) t.push("A good decision can lose money and a poor one can make it. The score rates the decision, the result only shows what the market did.");
+    return '<div class="notprofit"><h3>Discipline is not profit</h3><p>' + t.join(" ") + "</p></div>";
+  }
   function finish() {
     var m = A.summary(recs), clean = recs.every(function (r) { return r.score.parts.discipline === R.weights.discipline; });
+    var isFirst = S.type === "first", before = !!Lab.load().arena[S.id];
     var got = Lab.arenaDone(S.id, m, clean, isDaily);
-    lastDraw = null; ev("arena-finished");
+    lastDraw = null; ev("arena-finished"); if (isFirst && !before) ev("first-run-finished");
     var end = new Date(Date.parse(S.start + "T00:00:00Z") + (S.c.length - 1) * 864e5).toISOString().slice(0, 10);
     var next = DATA.filter(function (s) { return s.type !== "first"; })[S.type === "first" ? 0 : (DATA.indexOf(S) + 1) % 12];
-    $("sum").innerHTML = '<h2 tabindex="-1" id="sumH">' + title(S) + ': <span class="pts">' + m.total + '</span> of 100</h2><p class="lead">This was <b>' + S.coin + "</b>, " + S.start + " to " + end + ".</p>" + lesson() +
+    $("sum").innerHTML = '<h2 tabindex="-1" id="sumH">' + title(S) + ': <span class="pts">' + m.total + '</span> of 100</h2><p class="lead">This was <b>' + S.coin + "</b>, " + S.start + " to " + end + ".</p>" + lesson() + notProfit() +
       '<div class="sum-grid"><div>' + bars(m.parts) + "</div>" +
       '<dl class="calc"><div><dt>Limit breaches</dt><dd>' + m.breaches + '</dd></div><div><dt>Cost questions right</dt><dd>' + m.costOk + " of " + recs.length + "</dd></div><div><dt>Costs paid</dt><dd>" + n2(m.cost) + " USDT</dd></div><div><dt>Largest drawdown</dt><dd>" + n2(m.drawdown) + " USDT</dd></div><div><dt>Result, not scored</dt><dd>" + money(m.pnl) + " USDT</dd></div></dl></div>" +
-      '<h3>Your progress</h3><p class="mut">' + (got ? "+" + got + " XP for this scenario." : "No new XP: this result was already counted.") + '</p><div class="prog"><div id="pLvl"></div><ul class="skills" id="pSk"></ul></div><div class="row"><button class="primary" id="nx">Next: ' + title(next) + '</button><button id="re">Play again</button><button id="sh">Share result</button><button id="all">All scenarios</button></div>' +
-      '<h3>Every decision</h3><div class="tw"><table class="res"><thead><tr><th><span class="vh">Decision</span>#</th><th>You</th><th>Plan</th><th class="num">Loss at stop</th><th class="num">Result</th><th class="num">Score</th></tr></thead><tbody>' +
-      recs.map(function (r, i) { var o = r.order, d = o.action !== "skip"; return "<tr><td>" + (i + 1) + "</td><td>" + o.action + "</td><td>" + r.score.signal.action + '</td><td class="num' + (r.score.breach ? " neg" : "") + '">' + (d ? n2(r.score.loss) : "0.00") + '</td><td class="num">' + (d ? money(r.result.pnl) : "0.00") + '</td><td class="num"><b>' + r.score.total + "</b></td></tr>"; }).join("") +
-      '</tbody></table></div>' +
-      '<p class="mut">Real trades next? Size them with the <a href="../../tools/">free calculator</a> and review them in the journal.</p>';
+      '<h3>Your progress</h3><p class="mut">' + (got ? "+" + got + " XP for this scenario." : "No new XP: this result was already counted.") + '</p><div class="prog"><div id="pLvl"></div><ul class="skills" id="pSk"></ul></div><div class="row"><button class="primary" id="nx">Next: ' + title(next) + '</button><a class="btn" id="calc" href="../../tools/">Size a real trade</a><button id="re">Play again</button><button id="sh">Share result</button><button id="all">All scenarios</button></div>' +
+      '<h3>Every decision</h3><div class="tw"><table class="res"><thead><tr><th><span class="vh">Decision</span>#</th><th>You</th><th>Plan</th><th class="num">Planned loss</th><th class="num">Result</th><th class="num">Score</th></tr></thead><tbody>' +
+      recs.map(function (r, i) { var o = r.order, d = o.action !== "skip"; return "<tr><td>" + (i + 1) + "</td><td>" + o.action + "</td><td>" + r.score.signal.action + '</td><td class="num' + (r.score.breach ? " neg" : "") + '">' + (d ? up(r.score.loss) : "0.00") + '</td><td class="num">' + (d ? money(r.result.pnl) : "0.00") + '</td><td class="num"><b>' + r.score.total + "</b></td></tr>"; }).join("") +
+      '</tbody></table></div>';
     Lab.progress($("pLvl"), $("pSk"));
     show("sum"); $("sumH").focus({ preventScroll: true }); $("sum").scrollIntoView({ block: "start" });
-    $("nx").addEventListener("click", function () { begin(next.id); });
+    var from = isFirst ? "first-run" : "arena";
+    $("calc").addEventListener("click", function () { ev(from + "-calculator"); });
+    $("nx").addEventListener("click", function () { ev(from + "-next"); begin(next.id); });
     $("re").addEventListener("click", function () { begin(S.id); });
     $("all").addEventListener("click", function () { list(); show("pick"); $("pick").scrollIntoView({ block: "start" }); });
     $("sh").addEventListener("click", function () {
@@ -170,18 +186,11 @@
   }
   window.addEventListener("resize", function () { if (lastDraw && !$("play").hidden) draw(lastDraw[0], lastDraw[1]); });
 
-  function hex(b) { return [].map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
-  function verify(d) {           // a damaged or edited file must not be scored
-    if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.resolve(false);
-    return Promise.all(d.scenarios.map(function (s) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(A.canonical(s))).then(function (b) { if (hex(b) !== s.sha256) throw new Error("checksum " + s.id); }); })).then(function () { return true; });
-  }
   fetch("../data/arena.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-    if (d.rules !== R.version) throw new Error("rules version");
-    return verify(d).then(function (ok) {
-      DATA = d.scenarios; $("ver").textContent = "Rules " + R.version + ", 13 scenarios" + (ok ? ", checksums verified in your browser." : ".");
-      var want = (location.search.match(/[?&]s=([a-z]+-\d+)/) || [])[1];
-      if (/[?&]daily/.test(location.search)) want = Lab.daily(DATA.map(function (s) { return s.id; })).id;
-      list(); $("goFirst").disabled = false; $("goFirst").addEventListener("click", function () { begin("first-1"); }); if (want && DATA.some(function (s) { return s.id === want; })) begin(want);
-    });
+    DATA = A.verify(d);          // throws on a damaged, edited or outdated file: nothing is played or scored then
+    $("ver").textContent = "Rules " + R.version + ", 13 scenarios, file structure and checksums verified in your browser.";
+    var want = (location.search.match(/[?&]s=([a-z]+-\d+)/) || [])[1];
+    if (/[?&]daily/.test(location.search)) want = Lab.daily(DATA.map(function (s) { return s.id; })).id;
+    list(); $("goFirst").disabled = false; $("goFirst").addEventListener("click", function () { begin("first-1"); }); if (want && DATA.some(function (s) { return s.id === want; })) begin(want);
   }).catch(function () { $("list").innerHTML = '<p class="neg">The scenarios could not be loaded or did not pass the integrity check. Please reload the page.</p>'; });
 })();

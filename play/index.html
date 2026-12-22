@@ -53,7 +53,7 @@
 <div class="chart" id="heroChart"></div>
 <label for="heroStop">Move the stop: <output style="display:inline" id="heroOut" for="heroStop">6.0 %</output> below the price
 <input type="range" id="heroStop" min="0.5" max="20" step="0.5" value="6"></label>
-<dl class="read"><div><dt>Largest position for 2.50 USDT of risk</dt><dd id="rPos">–</dd></div><div><dt>Share of the loss that is costs</dt><dd id="rCost">–</dd></div><div><dt>Days in this chart that fell this far</dt><dd id="rDays">–</dd></div></dl>
+<dl class="read"><div><dt>Largest position for 2.50 USDT of planned risk</dt><dd id="rPos">–</dd></div><div><dt>Share of the loss that is costs</dt><dd id="rCost">–</dd></div><div><dt>Days in this chart that fell this far</dt><dd id="rDays">–</dd></div></dl>
 </div>
 </section>
 
@@ -108,14 +108,14 @@ progress();
 $("reset").addEventListener("click",function(){if(this.dataset.sure){Lab.reset();progress();this.textContent="Progress cleared";delete this.dataset.sure;}else{this.dataset.sure="1";this.textContent="Click again to erase your progress";}});
 var W=40;
 function hero(){
-  var v=+$("heroStop").value/100,k=K.slice(-W),base=k[W-1].c,loss=2.5,size=A.maxSize(1,v);
+  var v=+$("heroStop").value/100,k=K.slice(-W),base=k[W-1].c,size=A.sizeDown(1,v);
   Lab.chart($("heroChart"),k,{base:base,height:330,alt:"Forty daily candles with a stop line you can move",lines:[{v:0,color:"var(--blue)",label:"Entry"},{v:-v,color:"var(--neg)",dash:"9 6",label:"Stop",below:true,fit:true}]});
   $("heroOut").textContent=(v*100).toFixed(1)+" %";$("rPos").textContent=size.toFixed(1)+" USDT";
-  $("rCost").textContent=((loss-size*v)/loss*100).toFixed(1)+" %";
+  $("rCost").textContent=((1-size*v/A.lossAtStop(size,1,v))*100).toFixed(1)+" %";
   var n=0,all=K.slice(-W-1);for(var i=1;i<all.length;i++)if(all[i].l<=all[i-1].c*(1-v))n++;$("rDays").textContent=n+" of "+W;
 }
 fetch("data/arena.json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-  var s=d.scenarios.filter(function(x){return x.id==="range-2";})[0];K=A.decode(s).slice(0,s.points[2]+1);hero();
+  A.verify(d);var s=d.scenarios.filter(function(x){return x.id==="range-2";})[0];K=A.decode(s).slice(0,s.points[2]+1);hero();
   $("heroStop").addEventListener("input",hero);window.addEventListener("resize",hero);
   var day=Lab.daily(d.scenarios.map(function(x){return x.id;})),t=day.id.split("-"),nm={trend:"Trend",range:"Range",shock:"Shock",streak:"Losing streak"}[t[0]]+" "+t[1];
   var done=Lab.load().xp["daily:"+day.day];

@@ -56,8 +56,42 @@ test("breaking the limit caps the decision at 50, even when the trade wins", () 
   const o = { action: "long", stop: 2 * f.atrPct, size: 900 }, r = A.score({ order: o, costOk: true, result: A.replay(k, t, o, "keep") }, s.plan, f, []);
   assert.ok(r.breach && r.parts.risk === 0 && r.total <= 50);
 });
-test("one cent of rounding is not a breach, two are", () => {
-  assert.equal(A.breaches(2.504), false); assert.equal(A.breaches(2.506), true);
+test("the limit is checked before rounding, sizes are rounded down, an excess is never displayed as 2.50", () => {
+  assert.equal(A.breaches(2.5), false); assert.equal(A.breaches(2.5001), true); assert.equal(A.breaches(2.504), true);
+  assert.equal(A.sizeDown(1, 0.1), 24.6); assert.equal(A.sizeDown(-1, 0.1), 24.5);          // reviewer's figures
+  assert.equal(A.breaches(A.lossAtStop(24.6, -1, 0.1)), true); assert.equal(A.shown(2.5001), 2.51); assert.equal(A.shown(2.4902), 2.49); assert.equal(A.shown(7.2902), 7.29);
+  for (const d of [1, -1]) for (let bp = 20; bp <= 9000; bp++) {
+    const st = bp / 1e4, z = A.sizeDown(d, st);
+    assert.equal(A.breaches(A.lossAtStop(z, d, st)), false, `${d} ${st}`); assert.equal(A.breaches(A.lossAtStop(z + 0.1, d, st)), true, `${d} ${st}`);
+  }
+});
+test("the sizing formula shown to the player never leads to a breach", () => {
+  for (const d of [1, -1]) for (let bp = 20; bp <= 9000; bp++) {
+    const st = bp / 1e4, z = Math.floor(2.5 / (st * (d < 0 ? 1.0008 : 1) + 0.0016) * 10 + 1e-9) / 10;
+    assert.equal(A.breaches(A.lossAtStop(z, d, st)), false, `${d} ${st}`);
+  }
+});
+test("a gap through the stop: actual loss above the plan, flagged, score unchanged", () => {
+  const c = (o, h, l, x) => ({ o, h, l, c: x }), flat = c(100, 101, 99, 100), o = { action: "long", stop: 0.05, size: 40 };
+  const f = { close: 110, hi: 100, lo: 80, atrPct: 0.05, rangeX: 1, pos: 1.5 };
+  const gap = A.replay([flat, c(90, 91, 89, 90), flat, flat, flat, flat], 0, o), clean = A.replay([flat, c(100, 101, 94, 96), flat, flat, flat, flat], 0, o);
+  assert.equal(gap.gap, true); assert.equal(clean.gap, false); assert.ok(-gap.pnl > 1.9 * A.lossAtStop(40, 1, 0.05));
+  const s = r => A.score({ order: o, costOk: true, result: r }, "breakout", f, []); assert.equal(s(gap).total, 100); assert.deepEqual(s(gap), s(clean));
+});
+test("built-in SHA-256 equals Node's, with no browser crypto needed", () => {
+  for (const t of ["", "abc", "a".repeat(55), "b".repeat(56), "c".repeat(64), "Δ€".repeat(500), JSON.stringify(J)]) assert.equal(A.sha256(t), crypto.createHash("sha256").update(t).digest("hex"));
+});
+test("verify() accepts the shipped file and refuses every kind of damage", () => {
+  assert.equal(A.verify(J).length, 13);
+  const copy = () => JSON.parse(JSON.stringify(J)), sign = s => { s.sha256 = A.sha256(A.canonical(s)); };
+  const bad = { "changed candle": d => { d.scenarios[0].c[50][3] += 1; }, "changed point": d => { d.scenarios[0].points[1] += 1; }, "no checksum": d => { delete d.scenarios[3].sha256; },
+    "old rules": d => { d.rules = "1.0.0"; }, "missing scenario": d => { d.scenarios.pop(); }, "scenario list is not a list": d => { d.scenarios = {}; },
+    // these carry a valid checksum, so only the structure check can catch them
+    "signed: impossible candle": d => { const s = d.scenarios[0]; s.c[50][1] = s.c[50][2] - 1; sign(s); }, "signed: text in a candle": d => { const s = d.scenarios[0]; s.c[50][0] = "1"; sign(s); },
+    "signed: markup in the coin name": d => { const s = d.scenarios[0]; s.coin = "<img src=x>"; sign(s); }, "signed: overlapping decisions": d => { const s = d.scenarios[0]; s.points[1] = s.points[0] + 2; sign(s); },
+    "signed: decision past the end": d => { const s = d.scenarios[0]; s.points[5] = s.c.length - 1; sign(s); }, "signed: duplicate id": d => { d.scenarios[1] = d.scenarios[0]; }, "signed: wrong plan": d => { const s = d.scenarios[0]; s.plan = "edges"; sign(s); } };
+  for (const [name, f] of Object.entries(bad)) { const d = copy(); f(d); assert.throws(() => A.verify(d), /arena data/, name); }
+  for (const d of [null, [], "x", {}, 5]) assert.throws(() => A.verify(d));
 });
 test("skipping everything does not pay", () => {
   for (const s of J.scenarios) {
@@ -87,8 +121,10 @@ test("replay: stop, gap through the stop, time exit, and costs on both sides", (
   assert.equal(A.replay(near, 0, o).paused, true); assert.equal(A.replay(near, 0, o, "close").why, "closed");
 });
 test("cost questions: one right answer, three different options, for all stops and sizes", () => {
-  for (let kind = 0; kind < 6; kind++) for (const stop of [0.01, 0.05, 0.12, 0.3]) for (const size of [8, 30, 200]) for (let at = 0; at < 3; at++) {
-    const q = A.costQuestion(kind, size, 1, stop, at);
-    assert.equal(new Set(q.options).size, 3, JSON.stringify([kind, stop, size, q.options])); assert.equal(q.answer, at);
+  for (let kind = 0; kind < 6; kind++) for (const stop of [0.002, 0.003, 0.005, 0.01, 0.05, 0.12, 0.3, 0.6, 0.9]) for (const size of [1, 1.01, 1.5, 2, 3, 5, 8, 24.6, 30, 200, 999.99, 12345, 100000]) for (const dir of [1, -1]) for (let at = 0; at < 3; at++) {
+    const q = A.costQuestion(kind, size, dir, stop, at), tag = JSON.stringify([kind, stop, size, dir, q.options]);
+    assert.equal(new Set(q.options).size, 3, tag); assert.equal(q.answer, at);
+    for (const o of q.options) assert.ok(parseFloat(o) > 0, "an option reads as zero: " + tag);
+    if (kind === 0) assert.ok(Math.abs(parseFloat(q.options[at]) / (size * 0.0016) - 1) < 0.05, tag);
   }
 });

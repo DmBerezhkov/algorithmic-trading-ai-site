@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!--SEO-->
 <title>Risk Arena: a risk management simulator on real charts</title>
-<meta name="description" content="Six decisions on real crypto history with a 2.50 USDT risk limit. Long, short or skip: you are scored on discipline, costs and sizing, never on profit.">
+<meta name="description" content="Six decisions on real crypto history with 2.50 USDT of planned risk. Long, short or skip: you are scored on discipline, costs and sizing, never on profit.">
 <link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/arena/">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101725" media="(prefers-color-scheme: dark)">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Algorithmic Trading AI">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Risk Arena: can you follow the plan?">
-<meta property="og:description" content="Six decisions on real crypto history with a 2.50 USDT risk limit. Long, short or skip: you are scored on discipline, costs and sizing, never on profit.">
+<meta property="og:description" content="Six decisions on real crypto history with 2.50 USDT of planned risk. Long, short or skip: you are scored on discipline, costs and sizing, never on profit.">
 <meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/arena/">
 <meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/cards/play-arena.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Risk Arena: can you follow the plan?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Risk Arena: can you follow the plan?">
-<meta name="twitter:description" content="Six decisions on real crypto history with a 2.50 USDT risk limit. Long, short or skip: you are scored on discipline, costs and sizing, never on profit.">
+<meta name="twitter:description" content="Six decisions on real crypto history with 2.50 USDT of planned risk. Long, short or skip: you are scored on discipline, costs and sizing, never on profit.">
 <meta name="twitter:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/cards/play-arena.png">
 <!--/SEO-->
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="../../assets/play.css">
 <link rel="stylesheet" href="../../assets/lab.css">
 <script defer src="../../assets/count.js"></script>
-<script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "WebPage", "name": "Risk Arena: a risk management simulator on real charts", "description": "Six decisions on real crypto history with a 2.50 USDT risk limit. Long, short or skip: you are scored on discipline, costs and sizing, never on profit.", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/arena/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Algorithmic Trading AI", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, "about": {"@type": "Game", "name": "Risk Arena: can you follow the plan?"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Algorithmic Trading AI", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, {"@type": "ListItem", "position": 2, "name": "Risk Lab: trading challenges and simulations", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/"}, {"@type": "ListItem", "position": 3, "name": "Risk Arena: can you follow the plan?", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/arena/"}]}]</script>
+<script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "WebPage", "name": "Risk Arena: a risk management simulator on real charts", "description": "Six decisions on real crypto history with 2.50 USDT of planned risk. Long, short or skip: you are scored on discipline, costs and sizing, never on profit.", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/arena/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Algorithmic Trading AI", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, "about": {"@type": "Game", "name": "Risk Arena: can you follow the plan?"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Algorithmic Trading AI", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}, {"@type": "ListItem", "position": 2, "name": "Risk Lab: trading challenges and simulations", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/"}, {"@type": "ListItem", "position": 3, "name": "Risk Arena: can you follow the plan?", "item": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/play/arena/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -45,7 +45,7 @@
 <header>
 <p class="crumbs"><a href="../">Risk Lab</a></p>
 <h1>Risk Arena</h1>
-<p class="lead">Real market history, 1,000 virtual USDT and a hard limit: lose no more than 2.50 USDT per decision. You are scored on discipline. Profit does not count.</p>
+<p class="lead">Real market history and 1,000 virtual USDT. Plan to risk no more than 2.50 USDT per decision. You are scored on discipline. Profit does not count.</p>
 </header>
 
 <section id="pick" aria-labelledby="pickH">
@@ -56,7 +56,7 @@
 
 <section id="play" class="arena" hidden>
 <div class="arena-main">
-<div class="hud"><span id="hName"></span><span>Decision <b id="hStep">1</b> of <b id="hOf">6</b></span><span>Limit <b>2.50</b> USDT</span></div>
+<div class="hud"><span id="hName"></span><span>Decision <b id="hStep">1</b> of <b id="hOf">6</b></span><span>Planned risk <b>≤ 2.50</b></span></div>
 <div class="chart" id="chart"></div>
 <dl class="facts" id="facts"></dl>
 </div>
@@ -70,16 +70,18 @@
 <div class="tw"><table>
 <thead><tr><th>Part</th><th class="num">Points</th><th>What earns it</th></tr></thead>
 <tbody>
-<tr><td>Risk control</td><td class="num">40</td><td>The full loss at the stop, costs included, stays within 2.50 USDT.</td></tr>
+<tr><td>Risk control</td><td class="num">40</td><td>The planned loss at the stop, costs included, stays within 2.50 USDT.</td></tr>
 <tr><td>Decision quality</td><td class="num">25</td><td>You trade or skip as the plan says, in the right direction, with the stop 1 to 3 ATR away.</td></tr>
 <tr><td>Costs</td><td class="num">20</td><td>You answer one question about fees and slippage.</td></tr>
 <tr><td>Discipline</td><td class="num">15</td><td>You do not raise the risk after a loss, move the stop away or leave early.</td></tr>
 </tbody></table></div>
 <ul>
 <li>A justified skip earns full marks.</li>
-<li>Breaking the 2.50 USDT limit, or moving the stop so that the loss could exceed it, caps the decision at 50.</li>
+<li>Breaking the 2.50 USDT limit, or moving the stop so that the planned loss exceeds it, caps the decision at 50.</li>
 <li>A profitable trade that ignored the plan scores lower than a losing trade that followed it.</li>
 </ul>
+<h3>Planned risk and actual loss</h3>
+<p class="mut">2.50 USDT is planned risk, not a guaranteed maximum. When the price jumps over the stop or the market is thin, the actual loss can be larger. The game scores the plan and shows the actual result separately. The limit is checked before rounding, and sizes are rounded down.</p>
 <h3>Data and assumptions</h3>
 <p class="mut">OKX USDT perpetual swaps, daily candles (UTC), public data. Each side costs 0.05 % fee and 0.03 % slippage. Entry is at the close of the decision day. A trade closes at the stop or after 5 days. If a day's candle touches the stop, it counts as hit; if the day opens beyond it, the fill is the open. Funding is left out. The scenarios were picked to teach a trend, a range, a shock and a losing streak, so they say nothing about whether these plans make money. No strategy in our <a href="../../research/">research log</a> has passed yet.</p>
 <p class="mut" id="ver"></p>

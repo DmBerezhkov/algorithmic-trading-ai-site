@@ -11,8 +11,13 @@
 
   function blank() { return { v: 1, xp: {}, arena: {} }; }
   function valid(p) { return p && p.v === 1 && p.xp && typeof p.xp === "object" && p.arena && typeof p.arena === "object"; }
+  function clean(p) {            // one damaged entry must not break the page
+    Object.keys(p.xp).forEach(function (k) { if (!(p.xp[k] > 0 && p.xp[k] <= 40)) delete p.xp[k]; });
+    Object.keys(p.arena).forEach(function (k) { var a = p.arena[k]; if (!a || typeof a !== "object" || !(a.best >= 0 && a.best <= 100) || !(a.costOk >= 0 && a.costOk <= 6)) delete p.arena[k]; });
+    return p;
+  }
   function load() {
-    try { var p = JSON.parse(localStorage.getItem(KEY)); if (valid(p)) return p; } catch (e) { /* storage off or damaged */ }
+    try { var p = JSON.parse(localStorage.getItem(KEY)); if (valid(p)) return clean(p); } catch (e) { /* storage off or damaged */ }
     return mem || blank();
   }
   function save(p) { mem = p; try { localStorage.setItem(KEY, JSON.stringify(p)); return true; } catch (e) { return false; } }

@@ -12,6 +12,8 @@ test("a worse replay never lowers the record", () => { Lab.arenaDone("trend-1", 
 test("damaged or blocked storage starts clean and does not throw", () => {
   store[Lab.KEY] = "{broken"; Lab.reset(); store[Lab.KEY] = "{broken"; assert.equal(Lab.status().xp, 0);
   store[Lab.KEY] = '{"v":9}'; assert.equal(Lab.status().xp, 0);
+  store[Lab.KEY] = JSON.stringify({ v: 1, xp: { "game:quiz": 20, a: "x", b: 1e9 }, arena: { "trend-1": null, "trend-2": { best: 500 } } });
+  assert.equal(Lab.status().xp, 20); assert.equal(Lab.status().played, 0);
   const s = localStorage.setItem; localStorage.setItem = () => { throw new Error("full"); }; Lab.reset(); assert.equal(Lab.award("quiz"), 20); assert.equal(Lab.status().xp, 20); localStorage.setItem = s; Lab.reset();
 });
 test("levels and the top level are reachable without daily tasks", () => {
