@@ -41,7 +41,7 @@
     K = A.decode(S); recs = []; step = 0; $("hOf").textContent = S.points.length;
     try { history.replaceState(null, "", "?s=" + id); } catch (e) { /* file preview */ }
     $("hName").innerHTML = "<b>" + title(S) + "</b>";
-    show("play"); ev("arena-start"); decide();
+    show("play"); if (id === "first-1" && Lab.firstStart()) ev("first-run-start"); ev("arena-start"); decide();
     window.scrollTo(0, Math.max(0, $("play").getBoundingClientRect().top + window.scrollY - 10));
   }
   function draw(to, lines) {

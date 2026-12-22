@@ -24,6 +24,9 @@
   function reset() { mem = null; try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } }
   /* Each id pays once, ever. Returns the points added now. */
   function give(p, id, n) { if (Object.prototype.hasOwnProperty.call(p.xp, id)) return 0; p.xp[id] = n; return n; }
+  /* True once per browser: starts and finishes of the first run are counted by the same rule,
+     so finished / started is the share of people who completed it. */
+  function firstStart() { var p = load(); if (p.started || p.arena["first-1"]) return false; p.started = 1; save(p); return true; }
   function award(id) { var p = load(), n = give(p, "game:" + id, XP.game); if (n) save(p); return n; }
   function arenaDone(id, m, clean, daily) {
     var p = load(), a = p.arena[id] || { best: 0, noBreach: false, clean: false, costOk: 0 }, n = 0;
@@ -101,5 +104,5 @@
     var hand = function () { window.prompt("Copy this text:", text + " " + url); };
     if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(ok, hand); else hand();
   }
-  return { load: load, reset: reset, award: award, arenaDone: arenaDone, status: status, daily: daily, progress: progress, chart: chart, share: share, LEVELS: LEVELS, KEY: KEY };
+  return { load: load, reset: reset, award: award, firstStart: firstStart, arenaDone: arenaDone, status: status, daily: daily, progress: progress, chart: chart, share: share, LEVELS: LEVELS, KEY: KEY };
 });

@@ -26,3 +26,8 @@ test("daily task: same for a whole UTC day, all 12 scenarios within 12 days", ()
   assert.equal(Lab.daily(ids, d).id, Lab.daily(ids, d + 864e5 - 1).id); assert.equal(Lab.daily(ids, d).day, "2026-12-23");
   assert.equal(new Set([...Array(12).keys()].map(i => Lab.daily(ids, d + i * 864e5).id)).size, 12);
 });
+test("the first run is counted as started once per browser, and never after it was finished", () => {
+  Lab.reset(); assert.equal(Lab.firstStart(), true); assert.equal(Lab.firstStart(), false); assert.equal(Lab.status().xp, 0);
+  Lab.arenaDone("trend-1", m(60), false, null); assert.equal(Lab.firstStart(), false);
+  Lab.reset(); Lab.arenaDone("first-1", m(93, 0, 2), true, null); assert.equal(Lab.firstStart(), false); Lab.reset();
+});

@@ -73,8 +73,8 @@ def run(b):
     text = lambda s: b.js("return document.querySelector(%r).innerText" % s)
     active = lambda: b.js("var a=document.activeElement;return a.id||a.textContent.slice(0,40)")
     print(b.name); b.size(390, 780)
-    b.go(BASE + "arena/"); b.js("localStorage.clear()"); b.go(BASE + "arena/?s=first-1"); wait(b, "document.querySelector('#form')", "form")
-    b.js("window.__ev=[];window.ataiEvent=function(n){__ev.push(n)};window.__err=[];addEventListener('error',function(e){__err.push(e.message)})")
+    b.go(BASE + "arena/"); b.js("localStorage.clear()"); b.go(BASE + "arena/"); wait(b, "!document.querySelector('#goFirst').disabled", "first run button")
+    b.js("window.__ev=[];window.ataiEvent=function(n){__ev.push(n)};window.__err=[];addEventListener('error',function(e){__err.push(e.message)});document.querySelector('#goFirst').click()")
     steps = []; words = lambda: len((b.js("return getComputedStyle(document.querySelector('#facts')).display==='none'?'':document.querySelector('#facts').innerText") + " " + text("#side")).split())
     b.js("document.querySelector('#a-long').focus()")
     for i, (act, stop, size) in enumerate([("long", "10", "24.6"), ("skip", "", ""), ("long", "12", "60")]):
@@ -106,9 +106,11 @@ def run(b):
     ok("60 XP" in s, "progress is shown")
     if SHOTS: b.shot(f"{SHOTS}/{b.name.split()[0]}-summary.png")
     b.js("document.addEventListener('click',function(e){if(e.target.id==='calc')e.preventDefault()});document.querySelector('#calc').click();document.querySelector('#nx').click()")
-    ev = b.js("return __ev"); ok([e for e in ev if e.startswith("first-run")] == ["first-run-finished", "first-run-calculator", "first-run-next"], "counters: " + ", ".join(ev))
+    ev = b.js("return __ev"); ok([e for e in ev if e.startswith("first-run")] == ["first-run-start", "first-run-finished", "first-run-calculator", "first-run-next"], "counters: " + ", ".join(ev))
     ok(b.js("return __err.length") == 0, "no script errors"); ok(text("#hName") == "Trend 1", "the next exercise opens")
     print("        words per screen in the first run:", steps, "sum", sum(steps))
+    b.go(BASE + "arena/"); wait(b, "document.querySelector('#list button')", "scenarios")
+    ok(b.js("return Lab.firstStart()") is False, "a repeat visit is not counted as a new start")
     # one-dollar position: the bug from the review
     b.go(BASE + "arena/?s=trend-1"); wait(b, "document.querySelector('#form')", "form"); b.js("document.querySelector('#a-long').click()")
     b.js("document.querySelector('#stop').value='10';document.querySelector('#size').value='1';document.querySelector('#form button').click()"); wait(b, "document.querySelector('.opts')", "cost question")
