@@ -59,6 +59,7 @@
     var f = [["Close vs 20-day high", side(F.close / F.hi - 1)], ["Close vs 20-day low", side(F.close / F.lo - 1)], ["Place in the range", F.pos > 1 ? "above it" : F.pos < 0 ? "below it" : Math.round(F.pos * 100) + " % up"],
              ["Average day (ATR)", pct(F.atrPct)], ["Today's range", F.rangeX.toFixed(1) + "× average"]];
     if (S.type === "first") f = [f[0], f[3]];        // the first plan needs only these two
+    $("facts").classList.toggle("two", f.length === 2);
     $("facts").innerHTML = f.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("");
     var P = A.PLANS[S.plan], guide = S.type === "first" && step === 0;
     $("side").innerHTML = '<div class="plan"><h2>' + P.name + "</h2><ul>" + P.rules.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul></div>" + (guide ? '<p class="hint">Long bets on a rise, short on a fall, skip means stay out. ATR is the average daily range: here 1 to 3 ATR is a stop of ' + pct(F.atrPct) + " to " + pct(3 * F.atrPct) + ".</p>" : "") +
