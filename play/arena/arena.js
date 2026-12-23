@@ -159,6 +159,17 @@
     if (!t.length) t.push("A good decision can lose money and a poor one can make it. The score rates the decision, the result only shows what the market did.");
     return '<div class="notprofit"><h3>Discipline is not profit</h3><p>' + t.join(" ") + "</p></div>";
   }
+  /* One optional question after the first run, before the explanation. Only right or wrong is counted, once per browser. */
+  function askPoint() {
+    var o = ["Low, because it lost money", "High, because the plan was followed", "It depends on the next trade"];
+    return '<div class="notprofit" id="point"><h3>One last question</h3><p>A trade followed the plan and the risk limit, then lost money. What score does it deserve?</p><div class="opts">' +
+      o.map(function (x, i) { return '<button type="button" data-p="' + i + '">' + x + "</button>"; }).join("") + "</div></div>";
+  }
+  function answerPoint(right) {
+    ev(right ? "first-run-understood" : "first-run-missed");
+    $("point").outerHTML = '<div id="point"><p class="notprofit" role="status"><b class="' + (right ? "pos" : "neg") + '">' + (right ? "Right." : "Not quite: it deserves a high score.") + "</b> The score rates the decision. The market decides the result.</p>" + notProfit() + "</div>";
+    var h = $("point").querySelector("h3"); h.tabIndex = -1; h.focus({ preventScroll: true });
+  }
   function finish() {
     var m = A.summary(recs), clean = recs.every(function (r) { return r.score.parts.discipline === R.weights.discipline; });
     var isFirst = S.type === "first", before = !!Lab.load().arena[S.id];
@@ -166,7 +177,7 @@
     lastDraw = null; ev("arena-finished"); if (isFirst && !before) ev("first-run-finished");
     var end = new Date(Date.parse(S.start + "T00:00:00Z") + (S.c.length - 1) * 864e5).toISOString().slice(0, 10);
     var next = DATA.filter(function (s) { return s.type !== "first"; })[S.type === "first" ? 0 : (DATA.indexOf(S) + 1) % 12];
-    $("sum").innerHTML = '<h2 tabindex="-1" id="sumH">' + title(S) + ': <span class="pts">' + m.total + '</span> of 100</h2><p class="lead">This was <b>' + S.coin + "</b>, " + S.start + " to " + end + ".</p>" + lesson() + notProfit() +
+    $("sum").innerHTML = '<h2 tabindex="-1" id="sumH">' + title(S) + ': <span class="pts">' + m.total + '</span> of 100</h2><p class="lead">This was <b>' + S.coin + "</b>, " + S.start + " to " + end + ".</p>" + lesson() + (isFirst && !before ? askPoint() : notProfit()) +
       '<div class="sum-grid"><div>' + bars(m.parts) + "</div>" +
       '<dl class="calc"><div><dt>Limit breaches</dt><dd>' + m.breaches + '</dd></div><div><dt>Cost questions right</dt><dd>' + m.costOk + " of " + recs.length + "</dd></div><div><dt>Costs paid</dt><dd>" + n2(m.cost) + " USDT</dd></div><div><dt>Largest drawdown</dt><dd>" + n2(m.drawdown) + " USDT</dd></div><div><dt>Result, not scored</dt><dd>" + money(m.pnl) + " USDT</dd></div></dl></div>" +
       '<h3>Your progress</h3><p class="mut">' + (got ? "+" + got + " XP for this scenario." : "No new XP: this result was already counted.") + '</p><div class="prog"><div id="pLvl"></div><ul class="skills" id="pSk"></ul></div><div class="row"><button class="primary" id="nx">Next: ' + title(next) + '</button><a class="btn" id="calc" href="../../tools/">Size a real trade</a><button id="re">Play again</button><button id="sh">Share result</button><button id="all">All scenarios</button></div>' +
@@ -177,6 +188,7 @@
     show("sum"); $("sumH").focus({ preventScroll: true }); $("sum").scrollIntoView({ block: "start" });
     var from = isFirst ? "first-run" : "arena";
     $("calc").addEventListener("click", function () { ev(from + "-calculator"); });
+    [].forEach.call(document.querySelectorAll("#point button"), function (b) { b.addEventListener("click", function () { answerPoint(b.dataset.p === "1"); }); });
     $("nx").addEventListener("click", function () { ev(from + "-next"); begin(next.id); });
     $("re").addEventListener("click", function () { begin(S.id); });
     $("all").addEventListener("click", function () { list(); show("pick"); $("pick").scrollIntoView({ block: "start" }); });
