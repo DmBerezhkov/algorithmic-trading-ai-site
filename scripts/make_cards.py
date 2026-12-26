@@ -39,7 +39,7 @@ def page(kicker, title, line, value, label, lang="en", free="Free · No ads · N
     e = html.escape
     stat = f'<div class="s"><b>{e(value)}</b><span>{e(label)}</span></div>' if value else ""
     long_v = len(value) > 7
-    family = {"ar": '"DejaVu Sans",InterW,sans-serif', "vi": 'Inter,"DejaVu Sans",sans-serif'}.get(lang, 'InterW,Inter,"DejaVu Sans",sans-serif')
+    family = {"ar": '"DejaVu Sans",InterW,sans-serif', "zh": 'InterW,"Noto Sans CJK SC",sans-serif', "vi": 'Inter,"DejaVu Sans",sans-serif'}.get(lang, 'InterW,Inter,"DejaVu Sans",sans-serif')
     rtl = lang == "ar"
     return TPL.format(lang=lang, dir="rtl" if rtl else "ltr", font=FONT, family=family, kicker=e(kicker), title=e(title), line=e(line),
                       stat=stat, free=e(free), cols="1fr 400px" if value else "1fr", h1=60 if len(title) > 34 else 68,
@@ -63,7 +63,7 @@ async def render(jobs):
 
 
 def jobs():
-    out = [(card_name(path), page(*v[3])) for path, v in PAGES.items()]
+    out = [(card_name(path), page(*v[3], **({"lang": "zh", "free": "免费 · 无广告 · 无需注册"} if path.endswith("/zh/") else {}))) for path, v in PAGES.items()]
     # Tools page lives in trading_bot_saas; its card is made here
     out.append(("tools", page("Free tools", "Position size calculator with fees counted", "A private trade journal and honest statistics", "7", "languages, no sign-up, no exchange keys")))
     for seg, hl, hlang, name in LANGS[1:]:

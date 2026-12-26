@@ -14,6 +14,15 @@ main.article{max-width:712px}
 .prose p{margin:0 0 18px;text-wrap:pretty}
 .prose .tw table{font-size:1rem}
 .prose .cta{margin:14px 0 6px}
+.cmp{margin:6px 0 24px;font-size:1rem;line-height:1.35}
+.cmp .key{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 12px;font-size:.9375rem;color:var(--sub)}.cmp .key span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.cmp .key i{width:12px;height:12px;border-radius:3px;background:var(--muted)}.cmp .key .b{background:var(--blue)}.cmp .key .t{width:0;height:14px;border-radius:0;background:none;border-left:2px dashed var(--ink)}
+.cmp .r{display:grid;grid-template-columns:112px minmax(0,1fr) 52px;gap:12px;align-items:center;padding:7px 0}
+.cmp .r>div{display:grid;gap:3px;position:relative}.cmp .r>div::after{content:"";position:absolute;left:62.5%;top:-7px;bottom:-7px;border-left:2px dashed var(--ink);opacity:.55}
+.cmp .r b{display:block;height:13px;border-radius:0 4px 4px 0;background:var(--muted)}.cmp .r .b{background:var(--blue)}
+.article .langs{margin:2px 0 16px;font-size:1rem}.langs a{font-weight:600}
+html[lang^=zh] body{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}html[lang^=zh] h1{letter-spacing:-.01em;line-height:1.25}html[lang^=zh] .prose p{text-wrap:wrap}
+.cmp em{font-style:normal;font-size:.875rem;line-height:16px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .crumb{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--muted);font-size:.9375rem;font-weight:510}
 .crumb a{display:inline-flex;align-items:center;gap:8px;font-weight:620;text-decoration:none;padding:6px 0}
 .crumb a:hover{text-decoration:underline}
@@ -200,6 +209,106 @@ break-even win rate = 10.312 ÷ (10.312 + 19.664) = 34.4 %</div>
 <a class="cta" href="../../research/">See every strategy we tested</a>
 """),
 
+ dict(slug="particle-filter", cat="risk", date="2026-12-26",
+  title="We tested a viral quant model on 63 coins. A simple one matched it",
+  short="A particle filter beat ATR, EWMA and GARCH at forecasting volatility. A plain regression did just as well.",
+  desc="A particle filter forecast next-day crypto volatility better than ATR, EWMA and GARCH on 63 coins, 2024 to 2026. Then a four-number regression matched it.",
+  body="""
+<p class="lead">A list of "10 mathematical models" for a trading engine went around social media. We took the one that looked most useful, the particle filter, wrote the rules of the test first, and ran it on 63 coins.</p>
+
+<h2>The short answer</h2>
+<p>The model worked. It forecast the next day's volatility better than the three usual methods, in every year we tested. Then a plain regression on hourly candles, with four numbers in it, did just as well.</p>
+<p>One thing it does not do is tell you where the price will go. It forecasts how far, not which way, so it is not a trading signal.</p>
+
+<h2>What we tested</h2>
+<p>A particle filter keeps thousands of guesses about how volatile the market is right now. After each daily candle it drops the guesses that fit badly, copies the ones that fit well, and averages what is left into a forecast for tomorrow.</p>
+<p>We compared it with ATR over 14 days, EWMA and GARCH. All four were set up on 2021 to 2023 and then judged once on 2024 to 2026: 68,229 coin-days that played no part in the setup. Our <a href="../../research/protocol-2026-12-particle-filter.md">test protocol</a> was saved before the first run, with four conditions the filter had to meet. It met all four.</p>
+
+<h2>The result</h2>
+<div class="tw"><table>
+<tr><th>Method</th><th>Typical miss</th><th>Error score (QLIKE)</th><th>Coins where the filter did better</th></tr>
+<tr><td>ATR, 14 days</td><td>28 %</td><td>0.520</td><td>63 of 63</td></tr>
+<tr><td>GARCH</td><td>28 %</td><td>0.482</td><td>58 of 63</td></tr>
+<tr><td>EWMA</td><td>27 %</td><td>0.471</td><td>62 of 63</td></tr>
+<tr><td><b>Particle filter</b></td><td><b>24 %</b></td><td><b>0.391</b></td><td></td></tr>
+</table></div>
+<p>A lower error score is better. It punishes large misses, and by that measure the filter beat the best of the other three by 17 %. The typical miss is easier to picture: how far the real size of the day was from the forecast, on a middling day. It fell from about 27 % to 24 %. That is a real improvement and a modest one.</p>
+
+<h2>Then we tried to break it</h2>
+<p>A result this clean deserves suspicion. We rebuilt the filter in a second program and got the same forecasts. We cut off the future data and nothing changed. We removed the ten days that helped it most, and it still led.</p>
+<p>The last check was the interesting one. The usual methods see one candle a day, so we gave a simple method more to look at: the hourly candles of the last day, the last five days and the last 22 days, combined in an ordinary regression known as HAR. Its error score was 0.379, slightly better than the filter, and the gap is small enough to be luck. The extra data seems to matter more than the clever model.</p>
+<div class="note">This last comparison was not in the protocol. We ran it after seeing the result, so it shows where to look next and does not settle which of the two is better.</div>
+
+<h2>What it means for a stop</h2>
+<p>We set each stop so that the price should touch it on about 10 % of days, whatever the market is doing. Then we counted how often it was touched on calm and on wild days.</p>
+<div class="cmp" role="img" aria-label="Share of days on which the stop was touched, from the calmest to the wildest fifth of days. ATR: 15.1, 13.4, 11.1, 8.7 and 4.9 percent. Particle filter: 13.3, 12.8, 10.5, 9.2 and 7.8 percent. Target: 10 percent.">
+<p class="key"><span><i class="a"></i>ATR stop</span><span><i class="b"></i>Particle filter stop</span><span><i class="t"></i>10 % target</span></p>
+<div class="r"><span>Calmest fifth</span><div><b class="a" style="width:94%"></b><b class="b" style="width:83%"></b></div><em>15.1 %<br>13.3 %</em></div>
+<div class="r"><span>Calm</span><div><b class="a" style="width:84%"></b><b class="b" style="width:80%"></b></div><em>13.4 %<br>12.8 %</em></div>
+<div class="r"><span>Middle</span><div><b class="a" style="width:69%"></b><b class="b" style="width:66%"></b></div><em>11.1 %<br>10.5 %</em></div>
+<div class="r"><span>Lively</span><div><b class="a" style="width:54%"></b><b class="b" style="width:57%"></b></div><em>8.7 %<br>9.2 %</em></div>
+<div class="r"><span>Wildest fifth</span><div><b class="a" style="width:31%"></b><b class="b" style="width:49%"></b></div><em>4.9 %<br>7.8 %</em></div>
+</div>
+<p>An ATR stop is too tight when the market is calm and too loose after it has been wild. The filter's stop keeps the risk more even, and it was a little closer on average: 7.6 % from the price instead of 8.1 %.</p>
+
+<h2>What to take from it</h2>
+<ul>
+<li>Volatility can be forecast to a useful degree. Direction is another matter: <a href="../../research/">none of the strategies we have tested</a> has passed so far.</li>
+<li>ATR lags. After a quiet spell, give the stop more room than ATR suggests and cut the position to match.</li>
+<li>Before you adopt a complex model, hand the same data to a simple one.</li>
+</ul>
+<p>To turn a stop distance into a position, use the <a href="../../tools/">position size calculator</a>. Typical ranges for today are on the <a href="../../market/">market page</a>.</p>
+<p class="mut">Data: OKX USDT perpetual swaps listed before 2022, hourly candles from January 2021 to 19 December 2026. Only coins that still trade are included, and there are no costs in a volatility forecast. The stop figures were also computed after the main test. Code and all numbers: <a href="../../research/results-2026-12-particle-filter.md">results file</a>.</p>
+""",
+  zh=dict(title="我们用 63 个币种测试了一个爆火的量化模型，简单模型与它打成平手",
+   desc="粒子滤波预测加密货币次日波动率，2024 至 2026 年优于 ATR、EWMA 和 GARCH，但一个只有四个参数的普通回归与它不相上下。",
+   body="""
+<p class="lead">社交媒体上流传着一份“量化交易引擎的 10 个数学模型”清单。我们挑出看起来最有用的一个：粒子滤波。先写好测试规则，再用 63 个币种来检验它。</p>
+
+<h2>先说结论</h2>
+<p>这个模型确实有效。预测次日波动率时，它在每一个测试年份都优于三种常用方法。但随后我们发现，一个基于小时 K 线、只有四个参数的普通回归，表现并不比它差。</p>
+<p>有一件事它做不到：告诉你价格往哪边走。它预测的是波动有多大，而不是方向，所以它不是交易信号。</p>
+
+<h2>我们测试了什么</h2>
+<p>粒子滤波会同时保留几千个关于“当前市场波动有多大”的猜测。每出一根日 K 线，它就淘汰与行情不符的猜测，复制吻合的猜测，再把剩下的取平均，作为对明天的预测。</p>
+<p>我们把它与 14 日 ATR、EWMA 和 GARCH 做比较。四种方法都只用 2021 至 2023 年的数据来设定，然后在 2024 至 2026 年的数据上只评判一次：共 68,229 个“币种×交易日”样本，它们没有参与任何设定。<a href="../../../research/protocol-2026-12-particle-filter.md">测试方案（英文）</a>在第一次运行之前就已存档，其中写明了粒子滤波必须满足的四个条件。它全部满足了。</p>
+
+<h2>结果</h2>
+<div class="tw"><table>
+<tr><th>方法</th><th>典型偏差</th><th>误差得分（QLIKE）</th><th>粒子滤波更优的币种</th></tr>
+<tr><td>ATR（14 日）</td><td>28 %</td><td>0.520</td><td>63 / 63</td></tr>
+<tr><td>GARCH</td><td>28 %</td><td>0.482</td><td>58 / 63</td></tr>
+<tr><td>EWMA</td><td>27 %</td><td>0.471</td><td>62 / 63</td></tr>
+<tr><td><b>粒子滤波</b></td><td><b>24 %</b></td><td><b>0.391</b></td><td></td></tr>
+</table></div>
+<p>误差得分越低越好，它对大的失误惩罚更重。按这个指标，粒子滤波比其余三种方法中最好的一个低 17 %。“典型偏差”更直观：在一个普通的交易日，实际波动与预测相差多少。它从大约 27 % 降到了 24 %。进步是真实的，但幅度不大。</p>
+
+<h2>然后我们试着推翻它</h2>
+<p>结果太漂亮，就值得怀疑。我们用另一个程序重写了一遍，得到的预测一致。我们截掉未来的数据，预测没有任何变化。我们去掉对它最有利的 10 天，它依然领先。</p>
+<p>最有意思的是最后一项检查。常用方法每天只看一根 K 线，于是我们给一个简单方法更多信息：最近 1 天、5 天和 22 天的小时 K 线，放进一个普通回归，也就是 HAR 模型。它的误差得分是 0.379，比粒子滤波还略好一点，而这个差距小到可能只是运气。看来，更丰富的数据比更复杂的模型更重要。</p>
+<div class="note">最后这项比较不在事先写好的方案里，是我们看到结果之后才做的。它只能说明下一步该研究什么，不能判定两者谁更好。</div>
+
+<h2>对止损意味着什么</h2>
+<p>我们这样设定止损：无论行情如何，价格都应该在大约 10 % 的交易日里触及它。然后分别统计在平静和剧烈的日子里，止损实际被触及的比例。</p>
+<div class="cmp" role="img" aria-label="止损被触及的交易日比例，从最平静到最剧烈的五组。ATR：15.1、13.4、11.1、8.7、4.9。粒子滤波：13.3、12.8、10.5、9.2、7.8。目标：10。单位均为百分比。">
+<p class="key"><span><i class="a"></i>ATR 止损</span><span><i class="b"></i>粒子滤波止损</span><span><i class="t"></i>10 % 目标</span></p>
+<div class="r"><span>最平静</span><div><b class="a" style="width:94%"></b><b class="b" style="width:83%"></b></div><em>15.1 %<br>13.3 %</em></div>
+<div class="r"><span>较平静</span><div><b class="a" style="width:84%"></b><b class="b" style="width:80%"></b></div><em>13.4 %<br>12.8 %</em></div>
+<div class="r"><span>中等</span><div><b class="a" style="width:69%"></b><b class="b" style="width:66%"></b></div><em>11.1 %<br>10.5 %</em></div>
+<div class="r"><span>较活跃</span><div><b class="a" style="width:54%"></b><b class="b" style="width:57%"></b></div><em>8.7 %<br>9.2 %</em></div>
+<div class="r"><span>最剧烈</span><div><b class="a" style="width:31%"></b><b class="b" style="width:49%"></b></div><em>4.9 %<br>7.8 %</em></div>
+</div>
+<p>市场平静时，ATR 止损偏紧；剧烈波动之后，又偏宽。粒子滤波的止损让风险更均匀，平均距离也略近一些：距价格 7.6 %，而 ATR 为 8.1 %。</p>
+
+<h2>可以带走的三点</h2>
+<ul>
+<li>波动率在一定程度上可以预测，方向则是另一回事：到目前为止，<a href="../../../research/">我们测试过的策略</a>没有一个通过检验。</li>
+<li>ATR 反应滞后。平静了一段时间之后，止损应比 ATR 建议的更宽，同时相应减小仓位。</li>
+<li>采用复杂模型之前，先把同样的数据交给一个简单模型试试。</li>
+</ul>
+<p>要把止损距离换算成仓位，可以使用<a href="../../../tools/">仓位计算器</a>。各币种当前的典型波幅见<a href="../../../market/">市场页面（英文）</a>。</p>
+<p class="mut">数据：2022 年之前上线的 OKX USDT 永续合约，小时 K 线，2021 年 1 月至 2026 年 12 月 19 日。样本只包含目前仍在交易的币种；波动率预测不涉及交易成本。止损数据同样是在主要测试之后计算的。代码与全部数字见<a href="../../../research/results-2026-12-particle-filter.md">结果文件（英文）</a>。本文仅供学习研究，不构成投资建议，也不邀请任何人进行交易；请遵守所在地的法律法规。</p>
+""")),
  dict(slug="losing-streaks", cat="psy", date="2026-12-21",
   title="Losing streaks: how long they get when nothing is wrong",
   short="Eight losses in a row feels like proof that something is broken. Usually it is just arithmetic.",
@@ -360,6 +469,7 @@ LIST = {
  "revenge-trading": ("The cost of doubling up", "See what happens when you raise your stake after every loss."),
  "moving-the-stop": ("What moving a stop costs", "Compare a fixed stop with one that moves when the price gets close."),
  "winning-streaks": ("After a winning streak", "Review a good run before you change your position size."),
+ "particle-filter": ("We tested a viral quant model", "A particle filter against ATR, EWMA and GARCH on 63 coins, and the simple rival that kept up."),
  "chasing-pumps": ("What follows a 20 % jump?", "What happened to 63 coins in the week after a sharp rise."),
 }
 
@@ -373,6 +483,7 @@ ICONS = {
  "revenge-trading": '<circle cx="11" cy="13" r="8"/><circle cx="20" cy="20" r="9" fill="var(--pale)"/><path d="m17 17 6 6m-6 0 6-6"/>',
  "moving-the-stop": '<path d="M4 10h24M4 24h24" stroke-dasharray="4 4"/><path d="M16 5v22m-5-5 5 5 5-5"/>',
  "winning-streaks": '<path d="M4 4v24h24M8 22l6-6 4 4 9-12m-6 0h6v6"/>',
+ "particle-filter": '<path d="M4 4v24h24"/><path d="M8 22c5-1 6-8 10-9s6 2 9-5"/><circle cx="10" cy="12" r="1.2"/><circle cx="15" cy="20" r="1.2"/><circle cx="21" cy="19" r="1.2"/><circle cx="17" cy="7" r="1.2"/>',
  "chasing-pumps": '<path d="M2 17h7l5-13 5 24 4-11h7"/>',
 }
 ARROW = '<svg class="go" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>'
@@ -404,11 +515,11 @@ show(location.hash.slice(1));addEventListener("hashchange",function(){show(locat
 })();</script>"""
 
 
-def page(path, title, desc, body, pre, json_ld, kind):
+def page(path, title, desc, body, pre, json_ld, kind, lang="en", alts=""):
     url = BASE + path
     main_cls = "article" if kind == "article" else ""
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -425,7 +536,7 @@ def page(path, title, desc, body, pre, json_ld, kind):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-{head_assets(pre)}
+{alts}{head_assets(pre)}
 <style>{CSS}</style>
 <script defer src="{pre}assets/count.js"></script>
 </head>
@@ -448,11 +559,16 @@ def build():
     order = {c: [g for g in GUIDES if g["cat"] == c] for c in CATS}
     for i, g in enumerate(GUIDES):
         nxt = GUIDES[(i + 1) % len(GUIDES)]
-        upd = {"2026-12-21": "21 Dec 2026"}.get(g.get("date"), "19 Dec 2026")
+        upd = {"2026-12-21": "21 Dec 2026", "2026-12-26": "26 Dec 2026"}.get(g.get("date"), "19 Dec 2026")
         sib = order[g["cat"]]
         crumb = (f'<div class="crumb"><a href="../#{TAB[g["cat"]]}">{BACK}All guides</a>'
                  f'<span>{CATS[g["cat"]][0]} · {sib.index(g) + 1} of {len(sib)} · Updated {upd}</span></div>')
-        body = (f'<article class="prose">\n{crumb}\n<h1>{html.escape(g["title"])}</h1>\n{g["body"].strip()}\n</article>\n'
+        zh, alts, langs = g.get("zh"), "", ""
+        if zh:
+            here = BASE + f"guides/{g['slug']}/"
+            alts = "".join(f'<link rel="alternate" hreflang="{h}" href="{u}">\n' for h, u in (("en", here), ("zh-Hans", here + "zh/"), ("x-default", here)))
+            langs = '<p class="langs"><a href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文版</a></p>\n'
+        body = (f'<article class="prose">\n{crumb}\n<h1>{html.escape(g["title"])}</h1>\n{langs}{g["body"].strip()}\n</article>\n'
                 f'<nav class="further" aria-label="More guides"><a href="../#{TAB[g["cat"]]}">All guides</a>'
                 f'<a href="../{nxt["slug"]}/">Next: {html.escape(LIST[nxt["slug"]][0])} →</a></nav>')
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
@@ -461,7 +577,13 @@ def build():
               "author": {"@type": "Organization", "name": "Algorithmic Trading AI"},
               "publisher": {"@type": "Organization", "name": "Algorithmic Trading AI"}}
         d = SITE / "guides" / g["slug"]; d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(f"guides/{g['slug']}/", g["title"], g["desc"], body, "../../", ld, "article"), encoding="utf-8")
+        (d / "index.html").write_text(page(f"guides/{g['slug']}/", g["title"], g["desc"], body, "../../", ld, "article", alts=alts), encoding="utf-8")
+        if zh:
+            crumb = f'<div class="crumb"><a href="../../">{BACK}All guides</a><span>更新于 2026 年 12 月 26 日</span></div>'
+            body = (f'<article class="prose">\n{crumb}\n<h1>{html.escape(zh["title"])}</h1>\n<p class="langs"><a href="../" lang="en" hreflang="en">English</a></p>\n{zh["body"].strip()}\n</article>')
+            ld = dict(ld, headline=zh["title"], description=zh["desc"], inLanguage="zh-Hans", mainEntityOfPage=here + "zh/", image=BASE + f"assets/cards/guides-{g['slug']}-zh.png")
+            (d / "zh").mkdir(exist_ok=True)
+            (d / "zh" / "index.html").write_text(page(f"guides/{g['slug']}/zh/", zh["title"], zh["desc"], body, "../../../", ld, "article", "zh-Hans", alts), encoding="utf-8")
 
     def items(cat):
         return "\n".join(f'<li><a class="glink" href="{g["slug"]}/">{_P.format(ICONS[g["slug"]])}<div><h3>{html.escape(LIST[g["slug"]][0])}</h3>'

@@ -38,6 +38,15 @@ main.article{max-width:712px}
 .prose p{margin:0 0 18px;text-wrap:pretty}
 .prose .tw table{font-size:1rem}
 .prose .cta{margin:14px 0 6px}
+.cmp{margin:6px 0 24px;font-size:1rem;line-height:1.35}
+.cmp .key{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 12px;font-size:.9375rem;color:var(--sub)}.cmp .key span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.cmp .key i{width:12px;height:12px;border-radius:3px;background:var(--muted)}.cmp .key .b{background:var(--blue)}.cmp .key .t{width:0;height:14px;border-radius:0;background:none;border-left:2px dashed var(--ink)}
+.cmp .r{display:grid;grid-template-columns:112px minmax(0,1fr) 52px;gap:12px;align-items:center;padding:7px 0}
+.cmp .r>div{display:grid;gap:3px;position:relative}.cmp .r>div::after{content:"";position:absolute;left:62.5%;top:-7px;bottom:-7px;border-left:2px dashed var(--ink);opacity:.55}
+.cmp .r b{display:block;height:13px;border-radius:0 4px 4px 0;background:var(--muted)}.cmp .r .b{background:var(--blue)}
+.article .langs{margin:2px 0 16px;font-size:1rem}.langs a{font-weight:600}
+html[lang^=zh] body{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}html[lang^=zh] h1{letter-spacing:-.01em;line-height:1.25}html[lang^=zh] .prose p{text-wrap:wrap}
+.cmp em{font-style:normal;font-size:.875rem;line-height:16px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .crumb{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--muted);font-size:.9375rem;font-weight:510}
 .crumb a{display:inline-flex;align-items:center;gap:8px;font-weight:620;text-decoration:none;padding:6px 0}
 .crumb a:hover{text-decoration:underline}
@@ -90,7 +99,7 @@ main.article{max-width:712px}
 </div></header>
 <main id="content" tabindex="-1" class="article">
 <article class="prose">
-<div class="crumb"><a href="../#risk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg>All guides</a><span>Risk, costs and testing · 4 of 4 · Updated 19 Dec 2026</span></div>
+<div class="crumb"><a href="../#risk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg>All guides</a><span>Risk, costs and testing · 4 of 5 · Updated 19 Dec 2026</span></div>
 <h1>How to read a trading backtest without being fooled</h1>
 <p class="lead">A backtest is a story about the past told by the person who wrote it. These six questions decide whether the story means anything. Each example comes from our own <a href="../../research/">research log</a>.</p>
 
@@ -116,7 +125,7 @@ main.article{max-width:712px}
 
 <a class="cta" href="../../research/">See every strategy we tested</a>
 </article>
-<nav class="further" aria-label="More guides"><a href="../#risk">All guides</a><a href="../losing-streaks/">Next: How long can a losing streak last? →</a></nav>
+<nav class="further" aria-label="More guides"><a href="../#risk">All guides</a><a href="../particle-filter/">Next: We tested a viral quant model →</a></nav>
 <aside class="support-line" aria-label="Support"><p>Free to read. No ads, no sign-up, no cookies.</p><a href="../../#support"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.3 5.5c-2.3-2.3-6-1.9-8.3.9-2.3-2.8-6-3.2-8.3-.9-2.5 2.6-2 6 .5 8.5L12 21l7.8-7c2.5-2.5 3-5.9.5-8.5Z"/></svg>Support the project</a></aside>
 </main>
 <footer class="site-foot"><div class="in"><p>Education only, not investment advice. Trading crypto derivatives involves a high risk of loss.</p><nav aria-label="Footer"><span dir="ltr">© Algorithmic Trading AI</span><a href="../../contact/">Contact and feedback</a><a href="../../contact/#privacy">What we count</a><a href="../../#support">Support the project</a></nav></div></footer>
