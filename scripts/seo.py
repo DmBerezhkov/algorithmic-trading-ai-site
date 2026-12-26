@@ -84,7 +84,7 @@ PAGES = {
       "我们测试了一个爆火的量化模型，简单模型与它打成平手",
       ("量化测试", "我们测试了一个爆火的量化模型", "它胜过 ATR、EWMA 和 GARCH，却没能甩开一个简单回归", "63", "个币种，2024 至 2026 年只评判一次"), "article"),
  "market/": ("Crypto volatility, stop distances and funding rates today",
-      "Typical daily and hourly ranges, the stop distance they imply, what costs take from your risk and funding rates for 12 OKX perpetual swaps, every 4 hours.",
+      "How far Bitcoin and 11 more coins may move in the next 24 hours, with a public record of every forecast. Plus stop distances, costs and funding rates.",
       "Crypto volatility, stop distances and funding today",
       ("Market conditions", "Volatility, stop distances and funding", "12 OKX perpetual swaps, refreshed every 4 hours", "12", "coins: BTC, ETH, SOL and more"), "website"),
  "research/": ("Crypto strategy research log: every test, with costs",

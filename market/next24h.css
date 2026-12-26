@@ -1,0 +1,32 @@
+/* The next 24 hours: forecast of the range on the Market page */
+.n24-coins{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.n24-coins button{font:inherit;font-size:.9375rem;font-weight:600;min-width:58px;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--sub);cursor:pointer}
+.n24-coins button:hover{border-color:var(--blue);color:var(--blue)}
+.n24-coins button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.n24-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin:26px 0 30px;align-items:start}
+@media (max-width:900px){.n24-two{grid-template-columns:minmax(0,1fr);gap:28px}}
+.n24-say{font-size:1.0625rem}
+.n24-big{display:block;font-size:clamp(2rem,3.6vw,2.625rem);line-height:1.12;letter-spacing:-.035em;font-weight:700;color:var(--ink);margin:4px 0 10px;font-variant-numeric:tabular-nums}
+.n24-far{display:grid;grid-template-columns:auto auto 1fr;gap:8px 18px;margin:20px 0 10px;font-variant-numeric:tabular-nums;align-items:baseline}
+.n24-far dt{grid-column:1;color:var(--sub)}
+.n24-far dd{margin:0}
+.n24-far dd b{font-size:1.1875rem}
+.n24 .cta{margin-top:8px}
+.n24 figure{margin:0}
+.n24 figcaption{font-weight:640;color:var(--ink);margin:0 0 2px}
+.n24-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.875rem;color:var(--sub);margin:8px 0 6px}
+.n24-key span{display:inline-flex;align-items:center;gap:7px}
+.n24-plot{position:relative}
+.n24-plot svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.n24-plot text{font-size:12px;fill:var(--sub);font-variant-numeric:tabular-nums}
+.n24-tip{position:absolute;top:0;display:none;pointer-events:none;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:7px 10px;font-size:.875rem;line-height:1.45;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text)}
+.n24 details{margin:10px 0 0;font-size:.9375rem}
+.n24 summary{cursor:pointer;color:var(--blue);font-weight:560;padding:6px 0}
+.n24-days{max-height:280px;overflow:auto}
+.n24 td.num,.n24 th.num{text-align:right}
+.n24 td,.n24 th{white-space:nowrap}
+.n24 td:first-child{font-weight:600}
+.n24-proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px 40px;margin:24px 0 0}
+.n24-proof b{display:block;font-size:1.5rem;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums}
+.n24-proof p{margin:4px 0 0;color:var(--sub);font-size:.9375rem}
+main>.n24-next{margin-top:44px}
