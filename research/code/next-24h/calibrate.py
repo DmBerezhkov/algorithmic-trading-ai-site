@@ -76,3 +76,13 @@ if len(sys.argv) > 2:
                            "in_band_pct": round(100 * float(inside.mean()), 1),
                            "long_pct": round(100 * float(hit["long"].mean()), 1), "short_pct": round(100 * float(hit["short"].mean()), 1)}},
               open(sys.argv[2], "w"), indent=1)
+if len(sys.argv) > 3:                                    # per coin, for the page; other data: calibrate.py <folder> - <out> <model.json>
+    if len(sys.argv) > 4:
+        m = json.load(open(sys.argv[4]))
+        s = pd.Series(np.sqrt(np.exp(X(test) @ np.array(m["weights"]))), index=test.index)
+        inside = (test.range >= m["range"][0] * s) & (test.range <= m["range"][2] * s)
+        hit = {k: test[k] >= m[k] * s for k in ("long", "short")}
+    json.dump({c: {"in_band_pct": round(100 * float(inside[test.coin == c].mean()), 1),
+                   "long_pct": round(100 * float(hit["long"][test.coin == c].mean()), 1),
+                   "short_pct": round(100 * float(hit["short"][test.coin == c].mean()), 1),
+                   "days": int((test.coin == c).sum())} for c in PAGE if (test.coin == c).any()}, open(sys.argv[3], "w"))

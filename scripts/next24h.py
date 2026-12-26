@@ -94,9 +94,9 @@ def update_log(log, now, start, current, data):
     return log
 
 
-def record(log):
-    """Totals of the live record: every finished coin-window counts once."""
-    done = [f for e in log for f in e["coins"].values() if "range" in f]
+def record(log, coin=None):
+    """Totals of the live record, for one coin or for all: every finished coin-window counts once."""
+    done = [f for e in log for c, f in e["coins"].items() if "range" in f and coin in (None, c)]
     return {"since": log[0]["made"][:10] if log else None, "scored": len(done),
             "in_band": sum(f["lo"] <= f["range"] <= f["hi"] for f in done),
             "long_reached": sum(f["down"] >= f["long"] for f in done),
@@ -141,6 +141,8 @@ def build(data, now, log):
         coins.append({"coin": c, "price": k[end - HOUR][3], **current[c]})
     log = update_log(log, now, start, current, data)
     for x in coins:
+        x["history"] = MODEL["by_coin"].get(x["coin"])
+        x["record"] = record(log, x["coin"])
         x["past"] = history(x["coin"], data[x["coin"]], start, log)
     page = {"updated_utc": utc(now), "start_utc": utc(start), "end_utc": utc(start + DAY), "source": "OKX public API",
             "check": MODEL["checked"], "record": record(log), "coins": coins, "errors": errors}

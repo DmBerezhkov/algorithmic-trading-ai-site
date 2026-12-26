@@ -69,42 +69,51 @@ dl.ex{display:grid;gap:10px;margin:0}dl.ex dt{font-weight:600}dl.ex dd{margin:0;
 
 <section class="n24" id="next24h" aria-labelledby="n24h" hidden>
 <h2 id="n24h">How far prices may move in the next 24 hours</h2>
-<p>The size of the move, not its direction. <span id="n24when"></span>.</p>
+<p>The size of the move, not its direction. <span id="n24when"></span></p>
 <p class="warn" id="n24late" hidden></p>
 <div class="n24-coins" id="n24coins" role="group" aria-label="Choose a coin"></div>
-<div class="n24-two">
-<div>
-<p class="n24-say" id="n24say" aria-live="polite"></p>
-<p>On about 8 days of 10 the move lands in this range.</p>
-<dl class="n24-far">
-<dt>Down, against a long</dt><dd><b id="n24down"></b></dd><dd class="mut" id="n24downp"></dd>
-<dt>Up, against a short</dt><dd><b id="n24up"></b></dd><dd class="mut" id="n24upp"></dd>
-</dl>
-<p class="mut">The price gets this far from where the 24 hours began on about 1 day in 10. A closer stop is hit more often.</p>
-<p><a class="cta" id="n24size" href="../tools/">Open the calculator</a></p>
+<div class="n24-cards" aria-live="polite">
+<section><h3>Likely range</h3><b id="n24range"></b><p>From the lowest to the highest price. Most typical: <span id="n24mid"></span>.</p>
+<details><summary>What this means</summary><p>The aim is to have 8 days of 10 inside this range. The rest are calmer or wilder. How often it worked for this coin is shown below.</p></details></section>
+<section><h3>Lower edge</h3><b id="n24down"></b><p><span id="n24downp"></span>. The price falls this far on about 1 day in 10.</p>
+<details><summary>What this means</summary><p>Counted down from the price at the start of the 24 hours. <span id="n24downh"></span> It is not a recommended stop, and a stop here does not guarantee protection from a larger loss.</p></details></section>
+<section><h3>Upper edge</h3><b id="n24up"></b><p><span id="n24upp"></span>. The price rises this far on about 1 day in 10.</p>
+<details><summary>What this means</summary><p>Counted up from the price at the start of the 24 hours. <span id="n24uph"></span> It matters for a short position. It is not a recommended stop, and a stop here does not guarantee protection from a larger loss.</p></details></section>
 </div>
+<div class="n24-two">
+<form id="n24form">
+<h3>Size a position with the edge</h3>
+<div class="n24-side" role="radiogroup" aria-label="Position">
+<label><input type="radio" name="n24side" value="long" checked><span>Long</span></label>
+<label><input type="radio" name="n24side" value="short"><span>Short</span></label>
+</div>
+<label class="n24-entry" for="n24entry">Your entry price, USDT</label>
+<input id="n24entry" inputmode="decimal" autocomplete="off">
+<p id="n24edge" role="status"></p>
+<p><a class="cta" id="n24go" href="../tools/">Open the calculator</a></p>
+<p class="mut">The edge of the day is an example distance, not a recommended stop. A fast market can jump past any stop, and the loss can then be larger than planned.</p>
+</form>
 <figure>
 <figcaption id="n24cap"></figcaption>
-<p class="mut" id="n24src"></p>
+<div class="n24-score" id="n24score"></div>
 <div class="n24-key" aria-hidden="true">
-<span><svg width="10" height="18"><rect width="10" height="18" rx="4" fill="var(--sky)"/></svg>Forecast</span>
-<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="var(--blue)"/></svg>Moved as forecast</span>
-<span><svg width="14" height="14"><path d="M7 .5l6.5 6.5l-6.5 6.5l-6.5-6.5z" fill="var(--s2)"/></svg>More or less than forecast</span>
+<span><svg width="12" height="20"><rect width="12" height="20" rx="4" fill="var(--sky)"/><circle cx="6" cy="10" r="3.5" fill="var(--blue)"/></svg>Published in advance</span>
+<span><svg width="12" height="20"><rect width="12" height="20" rx="4" fill="var(--rule)"/><circle cx="6" cy="10" r="3" fill="var(--paper)" stroke="var(--sub)" stroke-width="1.8"/></svg>Recalculated afterwards</span>
+<span><svg width="14" height="14"><path d="M7 .5l6.5 6.5l-6.5 6.5l-6.5-6.5z" fill="var(--s2)"/></svg>Outside the forecast</span>
 </div>
 <div class="n24-plot" id="n24plot"><div class="n24-tip" id="n24tip"></div></div>
 <details><summary>Show these days as a table</summary>
 <div class="tw n24-days"><table><thead><tr><th>From</th><th class="num">Forecast</th><th class="num">Moved</th><th>Result</th><th>Forecast was</th></tr></thead><tbody id="n24days"></tbody></table></div></details>
 </figure>
 </div>
+<details class="n24-more" id="n24compare"><summary>Compare all 12 coins</summary>
 <div class="data"><div class="tw"><table><thead><tr>
-<th>Coin</th><th class="num">Price</th><th class="num">Typical move</th><th class="num">8 days of 10</th><th class="num">Down, 1 day in 10</th><th class="num">Up, 1 day in 10</th><th class="num">Last 24-hour result</th>
-</tr></thead><tbody id="n24all"></tbody></table></div></div>
-<div class="n24-proof">
-<div><b id="n24check"></b><p id="n24checkt"></p></div>
-<div><b id="n24live"></b><p><span id="n24livet"></span> <a href="data/next24h_log.json">All saved forecasts</a>.</p></div>
-</div>
-<details><summary>How the forecast is made</summary>
-<p>It compares how much the price moved over the last day, 5 days and 22 days, hour by hour, and weighs the three with one formula for all coins. The settings were fixed on 2021 to 2023 and are not adjusted afterwards. In the 2024 to 2026 check the 1-in-10 distances were reached on 11.0 % of days for longs and 8.5 % for shorts. News can move a price much further than any forecast. <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/blob/main/research/protocol-2026-12-next-24h.md">Rules and limits of the check</a>.</p></details>
+<th>Coin</th><th class="num">Price</th><th class="num">Likely range</th><th class="num">Lower edge</th><th class="num">Upper edge</th><th class="num">Inside, 2024 to 2026</th><th class="num">Inside, last 30 days</th>
+</tr></thead><tbody id="n24all"></tbody></table></div></div></details>
+<details class="n24-more"><summary>How the forecast is made and checked</summary>
+<p>It compares how much the price moved over the last day, 5 days and 22 days, hour by hour, and weighs the three with one formula for all coins. The settings were fixed on 2021 to 2023 and are not adjusted afterwards.</p>
+<p><span id="n24checkt"></span> Coins tend to move together, so these are far fewer independent tests than the number suggests. The open record of new forecasts is what counts.</p>
+<p><span id="n24livet"></span> One forecast a day per coin is saved before its 24 hours begin and is never changed. Misses stay in. <a href="data/next24h_log.json">All saved forecasts</a>, <a href="https://github.com/DmBerezhkov/algorithmic-trading-ai-site/blob/main/research/results-2026-12-next-24h.md">rules, results and weak points of the check</a>.</p></details>
 </section>
 
 <h2 class="n24-next">Ranges, costs and funding now</h2>

@@ -22,4 +22,6 @@ calmest and 5.8 % of the wildest windows.
 
 - The percentages are an average over coins. Per coin the band held in 75 % (BTC) to 82.5 % (NEAR) of windows.
 - BNB and SUI were not in the data. A check after the fact on Binance candles for 2024 to 2026 gave 77.6 % and 82.3 %.
-- Coins move together, so a stormy or unusually quiet week can push many coins out of the band at once.
+- 68,229 windows are not 68,229 independent tests: coins move together, and neighbouring windows can overlap by some hours.
+  The open record of new forecasts has to confirm the result.
+- For the same reason a stormy or unusually quiet week can push many coins out of the band at once.

@@ -56,6 +56,7 @@ class Next24h(unittest.TestCase):
             for key, v in f.items():
                 self.assertEqual(log[0]["coins"][c][key], v)
             self.assertIn("range", log[0]["coins"][c])
+        self.assertEqual(sum(x["record"]["scored"] for x in page["coins"]), page["record"]["scored"])
         live = [p for p in page["coins"][0]["past"] if p["live"]]
         self.assertEqual(len(live), 1)
         self.assertEqual(live[0]["range"], log[0]["coins"][page["coins"][0]["coin"]]["range"])

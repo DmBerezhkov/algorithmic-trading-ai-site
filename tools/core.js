@@ -502,7 +502,7 @@
     if (!PRICE_RE.test(rawEntry) || !PRICE_RE.test(rawStop)) return null;
     var entry = Number(rawEntry), stop = Number(rawStop);
     if (!(isFinite(entry) && isFinite(stop) && entry > 0 && stop > 0) || entry === stop) return null;
-    var out = { coin: "", entry: entry, stop: stop, fee: null, slip: null };
+    var out = { coin: "", entry: entry, stop: stop, fee: null, slip: null, edge: q.get("from") === "edge" };
     var coin = q.get("coin");
     if (coin !== null && coin !== "") {
       if (!COIN_RE.test(coin)) return null;
