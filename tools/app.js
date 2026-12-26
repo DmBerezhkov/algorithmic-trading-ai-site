@@ -117,6 +117,7 @@
   } catch (e) { /* ignore */ }
 
   // Example handed over from the Market page: ?coin=BTC&entry=47345&stop=46517&fee=0.05&slip=0.03
+  // from=edge: the stop is the lower or upper edge of the "next 24 hours" forecast, not 2x hourly ATR.
   // Fills the prices and costs and says plainly that it is an example, not a signal.
   // Any bad value (see C.parsePrefill) rejects the whole hand-over: no field is filled.
   (function () {
@@ -129,12 +130,13 @@
     var note = $("#prefillNote");
     note.dataset.coin = x.coin; note.dataset.price = String(x.entry);
     note.dataset.dist = (Math.abs(x.entry - x.stop) / x.entry * 100).toFixed(2);
+    note.dataset.key = !x.edge ? "ex.market" : x.stop < x.entry ? "ex.edge" : "ex.edgeUp";
     note.hidden = false;
   })();
   function renderPrefillNote() {
     var note = $("#prefillNote");
     if (note.hidden) return;
-    note.textContent = t("ex.market", { coin: note.dataset.coin, price: note.dataset.price, dist: note.dataset.dist });
+    note.textContent = t(note.dataset.key, { coin: note.dataset.coin, price: note.dataset.price, dist: note.dataset.dist });
   }
 
   function riskInput() {

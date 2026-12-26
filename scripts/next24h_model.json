@@ -1,0 +1,111 @@
+{
+ "weights": [
+  -0.529009,
+  0.336632,
+  0.321925,
+  0.258963
+ ],
+ "range": [
+  0.9338,
+  1.58209,
+  2.94673
+ ],
+ "long": 1.84964,
+ "short": 1.98579,
+ "fitted_on": "2021-2023, 63 OKX perpetual swaps",
+ "checked": {
+  "from": "2024-01-01",
+  "to": "2026-12-19",
+  "windows": 68229,
+  "coins": 63,
+  "in_band_pct": 80.6,
+  "long_pct": 11.0,
+  "short_pct": 8.5
+ },
+ "by_coin": {
+  "BTC": {
+   "in_band_pct": 75.1,
+   "long_pct": 12.2,
+   "short_pct": 8.9,
+   "days": 1083,
+   "source": "OKX"
+  },
+  "ETH": {
+   "in_band_pct": 76.7,
+   "long_pct": 13.1,
+   "short_pct": 9.1,
+   "days": 1083,
+   "source": "OKX"
+  },
+  "SOL": {
+   "in_band_pct": 80.5,
+   "long_pct": 11.0,
+   "short_pct": 8.0,
+   "days": 1083,
+   "source": "OKX"
+  },
+  "XRP": {
+   "in_band_pct": 76.0,
+   "long_pct": 11.9,
+   "short_pct": 9.5,
+   "days": 1083,
+   "source": "OKX"
+  },
+  "BNB": {
+   "in_band_pct": 77.6,
+   "long_pct": 11.6,
+   "short_pct": 7.4,
+   "days": 1089,
+   "source": "Binance"
+  },
+  "DOGE": {
+   "in_band_pct": 77.0,
+   "long_pct": 11.9,
+   "short_pct": 10.4,
+   "days": 1083,
+   "source": "OKX"
+  },
+  "ADA": {
+   "in_band_pct": 78.9,
+   "long_pct": 10.8,
+   "short_pct": 9.2,
+   "days": 1083,
+   "source": "OKX"
+  },
+  "LTC": {
+   "in_band_pct": 78.8,
+   "long_pct": 11.8,
+   "short_pct": 8.0,
+   "days": 1083,
+   "source": "OKX"
+  },
+  "LINK": {
+   "in_band_pct": 80.2,
+   "long_pct": 10.7,
+   "short_pct": 8.9,
+   "days": 1083,
+   "source": "OKX"
+  },
+  "AVAX": {
+   "in_band_pct": 80.4,
+   "long_pct": 11.6,
+   "short_pct": 8.8,
+   "days": 1083,
+   "source": "OKX"
+  },
+  "SUI": {
+   "in_band_pct": 82.3,
+   "long_pct": 11.3,
+   "short_pct": 9.2,
+   "days": 1089,
+   "source": "Binance"
+  },
+  "NEAR": {
+   "in_band_pct": 82.5,
+   "long_pct": 8.7,
+   "short_pct": 9.9,
+   "days": 1083,
+   "source": "OKX"
+  }
+ }
+}
