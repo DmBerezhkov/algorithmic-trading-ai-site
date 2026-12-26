@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="app.title">Free crypto risk calculator and trade journal</title>
-  <meta name="description" content="Free position-size calculator with fees and slippage, a private trade journal stored only in your browser, and statistics that refuse to call noise an edge. No signals, no exchange keys.">
+  <title data-i18n="app.title">Crypto position size calculator with fees and slippage</title>
+  <meta name="description" content="Free crypto position size calculator for long and short. Fees and slippage are inside your risk limit, with break-even win rate, leverage and a worked example. No sign-up.">
   <link rel="canonical" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/tools/">
   <link rel="icon" href="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Algorithmic Trading AI">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Free crypto risk calculator and trade journal">
-  <meta property="og:description" content="Position sizing with fees and slippage, a private trade journal and honest statistics. No signals, no keys.">
+  <meta property="og:title" content="Crypto position size calculator with fees and slippage">
+  <meta property="og:description" content="How much to buy or sell so that a hit stop costs what you chose to risk, with fees and slippage counted. Long and short, free, no sign-up.">
   <meta property="og:url" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/tools/">
   <meta property="og:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/cards/tools.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Position size calculator with fees counted, a private trade journal and honest statistics">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free crypto risk calculator and trade journal">
+  <meta name="twitter:title" content="Crypto position size calculator with fees and slippage">
   <meta name="twitter:image" content="https://dmberezhkov.github.io/algorithmic-trading-ai-site/assets/cards/tools.png">
   <meta name="twitter:image:alt" content="Position size calculator with fees counted, a private trade journal and honest statistics">
   <meta name="theme-color" content="#1a2433" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crypto position size calculator", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/tools/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "es", "pt-BR", "tr", "vi", "id", "ar"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free crypto position size calculator for long and short. Fees and slippage are inside your risk limit, with break-even win rate, leverage and a worked example. No sign-up.", "publisher": {"@type": "Organization", "name": "Algorithmic Trading AI", "url": "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"}}</script>
   <link rel="stylesheet" href="styles.css">
   <script defer src="../assets/count.js"></script>
 </head>
@@ -42,137 +43,189 @@
         <a href="../research/" data-i18n="nav.research">Research</a>
         <a href="../#support" data-i18n="nav.support">Support</a>
       </nav>
-      <label class="lang"><span class="sr" data-i18n="lang.label"></span> <select id="langSelect"></select></label>
+      <label class="lang"><span class="sr" data-i18n="lang.label">Language</span> <select id="langSelect"></select></label>
     </div>
   </header>
   <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="risk" role="tab" data-i18n="tab.risk"></button>
-    <button class="tab" data-tab="journal" role="tab" data-i18n="tab.journal"></button>
-    <button class="tab" data-tab="stats" role="tab" data-i18n="tab.stats"></button>
+    <button class="tab active" data-tab="risk" role="tab" data-i18n="tab.risk">Risk calculator</button>
+    <button class="tab" data-tab="journal" role="tab" data-i18n="tab.journal">Trade journal</button>
+    <button class="tab" data-tab="stats" role="tab" data-i18n="tab.stats">Statistics</button>
   </nav>
 
   <div id="demoBanner" class="banner demo" hidden>
-    <span data-i18n="demo.banner"></span>
-    <button id="clearDemo" class="link" data-i18n="demo.clear"></button>
+    <span data-i18n="demo.banner">DEMO DATA: the journal contains sample trades, not real results.</span>
+    <button id="clearDemo" class="link" data-i18n="demo.clear">Remove demo trades</button>
   </div>
 
   <main>
     <!-- ======================= RISK ======================= -->
     <section id="tab-risk" class="panel active">
-      <h1 data-i18n="risk.title"></h1>
-      <p class="muted" data-i18n="risk.intro"></p>
+      <h1 data-i18n="risk.title">Crypto position size calculator</h1>
+      <p class="muted" data-i18n="risk.intro">How much to buy or sell so that a hit stop costs what you chose to risk, with fees and slippage counted. For long and short. Nothing you enter leaves this page.</p>
       <div class="grid2">
         <p id="prefillNote" class="example-note" hidden></p>
         <form id="riskForm" class="card" autocomplete="off">
-          <label><span data-i18n="risk.balance"></span> <input name="balance" inputmode="decimal" value="1000"></label>
-          <label><span data-i18n="risk.riskPct"></span> <input name="riskPct" inputmode="decimal" value="1"></label>
-          <label class="check"><input type="checkbox" name="costsInRisk" checked> <span data-i18n="risk.costsIn"></span></label>
-          <label><span data-i18n="risk.entry"></span> <input name="entry" inputmode="decimal" data-i18n-ph="risk.entryPh"></label>
-          <label><span data-i18n="risk.stop"></span> <input name="stop" inputmode="decimal" data-i18n-ph="risk.stopPh"></label>
-          <label><span data-i18n="risk.take"></span> <input name="take" inputmode="decimal"></label>
+          <label><span data-i18n="risk.balance">Account balance, USDT</span> <input name="balance" inputmode="decimal" value="1000"></label>
+          <label><span data-i18n="risk.riskPct">Risk per trade, %</span> <input name="riskPct" inputmode="decimal" value="1"></label>
+          <label class="check"><input type="checkbox" name="costsInRisk" checked> <span data-i18n="risk.costsIn">Include fees and slippage in the risk limit</span></label>
+          <label><span data-i18n="risk.entry">Entry price</span> <input name="entry" inputmode="decimal" data-i18n-ph="risk.entryPh" placeholder="e.g. 50000"></label>
+          <label><span data-i18n="risk.stop">Stop Loss</span> <input name="stop" inputmode="decimal" data-i18n-ph="risk.stopPh" placeholder="below entry for a long"></label>
+          <label><span data-i18n="risk.take">Take Profit (optional)</span> <input name="take" inputmode="decimal"></label>
           <div class="row2">
-            <label><span data-i18n="risk.fee"></span> <input name="feePct" inputmode="decimal" value="0.05"></label>
-            <label><span data-i18n="risk.slip"></span> <input name="slippagePct" inputmode="decimal" value="0.03"></label>
+            <label><span data-i18n="risk.fee">Fee per side, %</span> <input name="feePct" inputmode="decimal" value="0.05"></label>
+            <label><span data-i18n="risk.slip">Slippage per side, %</span> <input name="slippagePct" inputmode="decimal" value="0.03"></label>
           </div>
-          <button type="button" id="riskToJournal" class="secondary" data-i18n="risk.toJournal"></button>
-          <p id="copyHint" class="copy-hint" role="status" data-i18n="risk.enter" hidden></p>
+          <button type="button" id="riskToJournal" class="secondary" data-i18n="risk.toJournal">Copy to the journal as a draft</button>
+          <p id="copyHint" class="copy-hint" role="status" data-i18n="risk.enter" hidden>Enter the entry price and the Stop Loss.</p>
         </form>
         <div class="card ticket" id="riskResult" aria-live="polite"></div>
       </div>
       <!-- Phones: the result card sits below the form, so a slim bar keeps the
            position size in view while typing. Tapping it scrolls to the full result. -->
       <a href="#riskResult" id="riskPeek" class="peek" hidden></a>
+      <!-- Plain HTML on purpose: search engines and readers without scripts get it too. English only, hidden for other languages. -->
+      <article id="about" class="about">
+        <h2>How the position size is calculated</h2>
+        <p>A loss is usually planned from the price move alone. But a hit stop also costs a fee and some slippage, once at the entry and once at the exit. This calculator puts all of it inside your risk limit.</p>
+        <pre>risk = balance × risk %
+cost rate = fee % + slippage %, per side
+size = risk ÷ ( |entry − stop| + cost rate × (entry + stop) )</pre>
+        <p>If you untick “Include fees and slippage in the risk limit”, the size is simply risk ÷ |entry − stop|, and the costs come on top of your planned loss.</p>
+
+        <h2>Example: 5,000 USDT account, 1 % risk</h2>
+        <p>The plan is to lose no more than 50 USDT if the stop is hit. Fee 0.05 % and slippage 0.03 % per side.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th></th><th>Long</th><th>Short</th><th>Long, tight stop</th></tr></thead>
+          <tbody>
+            <tr><th>Entry</th><td>50,000</td><td>50,000</td><td>50,000</td></tr>
+            <tr><th>Stop</th><td>48,500</td><td>51,500</td><td>49,750</td></tr>
+            <tr><th>Stop distance</th><td>3 %</td><td>3 %</td><td>0.5 %</td></tr>
+            <tr><th>Size, BTC</th><td>0.0317</td><td>0.0316</td><td>0.1516</td></tr>
+            <tr><th>Value, USDT</th><td>1,583</td><td>1,581</td><td>7,580</td></tr>
+            <tr><th>Costs at the stop, USDT</th><td>2.50</td><td>2.57</td><td>12.10</td></tr>
+            <tr><th>Full loss, USDT</th><td>50</td><td>50</td><td>50</td></tr>
+            <tr><th>Full loss if costs were ignored, USDT</th><td>52.63</td><td>52.71</td><td>65.96</td></tr>
+          </tbody>
+        </table></div>
+        <p>With a stop 3 % away, ignoring costs adds about 5 % to the loss. With a stop 0.5 % away it adds 32 %. The tighter the stop, the more the costs matter.</p>
+
+        <h2>What you get besides the size</h2>
+        <ul>
+          <li><b>Leverage needed.</b> It is a result, not an input. Your risk is set by the size and the stop.</li>
+          <li><b>Risk to reward after costs.</b> Add a take profit: the long above with a target of 54,500 is 3 to 1 on the chart and 2.8 to 1 after costs.</li>
+          <li><b>Break-even win rate.</b> The same trade has to win 26.3 % of the time to end at zero, costs included.</li>
+          <li><b>A draft for the journal.</b> One button copies the plan to a trade journal that stays in your browser.</li>
+        </ul>
+
+        <h2>What it does not count</h2>
+        <ul>
+          <li><b>Funding</b> on perpetual contracts while the position is open.</li>
+          <li><b>Gaps.</b> A fast market can fill the stop much worse than the slippage you entered. No calculator can promise the loss will stop there.</li>
+          <li><b>Liquidation price and contract sizes.</b> Check both on your exchange, and round the size down.</li>
+        </ul>
+
+        <h2>Common questions</h2>
+        <h3>What fee should I enter?</h3>
+        <p>The one your exchange charges you for the order type you use. A stop usually fills as a market order, so the taker fee is the safe choice. 0.05 % is only a starting value.</p>
+        <h3>How do I size a short position?</h3>
+        <p>Enter a stop above the entry. The calculator sees the short by itself and counts it the same way.</p>
+        <h3>How far away should the stop be?</h3>
+        <p>That is your decision, not the calculator’s. The <a href="../market/">Market page</a> shows how far 12 coins may move in the next 24 hours and how often that forecast has been right.</p>
+        <h3>Is it free?</h3>
+        <p>Yes. No sign-up, no ads, no exchange keys. The numbers stay in your browser.</p>
+        <p>Read more: <a href="../guides/position-size/">how to size a position step by step</a>, <a href="../guides/break-even-win-rate/">what fees do to your break-even win rate</a>, <a href="../guides/losing-streaks/">how long losing streaks get</a>.</p>
+      </article>
     </section>
 
     <!-- ======================= JOURNAL ======================= -->
     <section id="tab-journal" class="panel">
-      <h1 data-i18n="journal.title"></h1>
-      <p class="muted" data-i18n="journal.intro"></p>
+      <h2 class="h1" data-i18n="journal.title">Trade journal</h2>
+      <p class="muted" data-i18n="journal.intro">Manual entry or file import only. No API keys needed. The journal is stored in this browser.</p>
 
       <form id="tradeForm" class="card trade-form" autocomplete="off">
         <input type="hidden" name="id">
-        <label><span data-i18n="f.date"></span> <input name="date" type="date" required></label>
-        <label><span data-i18n="f.symbol"></span> <input name="symbol" placeholder="BTC-USDT" required></label>
-        <label><span data-i18n="f.side"></span>
-          <select name="side"><option value="long" data-i18n="side.long"></option><option value="short" data-i18n="side.short"></option></select>
+        <label><span data-i18n="f.date">Close date</span> <input name="date" type="date" required></label>
+        <label><span data-i18n="f.symbol">Instrument</span> <input name="symbol" placeholder="BTC-USDT" required></label>
+        <label><span data-i18n="f.side">Direction</span>
+          <select name="side"><option value="long" data-i18n="side.long">Long</option><option value="short" data-i18n="side.short">Short</option></select>
         </label>
-        <label><span data-i18n="f.entry"></span> <input name="entry" inputmode="decimal" required></label>
-        <label><span data-i18n="f.stop"></span> <input name="stop" inputmode="decimal" data-i18n-ph="f.stopPh"></label>
-        <label><span data-i18n="f.exit"></span> <input name="exit" inputmode="decimal" required></label>
-        <label><span data-i18n="f.size"></span> <input name="size" inputmode="decimal" required></label>
-        <label><span data-i18n="f.fees"></span> <input name="fees" inputmode="decimal" data-i18n-ph="f.feesPh"></label>
-        <label><span data-i18n="f.setup"></span> <input name="setup" data-i18n-ph="f.setupPh"></label>
-        <label class="wide"><span data-i18n="f.note"></span> <input name="note"></label>
+        <label><span data-i18n="f.entry">Entry</span> <input name="entry" inputmode="decimal" required></label>
+        <label><span data-i18n="f.stop">Stop Loss</span> <input name="stop" inputmode="decimal" data-i18n-ph="f.stopPh" placeholder="to calculate R"></label>
+        <label><span data-i18n="f.exit">Exit</span> <input name="exit" inputmode="decimal" required></label>
+        <label><span data-i18n="f.size">Size, coins</span> <input name="size" inputmode="decimal" required></label>
+        <label><span data-i18n="f.fees">Fees, USDT</span> <input name="fees" inputmode="decimal" data-i18n-ph="f.feesPh" placeholder="blank = estimate"></label>
+        <label><span data-i18n="f.setup">Setup</span> <input name="setup" data-i18n-ph="f.setupPh" placeholder="breakout, pullback…"></label>
+        <label class="wide"><span data-i18n="f.note">Note</span> <input name="note"></label>
         <div class="actions wide">
-          <button type="submit" id="saveTrade" data-i18n="btn.add"></button>
-          <button type="button" id="cancelEdit" class="secondary" hidden data-i18n="btn.cancel"></button>
+          <button type="submit" id="saveTrade" data-i18n="btn.add">Add trade</button>
+          <button type="button" id="cancelEdit" class="secondary" hidden data-i18n="btn.cancel">Cancel editing</button>
           <span id="tradeErrors" class="error"></span>
         </div>
       </form>
 
       <div class="toolbar">
-        <label class="file"><span data-i18n="tb.import"></span> <input type="file" id="importFile" accept=".csv,text/csv,text/plain"></label>
-        <button id="exportCsv" class="secondary" data-i18n="tb.export"></button>
-        <a href="samples/journal_template.csv" download class="secondary btnlink" data-i18n="tb.template"></a>
-        <button id="loadDemo" class="secondary" data-i18n="tb.demo"></button>
-        <button id="clearAll" class="danger" data-i18n="tb.clear"></button>
+        <label class="file"><span data-i18n="tb.import">Import CSV</span> <input type="file" id="importFile" accept=".csv,text/csv,text/plain"></label>
+        <button id="exportCsv" class="secondary" data-i18n="tb.export">Export CSV</button>
+        <a href="samples/journal_template.csv" download class="secondary btnlink" data-i18n="tb.template">CSV template</a>
+        <button id="loadDemo" class="secondary" data-i18n="tb.demo">Show demo trades</button>
+        <button id="clearAll" class="danger" data-i18n="tb.clear">Clear journal</button>
       </div>
       <div id="importReport" class="card" hidden></div>
 
       <div class="tablewrap">
         <table id="tradesTable">
           <thead><tr>
-            <th data-i18n="th.date"></th><th data-i18n="th.symbol"></th><th data-i18n="th.side"></th>
-            <th data-i18n="th.entry"></th><th data-i18n="th.stop"></th><th data-i18n="th.exit"></th>
-            <th data-i18n="th.size"></th><th data-i18n="th.fees"></th><th data-i18n="th.pnl"></th>
-            <th data-i18n="th.r"></th><th data-i18n="th.setup"></th><th></th>
+            <th data-i18n="th.date">Date</th><th data-i18n="th.symbol">Instrument</th><th data-i18n="th.side">Side</th>
+            <th data-i18n="th.entry">Entry</th><th data-i18n="th.stop">Stop</th><th data-i18n="th.exit">Exit</th>
+            <th data-i18n="th.size">Size</th><th data-i18n="th.fees">Fees</th><th data-i18n="th.pnl">Result, USDT</th>
+            <th data-i18n="th.r">R</th><th data-i18n="th.setup">Setup</th><th></th>
           </tr></thead>
           <tbody></tbody>
         </table>
       </div>
       <div id="emptyJournal" class="empty">
-        <h2 data-i18n="journal.empty"></h2>
-        <p data-i18n="empty.journal"></p>
+        <h2 data-i18n="journal.empty">No trades yet</h2>
+        <p data-i18n="empty.journal">Add a trade with the form above or import a CSV file. To see how the statistics work first, open the demo trades. They are marked and can be removed in one click.</p>
         <div class="actions">
-          <button type="button" class="js-demo" data-i18n="tb.demo"></button>
-          <button type="button" class="secondary js-import" data-i18n="tb.import"></button>
+          <button type="button" class="js-demo" data-i18n="tb.demo">Show demo trades</button>
+          <button type="button" class="secondary js-import" data-i18n="tb.import">Import CSV</button>
         </div>
       </div>
     </section>
 
     <!-- ======================= STATS ======================= -->
     <section id="tab-stats" class="panel">
-      <h1 data-i18n="stats.title"></h1>
-      <p class="muted" data-i18n="stats.intro"></p>
-      <div id="statsDemoNote" class="banner demo" hidden data-i18n="stats.demoNote"></div>
+      <h2 class="h1" data-i18n="stats.title">Statistics</h2>
+      <p class="muted" data-i18n="stats.intro">All figures are after costs. A missing fee is estimated from the calculator settings and marked. An edge is reported only with 30+ trades and only if the 95% interval of average R is above zero.</p>
+      <div id="statsDemoNote" class="banner demo" hidden data-i18n="stats.demoNote">These statistics include demo trades.</div>
       <div id="statsFeesNote" class="banner est" hidden></div>
       <div id="statsEmpty" class="empty" hidden>
-        <h2 data-i18n="journal.empty"></h2>
-        <p data-i18n="empty.stats"></p>
+        <h2 data-i18n="journal.empty">No trades yet</h2>
+        <p data-i18n="empty.stats">Statistics appear after your first trade. Add trades in the journal, or open the demo trades to see an example.</p>
         <div class="actions">
-          <button type="button" class="js-demo" data-i18n="tb.demo"></button>
-          <button type="button" class="secondary js-tojournal" data-i18n="empty.toJournal"></button>
+          <button type="button" class="js-demo" data-i18n="tb.demo">Show demo trades</button>
+          <button type="button" class="secondary js-tojournal" data-i18n="empty.toJournal">Open the journal</button>
         </div>
       </div>
       <div id="statsBody">
       <div id="verdict" class="card verdict"></div>
       <div id="kpis" class="kpis"></div>
-      <div class="card"><h2 data-i18n="stats.equity"></h2><div id="equity"></div></div>
+      <div class="card"><h2 data-i18n="stats.equity">Equity curve</h2><div id="equity"></div></div>
       <div class="grid2">
-        <div class="card"><h2 data-i18n="stats.byYear"></h2><div id="byYear"></div></div>
-        <div class="card"><h2 data-i18n="stats.byMonth"></h2><div id="byMonth"></div></div>
-        <div class="card"><h2 data-i18n="stats.bySetup"></h2><div id="bySetup"></div></div>
-        <div class="card"><h2 data-i18n="stats.bySymbol"></h2><div id="bySymbol"></div></div>
+        <div class="card"><h2 data-i18n="stats.byYear">By year</h2><div id="byYear"></div></div>
+        <div class="card"><h2 data-i18n="stats.byMonth">By month</h2><div id="byMonth"></div></div>
+        <div class="card"><h2 data-i18n="stats.bySetup">By setup</h2><div id="bySetup"></div></div>
+        <div class="card"><h2 data-i18n="stats.bySymbol">By instrument</h2><div id="bySymbol"></div></div>
       </div>
       </div>
     </section>
     <!-- Donations: one quiet card at the end of every tab. No pop-ups. -->
     <aside class="support-card">
       <div>
-        <h2 data-i18n="support.title"></h2>
-        <p data-i18n="support.text"></p>
+        <h2 data-i18n="support.title">Free tools, kept free by donations</h2>
+        <p data-i18n="support.text">No ads, no sign-up, no tracking. If this tool saved you time or a costly mistake, you can support its development.</p>
       </div>
-      <a class="support-btn" href="../#support"><span aria-hidden="true">♥</span> <span data-i18n="support.btn"></span></a>
+      <a class="support-btn" href="../#support"><span aria-hidden="true">♥</span> <span data-i18n="support.btn">Support the project</span></a>
     </aside>
   </main>
 
@@ -182,7 +235,7 @@
       <a href="../research/" data-i18n="nav.research">Research</a>
       <a href="../#support" data-i18n="nav.support">Support</a>
     </nav>
-    <p data-i18n="footer"></p>
+    <p data-i18n="footer">Not investment advice. Past results do not guarantee future results.</p>
   </footer>
 
   <script src="i18n.js"></script>

@@ -40,7 +40,7 @@ body { margin: 0; font: 15px/1.5 var(--font); background: var(--bg); color: var(
 .tab.active { color: var(--text); background: var(--raise); border-color: var(--line); }
 .tab:focus-visible, a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 main { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
-h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.015em; }
+h1, .h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.015em; }
 h2 { font-size: 15px; margin: 0 0 10px; }
 .panel { display: none; }
 .panel.active { display: block; }
@@ -159,3 +159,17 @@ footer p { margin: 10px 0 0; }
 .copy-hint { margin: 10px 0 0; color: var(--warn); font-size: 14px; }
 label.check { flex-direction: row; align-items: center; gap: 10px; color: var(--text); font-size: 14px; margin-top: -4px; }
 label.check input { width: 20px; height: 20px; min-height: 0; flex: none; accent-color: var(--accent); }
+
+/* Text below the calculator: formula, example, limits, questions */
+.about { max-width: 720px; margin: 40px 0 8px; font-size: 16px; line-height: 1.6; }
+.about h2 { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; margin: 34px 0 10px; }
+.about h3 { font-size: 16px; margin: 18px 0 4px; }
+.about p { margin: 0 0 12px; }
+.about ul { margin: 0 0 12px; padding-inline-start: 20px; }
+.about li { margin: 6px 0; }
+.about a { color: var(--accent); }
+.about pre { margin: 0 0 12px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font: 14px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+.about .tablewrap { margin: 0 0 16px; }
+.about table { font-size: 15px; }
+.about th { white-space: normal; font-size: 14px; }
+@media (max-width: 480px) { .about th, .about td { padding: 9px 6px; } .about table { font-size: 14px; } .about pre { font-size: 12.5px; padding: 12px; } }

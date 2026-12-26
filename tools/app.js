@@ -40,6 +40,7 @@
     $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
     $all("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.dataset.i18nPh); });
     $all("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    $("#about").hidden = lang !== "en";          // the text below the calculator exists in English only
     $("#saveTrade").textContent = tradeForm.elements.id.value ? t("btn.save") : t("btn.add");
     if (typeof renderPrefillNote === "function") renderPrefillNote();
   }
@@ -130,7 +131,7 @@
     var note = $("#prefillNote");
     note.dataset.coin = x.coin; note.dataset.price = String(x.entry);
     note.dataset.dist = (Math.abs(x.entry - x.stop) / x.entry * 100).toFixed(2);
-    note.dataset.key = !x.edge ? "ex.market" : x.stop < x.entry ? "ex.edge" : "ex.edgeUp";
+    note.dataset.key = (x.edge ? "ex.edge" : "ex.market") + (x.stop < x.entry ? "" : "Up");
     note.hidden = false;
   })();
   function renderPrefillNote() {
@@ -160,7 +161,7 @@
     var rows = [
       [t("res.side"), esc(t(p.side === "long" ? "side.long" : "side.short"))],
       [t(p.costsInRisk ? "res.riskBudget" : "res.riskAmount"), fmt(p.riskAmount, 4) + " USDT (" + fmt(p.riskPct) + "%)"],
-      [t("res.leverage"), fmt(p.leverageExact) + "x (" + esc(t("res.leverageBot", { x: p.leverage })) + ")"],
+      [t("res.leverage"), fmt(p.leverageExact) + "x"],
       [t("res.stopDist"), fmt(p.stopDistancePct, 3) + "%"],
       [t("res.costsStop"), fmt(p.costsAtStop, 4) + " USDT"],
       [t("res.lossStop"), '<span class="neg">' + fmt(p.lossAtStop, 4) + " USDT (" + fmt(p.lossAtStopPct, 3) + "%)</span>"]
