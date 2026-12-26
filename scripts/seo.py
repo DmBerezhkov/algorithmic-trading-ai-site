@@ -5,7 +5,9 @@ import html, json, pathlib, re
 SITE = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"
 TODAY = "2026-12-21"
-CHANGED = {"play/": "2026-12-23", "play/arena/": "2026-12-23", "play/candle/": "2026-12-23"}  # pages edited since TODAY
+CHANGED = {"play/": "2026-12-23", "play/arena/": "2026-12-23", "play/candle/": "2026-12-23",
+           "guides/": "2026-12-26", "guides/particle-filter/": "2026-12-26",
+           "guides/particle-filter/zh/": "2026-12-26"}  # pages edited since TODAY
 
 # path: title, description, social title, card: (kicker, card title, line, stat value, stat label), type
 PAGES = {
@@ -73,6 +75,14 @@ PAGES = {
       "After a +20 % day the typical coin was 3.7 % lower a week later. What happened next on 63 OKX coins, and how to size a trade if you still want in.",
       "Buying after a big green day: what happened next",
       ("Guide · Psychology", "What follows a 20 % jump?", "63 OKX coins, a week after a sharp rise", "−3.7 %", "typical move in the next 7 days"), "article"),
+ "guides/particle-filter/": ("We tested a viral quant model on 63 coins. A simple one matched it",
+      "A particle filter forecast next-day crypto volatility better than ATR, EWMA and GARCH. Then a plain regression matched it. All rules were set before the test.",
+      "We tested a viral quant model. A simple one matched it",
+      ("Guide · Testing", "We tested a viral quant model", "It beat ATR, EWMA and GARCH. Then a simple regression matched it", "63", "coins, judged once on 2024 to 2026"), "article"),
+ "guides/particle-filter/zh/": ("我们用 63 个币种测试了一个爆火的量化模型，简单模型与它打成平手",
+      "粒子滤波预测加密货币次日波动率，2024 至 2026 年优于 ATR、EWMA 和 GARCH，但一个只有四个参数的普通回归与它不相上下。测试规则事先写定。",
+      "我们测试了一个爆火的量化模型，简单模型与它打成平手",
+      ("量化测试", "我们测试了一个爆火的量化模型", "它胜过 ATR、EWMA 和 GARCH，却没能甩开一个简单回归", "63", "个币种，2024 至 2026 年只评判一次"), "article"),
  "market/": ("Crypto volatility, stop distances and funding rates today",
       "Typical daily and hourly ranges, the stop distance they imply, what costs take from your risk and funding rates for 12 OKX perpetual swaps, every 4 hours.",
       "Crypto volatility, stop distances and funding today",
@@ -154,7 +164,7 @@ def apply():
         head = s[:head_end]
         for r in STRIP:
             head = re.sub(r, "", head, flags=re.S)
-        head = re.sub(r'(<meta name="viewport"[^>]*>\n)', lambda m: m.group(1) + block(path, title, desc, social, kind) + "\n", head, count=1)
+        head = re.sub(r'(<meta name="viewport"[^>]*>\n)', lambda m: m.group(1) + block(path, title, desc, social, kind, "zh_CN" if path.endswith("/zh/") else "en_US") + "\n", head, count=1)
         head = re.sub(r'<script type="application/ld\+json" data-seo>.*?</script>\n?', "", head, flags=re.S)
         rest = re.sub(r'<script type="application/ld\+json" data-seo>.*?</script>', "", s, flags=re.S)
         if "application/ld+json" not in rest:
