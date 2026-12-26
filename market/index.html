@@ -159,7 +159,7 @@ fetch("data/summary.json",{cache:"no-store"}).then(function(r){return r.ok?r.jso
   var tb=document.querySelector("#mk tbody");
   d.coins.forEach(function(c){
     var stop=c.price*(1-c.stop2atr1h_pct/100);
-    var href="../tools/?coin="+encodeURIComponent(c.coin)+"&entry="+c.price+"&stop="+(+stop.toPrecision(6))+"&fee=0.05&slip=0.03";
+    var href="../tools/#coin="+encodeURIComponent(c.coin)+"&entry="+c.price+"&stop="+(+stop.toPrecision(6))+"&fee=0.05&slip=0.03";
     tb.insertAdjacentHTML("beforeend","<tr><td>"+c.coin+'</td><td class="num">'+price(c.price)+'</td><td class="num '+(c.change24h_pct>0?"pos":c.change24h_pct<0?"neg":"")+'">'+sg(c.change24h_pct,2)+' %</td><td class="num">'+f(c.atr14_pct,1)+' %</td><td class="num">'+f(c.atr1h_pct,2)+' %</td><td class="num">'+f(c.stop2atr1h_pct,2)+' %</td><td class="num">'+f(c.costs_share_1h_pct,0)+' % of risk</td><td class="num">'+f(c.vol30_pct,0)+' %</td><td class="num">'+sg(c.funding_pct,4)+" % / "+f(c.funding_interval_h,0)+" h<br><span class=\"mut\">"+sg(c.funding_annual_pct,1)+' % a year</span></td><td><a class="sizeit" href="'+href+'">Size it</a></td></tr>');
   });
   document.getElementById("note").textContent="Costs assume "+d.cost_per_side_pct+" % per side (taker fee plus slippage), the calculator default."+(d.errors&&d.errors.length?" Not shown this time: "+d.errors.map(function(e){return e.split(":")[0];}).join(", ")+".":"");

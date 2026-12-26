@@ -12,10 +12,31 @@
 
   function num(v) {
     if (v === null || v === undefined) return NaN;
-    if (typeof v === "number") return v;
+    if (typeof v === "number") return isFinite(v) ? v : NaN;
     var s = String(v).trim().replace(/\s/g, "").replace(",", ".");
     if (s === "") return NaN;
-    return Number(s);
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  /**
+   * A number typed into the calculator, strictly: NaN for anything unclear. "50,000" is refused, because it is fifty
+   * thousand for some people and fifty for others. "50 000", "50,000.5", "1,000,000" and "0,05" are clear.
+   */
+  function field(v) {
+    if (typeof v === "number") return isFinite(v) ? v : NaN;
+    var s = String(v).replace(/\s/g, "");
+    if (/^\d{1,3}(,\d{3})+\.\d+$/.test(s) || /^[1-9]\d{0,2}(,\d{3}){2,}$/.test(s)) s = s.replace(/,/g, "");
+    else if (/^[1-9]\d{0,2},\d{3}$/.test(s)) return NaN;
+    if (!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(s)) return NaN;
+    var n = Number(s.replace(",", "."));
+    return isFinite(n) ? n : NaN;
+  }
+
+  /** Down to a whole number of steps: a size is never rounded up past the risk limit. */
+  function floorTo(v, step) {
+    var n = Math.floor(v / step + 1e-9), d = Math.max(0, Math.ceil(-Math.log(step) / Math.LN10 - 1e-9));
+    return round(n * step, Math.min(12, d + (round(step, d) === step ? 0 : 6)));
   }
 
   function round(v, digits) {
@@ -31,27 +52,60 @@
   /**
    * Build a position plan. Inputs:
    *  balance, riskPct, entry, stop, take (optional),
+   *  side (optional, "long" or "short"): the stop must then be on the right side of the entry,
+   *  step, minSize (optional): size step and smallest size of the contract in coins. The size is always rounded down.
    *  feePct (per side, e.g. 0.05), slippagePct (per side, e.g. 0.03)
+   * Perpetual contracts (perp: true), all optional:
+   *  fundingPct (per payment, signed: a positive rate is paid by longs), fundingH (hours between payments), hours (holding time),
+   *  gapPct (the stop fills this much worse than its price), leverage and mmrPct (maintenance margin) for the isolated
+   *  liquidation price, tiers [[largest size in coins, mmr %, highest leverage], ...] instead of mmrPct.
    * Returns { ok, errors[], warnings[], ...numbers }; errors and warnings are
    * { code, params } messages translated by i18n.js.
    */
   function buildPositionPlan(input) {
-    var balance = num(input.balance);
-    var riskPct = num(input.riskPct);
-    var entry = num(input.entry);
-    var stop = num(input.stop);
-    var take = num(input.take);
-    var feePct = isNaN(num(input.feePct)) ? 0 : num(input.feePct);
-    var slipPct = isNaN(num(input.slippagePct)) ? 0 : num(input.slippagePct);
     var errors = [];
     var warnings = [];
+    var given = function (k) { return !isBlank(input[k]); };
+    var read = function (k, label) {                     // a filled field that is not a clear number stops the calculation
+      if (!given(k)) return NaN;
+      var v = field(input[k]);
+      if (isNaN(v)) errors.push(msg("err.number", { k: label }));
+      return v;
+    };
+    var balance = read("balance", "risk.balance");
+    var riskPct = read("riskPct", "risk.riskPct");
+    var entry = read("entry", "risk.entry");
+    var stop = read("stop", "risk.stop");
+    var take = read("take", "risk.take");
+    // Costs left out by a caller are zero; an emptied field on the page is a question, not a zero.
+    var cost = function (k, label) {
+      if (input[k] === undefined || input[k] === null) return 0;
+      if (!given(k)) { errors.push(msg("err.number", { k: label })); return 0; }
+      return read(k, label);
+    };
+    var feePct = cost("feePct", "risk.fee");
+    var slipPct = cost("slippagePct", "risk.slip");
+    if (errors.length) return { ok: false, errors: errors, warnings: warnings };
 
     if (!(balance > 0)) errors.push(msg("err.balance"));
     if (!(riskPct > 0)) errors.push(msg("err.riskPct"));
+    else if (riskPct > 100) errors.push(msg("err.riskMax"));
     if (!(entry > 0)) errors.push(msg("err.entry"));
     if (!(stop > 0)) errors.push(msg("err.stop"));
     if (entry > 0 && stop > 0 && entry === stop) errors.push(msg("err.stopEqEntry"));
+    else if (entry > 0 && stop > 0 && input.side === "long" && stop > entry) errors.push(msg("err.stopLong"));
+    else if (entry > 0 && stop > 0 && input.side === "short" && stop < entry) errors.push(msg("err.stopShort"));
+    if (given("take") && !(take > 0)) errors.push(msg("err.take"));
     if (feePct < 0 || slipPct < 0) errors.push(msg("err.costsNeg"));
+    else if (feePct > 10 || slipPct > 10) errors.push(msg("err.costsMax"));
+    var perp = input.perp === true, f = {};
+    if (perp) {
+      ["fundingPct", "fundingH", "hours", "gapPct", "leverage", "mmrPct"].forEach(function (k) {
+        f[k] = isBlank(input[k]) ? null : field(input[k]);
+        if (f[k] !== null && (isNaN(f[k]) || (k !== "fundingPct" && f[k] < 0))) f.bad = true;
+      });
+      if (f.bad || f.fundingH === 0 || f.leverage === 0 || f.gapPct >= 100 || f.mmrPct >= 100) errors.push(msg("err.perp"));
+    }
     if (errors.length) return { ok: false, errors: errors, warnings: warnings };
 
     var side = stop < entry ? "long" : "short";
@@ -71,14 +125,21 @@
     // costsInRisk: the risk limit covers the whole loss at the Stop Loss, costs included.
     // Otherwise (same as risk_manager.py) the limit covers only the price move to the stop.
     var costsIn = input.costsInRisk === true || input.costsInRisk === "1" || input.costsInRisk === "on";
-    var size = costsIn ? riskAmount / (stopDistance + costRate * (entry + stop)) : riskAmount / stopDistance;
+    // Funding as a share of the position value: above zero the trader pays, below zero the trader receives.
+    // Only funding that is paid goes into the risk limit: a rate can turn, so expected income never makes the size larger.
+    var funding = perp && f.fundingPct && f.fundingH && f.hours ? (side === "long" ? 1 : -1) * f.fundingPct / 100 * f.hours / f.fundingH : 0;
+    var fundingPaid = Math.max(0, funding);
+    var size = costsIn ? riskAmount / (stopDistance + costRate * (entry + stop) + fundingPaid * entry) : riskAmount / stopDistance;
+    var step = input.step > 0 ? input.step : 0.000001;
+    size = floorTo(size, step);
+    if (!(size > 0) || size < (input.minSize || 0)) return { ok: false, errors: [msg("err.tooSmall", { x: Math.max(step, input.minSize || 0) })], warnings: warnings };
     var notional = size * entry;
     var leverageExact = notional / balance;
     var leverage = Math.max(1, Math.round(leverageExact));
 
     var exitAtStopNotional = size * stop;
     var costsAtStop = notional * costRate + exitAtStopNotional * costRate;
-    var lossAtStop = size * stopDistance + costsAtStop;
+    var lossAtStop = size * stopDistance + costsAtStop + notional * fundingPaid;
 
     var result = {
       ok: true,
@@ -91,16 +152,23 @@
       costsInRisk: costsIn,
       stopDistance: stopDistance,
       stopDistancePct: round(stopDistance / entry * 100, 4),
-      size: round(size, 6),
+      size: size,
+      step: input.step > 0 ? step : null,
       notional: round(notional, 2),
       leverageExact: round(leverageExact, 2),
       leverage: leverage,
       costsAtStop: round(costsAtStop, 4),
       lossAtStop: round(lossAtStop, 4),
-      lossAtStopPct: round(lossAtStop / balance * 100, 3)
+      lossAtStopPct: round(lossAtStop / balance * 100, 3),
+      notionalPct: round(notional / balance * 100, 1),
+      // same size, fee and slippage twice as high
+      lossDoubleCosts: round(lossAtStop + costsAtStop, 4),
+      lossDoubleCostsPct: round((lossAtStop + costsAtStop) / balance * 100, 3)
     };
 
-    if (costsAtStop > riskAmount * 0.2) {
+    if (perp) result.perp = perpPart();
+
+    if (costsAtStop + notional * fundingPaid > riskAmount * 0.2) {
       warnings.push(msg("warn.costsEat"));
     }
 
@@ -108,20 +176,59 @@
       var rewardDistance = Math.abs(take - entry);
       var grossProfit = size * rewardDistance;
       var costsAtTake = notional * costRate + size * take * costRate;
-      var netProfit = grossProfit - costsAtTake;
+      var netProfit = grossProfit - costsAtTake - notional * fundingPaid;
       result.rr = round(rewardDistance / stopDistance, 2);
       result.grossProfit = round(grossProfit, 4);
       result.costsAtTake = round(costsAtTake, 4);
       result.netProfit = round(netProfit, 4);
       result.netRR = round(netProfit / lossAtStop, 2);
       // win rate at which this trade breaks even after costs
-      result.breakevenWinRate = round(lossAtStop / (lossAtStop + netProfit) * 100, 1);
+      result.breakevenWinRate = netProfit > 0 ? round(lossAtStop / (lossAtStop + netProfit) * 100, 1) : null;    // null: no win rate is enough
       if (netProfit <= 0) warnings.push(msg("warn.noProfit"));
     }
 
-    if (leverageExact > 10) warnings.push(msg("warn.leverage"));
+    if (leverageExact > 10 && !(result.perp && result.perp.liq)) warnings.push(msg("warn.leverage"));
 
     return result;
+
+    function perpPart() {
+      var long = side === "long", x = { funding: round(notional * funding, 4), hours: f.hours || 0 };
+      var L = f.leverage, mmr = f.mmrPct, exit = null;
+      if (f.gapPct) {
+        exit = stop * (1 + (long ? -1 : 1) * f.gapPct / 100);
+        x.gapPct = f.gapPct;
+        x.gapLoss = size * Math.abs(entry - exit) + (notional + size * exit) * costRate + notional * fundingPaid;
+      }
+      if (Array.isArray(input.tiers) && input.tiers.length) {
+        var tier = input.tiers.filter(function (q) { return size <= q[0]; })[0] || input.tiers[input.tiers.length - 1];
+        mmr = tier[1];
+        if (L > tier[2]) warnings.push(msg("warn.maxLever", { x: tier[2] }));
+      }
+      x.mmrPct = mmr;
+      if (L && mmr !== null) {
+        // Isolated margin, USDT-margined. Liquidation when margin + profit or loss = value at that price x (maintenance margin + fee).
+        var k = (mmr + feePct) / 100;
+        var at = function (inv) { return long ? entry * (1 - inv) / (1 - k) : entry * (1 + inv) / (1 + k); };
+        var inv = long ? 1 - stop * (1 - k) / entry : stop * (1 + k) / entry - 1;      // 1/leverage at which liquidation meets the stop
+        x.leverage = L;
+        x.margin = round(notional / L, 2);
+        x.liq = Math.max(0, at(1 / L));
+        x.liqDistPct = round(Math.abs(entry - x.liq) / entry * 100, 2);
+        var top = 1 / inv;
+        x.leverageBelow = top >= 10 ? Math.floor(top) : Math.floor(top * 10) / 10;
+        x.liqFirst = long ? x.liq >= stop : x.liq <= stop;
+        if (x.liqFirst) warnings.push(msg("warn.liqFirst", { l: L, m: x.leverageBelow }));
+        else if (exit !== null && (long ? x.liq >= exit : x.liq <= exit)) {
+          x.gapLiq = true;
+          x.gapLoss = notional / L + notional * costRate + notional * fundingPaid;       // isolated: the margin, plus what was already paid
+          warnings.push(msg("warn.gapLiq"));
+        }
+        if (notional / L > balance) warnings.push(msg("warn.margin"));
+      }
+      if (x.liqFirst) delete x.gapLoss;
+      if (x.gapLoss !== undefined) { x.gapLossPct = round(x.gapLoss / balance * 100, 2); x.gapLoss = round(x.gapLoss, 4); }
+      return x;
+    }
   }
 
   // ------------------------------------------------------------- journal
