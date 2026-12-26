@@ -59,7 +59,7 @@ function plan(){
   $("n24entry").setAttribute("aria-invalid",String(!ok));
   $("n24edge").textContent=ok?pc(dist)+(side==="long"?" below":" above")+" your entry is "+edge.toLocaleString("en-US",{maximumFractionDigits:edge>=1000?1:edge>=1?3:5})+" USDT.":"Enter a price, for example "+cur.price+".";
   var go=$("n24go");go.setAttribute("aria-disabled",String(!ok));
-  if(ok)go.href="../tools/?coin="+encodeURIComponent(cur.coin)+"&entry="+entry+"&stop="+edge+"&fee=0.05&slip=0.03&from=edge";else go.removeAttribute("href");
+  if(ok)go.href="../tools/#coin="+encodeURIComponent(cur.coin)+"&entry="+entry+"&stop="+edge+"&fee=0.05&slip=0.03&from=edge";else go.removeAttribute("href");
 }
 function show(name){
   cur=D.coins.filter(function(c){return c.coin===name;})[0]||D.coins[0];var c=cur,h=c.history,r=c.record;

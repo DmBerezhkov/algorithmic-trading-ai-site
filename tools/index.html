@@ -66,10 +66,16 @@
         <p id="prefillNote" class="example-note" hidden></p>
         <form id="riskForm" class="card" autocomplete="off">
           <label><span data-i18n="risk.balance">Account balance, USDT</span> <input name="balance" inputmode="decimal" value="1000"></label>
-          <label><span data-i18n="risk.riskPct">Risk per trade, %</span> <input name="riskPct" inputmode="decimal" value="1"></label>
+          <label><span data-i18n="risk.riskPct">Risk per trade, %</span> <input name="riskPct" inputmode="decimal" value="0.5"></label>
+          <div class="quick" role="group" data-i18n-aria="risk.quick"><button type="button" data-risk="0.25">0.25%</button><button type="button" data-risk="0.5">0.5%</button><button type="button" data-risk="1">1%</button><button type="button" data-risk="2">2%</button></div>
           <label class="check"><input type="checkbox" name="costsInRisk" checked> <span data-i18n="risk.costsIn">Include fees and slippage in the risk limit</span></label>
+          <div class="side" role="radiogroup" data-i18n-aria="risk.side">
+            <label><input type="radio" name="side" value="long" checked><span data-i18n="side.long">Long</span></label>
+            <label><input type="radio" name="side" value="short"><span data-i18n="side.short">Short</span></label>
+          </div>
           <label><span data-i18n="risk.entry">Entry price</span> <input name="entry" inputmode="decimal" data-i18n-ph="risk.entryPh" placeholder="e.g. 50000"></label>
           <label><span data-i18n="risk.stop">Stop Loss</span> <input name="stop" inputmode="decimal" data-i18n-ph="risk.stopPh" placeholder="below entry for a long"></label>
+          <p class="hint"><a href="../market/#next24h" data-i18n="risk.marketLink">How far may the price move in 24 hours?</a></p>
           <label><span data-i18n="risk.take">Take Profit (optional)</span> <input name="take" inputmode="decimal"></label>
           <div class="row2">
             <label><span data-i18n="risk.fee">Fee per side, %</span> <input name="feePct" inputmode="decimal" value="0.05"></label>
@@ -128,9 +134,10 @@ size = risk ÷ ( |entry − stop| + cost rate × (entry + stop) )</pre>
 
         <h2>What you get besides the size</h2>
         <ul>
-          <li><b>Leverage needed.</b> It is a result, not an input. Your risk is set by the size and the stop.</li>
+          <li><b>Leverage needed.</b> It is a result, not an input: the position value divided by your balance. It is not a check of the margin your exchange asks for.</li>
+          <li><b>What if costs double.</b> The same size with twice the fees and slippage: the long above would lose 52.49 USDT instead of 50.</li>
           <li><b>Risk to reward after costs.</b> Add a take profit: the long above with a target of 54,500 is 3 to 1 on the chart and 2.8 to 1 after costs.</li>
-          <li><b>Break-even win rate.</b> The same trade has to win 26.3 % of the time to end at zero, costs included.</li>
+          <li><b>Break-even win rate.</b> The same trade has to win 26.3 % of the time to end at zero, costs included. If the target does not even cover the costs, the calculator says so.</li>
           <li><b>A draft for the journal.</b> One button copies the plan to a trade journal that stays in your browser.</li>
         </ul>
 
@@ -152,17 +159,17 @@ liquidation, short = entry × (1 + 1 ÷ leverage) ÷ (1 + margin rate + fee)</pr
           <li>What the funding rate will be tomorrow.</li>
           <li>The liquidation price with cross margin: it depends on your whole account.</li>
         </ul>
-        <p>Round the size down to what your exchange accepts.</p>
-
         <h2>Common questions</h2>
         <h3>What fee should I enter?</h3>
         <p>The one your exchange charges you for the order type you use. A stop usually fills as a market order, so the taker fee is the safe choice. 0.05 % is only a starting value.</p>
         <h3>How do I size a short position?</h3>
-        <p>Enter a stop above the entry. The calculator sees the short by itself and counts it the same way.</p>
+        <p>Choose Short and enter a stop above the entry. If the stop is on the wrong side, the calculator tells you instead of guessing.</p>
+        <h3>Is the size rounded?</h3>
+        <p>Always down, so the loss stays within your limit. For a perpetual contract on one of the listed coins it goes down to the step of the OKX contract.</p>
         <h3>How far away should the stop be?</h3>
         <p>That is your decision, not the calculator’s. The <a href="../market/">Market page</a> shows how far 12 coins may move in the next 24 hours and how often that forecast has been right.</p>
         <h3>Is it free?</h3>
-        <p>Yes. No sign-up, no ads, no exchange keys. The numbers stay in your browser.</p>
+        <p>Yes. No sign-up, no ads, no exchange keys. The numbers you type stay in your browser. We only count visits, anonymously.</p>
         <p>Read more: <a href="../guides/position-size/">how to size a position step by step</a>, <a href="../guides/break-even-win-rate/">what fees do to your break-even win rate</a>, <a href="../guides/losing-streaks/">how long losing streaks get</a>.</p>
       </article>
     </section>
@@ -253,7 +260,7 @@ liquidation, short = entry × (1 + 1 ÷ leverage) ÷ (1 + margin rate + fee)</pr
     <aside class="support-card">
       <div>
         <h2 data-i18n="support.title">Free tools, kept free by donations</h2>
-        <p data-i18n="support.text">No ads, no sign-up, no tracking. If this tool saved you time or a costly mistake, you can support its development.</p>
+        <p data-i18n="support.text">No ads, no advertising trackers, no sign-up. Visits are counted anonymously. If this tool saved you time or a costly mistake, you can support its development.</p>
       </div>
       <a class="support-btn" href="../#support"><span aria-hidden="true">♥</span> <span data-i18n="support.btn">Support the project</span></a>
     </aside>

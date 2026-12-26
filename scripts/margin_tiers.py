@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """market/data/margin.json: maintenance margin steps of the Market page coins, for the calculator's liquidation estimate.
 
-{"updated_utc": ..., "coins": {"BTC": [[largest size in coins, maintenance margin %, highest leverage], ...]}}
+{"updated_utc": ..., "coins": {"BTC": {"step": size step in coins, "min": smallest size in coins,
+                                "tiers": [[largest size in coins, maintenance margin %, highest leverage], ...]}}}
 OKX public endpoints only: no keys, no orders. A coin that fails keeps its last good steps.
 """
 import json, sys, time
@@ -27,7 +28,11 @@ def steps(rows, coins_per_contract):
 def coin(c):
     i = get("public/instruments", {"instType": "SWAP", "instId": f"{c}-USDT-SWAP"})[0]
     rows = get("public/position-tiers", {"instType": "SWAP", "tdMode": "isolated", "instFamily": f"{c}-USDT"})
-    return steps(rows, float(i["ctVal"]) * float(i.get("ctMult") or 1))
+    per = float(i["ctVal"]) * float(i.get("ctMult") or 1)                  # coins in one contract
+    step, least = (float(f"{float(i[k]) * per:.10g}") for k in ("lotSz", "minSz"))
+    if not (step > 0 and least > 0 and i.get("ctValCcy", c) == c):
+        raise ValueError(f"unexpected contract {i.get('ctValCcy')} {step} {least}")
+    return {"step": step, "min": least, "tiers": steps(rows, per)}
 
 
 def main():

@@ -24,7 +24,7 @@
   })();
 
   function t(key, params) { return I.translate(lang, key, params); }
-  function tm(m) { return t(m.code, m.params); }
+  function tm(m) { return t(m.code, m.params.k ? { f: t(m.params.k) } : m.params); }
 
   function fmt(v, d) {
     if (v === null || v === undefined || (typeof v === "number" && isNaN(v))) return "—";
@@ -117,13 +117,16 @@
     });
   } catch (e) { /* ignore */ }
 
-  // Example handed over from the Market page: ?coin=BTC&entry=47345&stop=46517&fee=0.05&slip=0.03
+  // Example handed over from the Market page: #coin=BTC&entry=47345&stop=46517&fee=0.05&slip=0.03
   // from=edge: the stop is the lower or upper edge of the "next 24 hours" forecast, not 2x hourly ATR.
   // Fills the prices and costs and says plainly that it is an example, not a signal.
   // Any bad value (see C.parsePrefill) rejects the whole hand-over: no field is filled.
   (function () {
-    var x = C.parsePrefill(location.search);
+    // Prices travel after the # sign: browsers do not send that part to any server. Older links with ? still work.
+    var x = C.parsePrefill(location.search) || C.parsePrefill(location.hash.slice(1));
+    if (location.search || /=/.test(location.hash)) history.replaceState(null, "", location.pathname);
     if (!x) return;
+    riskForm.elements.side.value = x.stop < x.entry ? "long" : "short";
     riskForm.elements.entry.value = String(x.entry);
     riskForm.elements.stop.value = String(x.stop);
     if (x.fee !== null) riskForm.elements.feePct.value = String(x.fee);
@@ -142,13 +145,14 @@
 
   function riskInput() {
     var o = {};
-    ["balance", "riskPct", "entry", "stop", "take", "feePct", "slippagePct"].forEach(function (k) { o[k] = riskForm.elements[k].value; });
+    ["balance", "riskPct", "side", "entry", "stop", "take", "feePct", "slippagePct"].forEach(function (k) { o[k] = riskForm.elements[k].value; });
     o.costsInRisk = riskForm.elements.costsInRisk.checked;
     o.perp = riskForm.elements.perp.checked;
     if (o.perp) {
       PERP_FIELDS.forEach(function (k) { o[k] = riskForm.elements[k].value; });
       var r = perpRates[riskForm.elements.perpCoin.value];
       if (r && r.tiers) o.tiers = r.tiers;
+      if (r && r.step) { o.step = r.step; o.minSize = r.min; }
     }
     return o;
   }
@@ -176,7 +180,8 @@
     d[0].coins.forEach(function (c) {
       if (!isFinite(c.funding_pct) || !(c.funding_interval_h > 0)) return;
       var m = d[1] && d[1].coins && d[1].coins[c.coin];
-      perpRates[c.coin] = { funding: c.funding_pct, hours: c.funding_interval_h, tiers: Array.isArray(m) && m.length ? m : null };
+      perpRates[c.coin] = { funding: c.funding_pct, hours: c.funding_interval_h };
+      if (m && Array.isArray(m.tiers) && m.tiers.length) { perpRates[c.coin].tiers = m.tiers; perpRates[c.coin].step = m.step; perpRates[c.coin].min = m.min; }
       var o = document.createElement("option");
       o.value = o.textContent = c.coin;
       sel.appendChild(o);
@@ -187,31 +192,43 @@
     if (want && perpRates[want]) { sel.value = want; useCoin(); renderRisk(); }
   });
 
+  function usdt(v) { return fmt(v, Math.abs(v) >= 1 ? 2 : 4) + " USDT"; }
+  function showSide() {
+    var short = riskForm.elements.side.value === "short";
+    riskForm.elements.stop.placeholder = t(short ? "risk.stopPhShort" : "risk.stopPh");
+    $all(".quick button").forEach(function (b) { b.setAttribute("aria-pressed", String(C.num(b.dataset.risk) === C.num(riskForm.elements.riskPct.value))); });
+  }
+  $all(".quick button").forEach(function (b) {
+    b.addEventListener("click", function () { riskForm.elements.riskPct.value = b.dataset.risk; renderRisk(); });
+  });
+
   function renderRisk() {
     var input = riskInput();
     localStorage.setItem(RISK_KEY, JSON.stringify({ balance: input.balance, riskPct: input.riskPct, feePct: input.feePct, slippagePct: input.slippagePct, costsInRisk: input.costsInRisk,
       leverage: riskForm.elements.leverage.value, hours: riskForm.elements.hours.value, gapPct: riskForm.elements.gapPct.value }));
     showPerp();
+    showSide();
     var box = $("#riskResult"), peek = $("#riskPeek");
     peek.hidden = true;
     // No prices yet: show a worked example with the visitor's own balance, risk and
     // costs, clearly labelled, instead of an empty card.
     var example = !input.entry || !input.stop;
-    if (example) input = Object.assign({}, input, { entry: "100", stop: "95", take: "110" });
+    if (example) input = Object.assign({}, input, { side: "long", entry: "100", stop: "95", take: "110" });
     var p = C.buildPositionPlan(input);
     if (!p.ok) { box.innerHTML = '<ul class="error">' + p.errors.map(function (e) { return "<li>" + esc(tm(e)) + "</li>"; }).join("") + "</ul>"; return; }
     var rows = [
       [t("res.side"), esc(t(p.side === "long" ? "side.long" : "side.short"))],
-      [t(p.costsInRisk ? "res.riskBudget" : "res.riskAmount"), fmt(p.riskAmount, 4) + " USDT (" + fmt(p.riskPct) + "%)"],
-      [t("res.leverage"), fmt(p.leverageExact) + "x"],
+      [t(p.costsInRisk ? "res.riskBudget" : "res.riskAmount"), usdt(p.riskAmount) + " (" + fmt(p.riskPct) + "%)"],
+      [t("res.leverage"), esc(p.leverageExact <= 1 ? t("res.levNo", { x: fmt(p.notionalPct, 1) }) : t("res.levYes", { l: fmt(p.leverageExact), x: fmt(p.notionalPct, 1) }))],
       [t("res.stopDist"), fmt(p.stopDistancePct, 3) + "%"],
-      [t("res.costsStop"), fmt(p.costsAtStop, 4) + " USDT"],
-      [t("res.lossStop"), '<span class="neg">' + fmt(p.lossAtStop, 4) + " USDT (" + fmt(p.lossAtStopPct, 3) + "%)</span>"]
+      [t("res.costsStop"), usdt(p.costsAtStop)],
+      [t("res.lossStop"), '<span class="neg">' + usdt(p.lossAtStop) + " (" + fmt(p.lossAtStopPct) + "%)</span>"],
+      [t("res.lossDouble"), usdt(p.lossDoubleCosts) + " (" + fmt(p.lossDoubleCostsPct) + "%)"]
     ];
     if (p.rr !== undefined) {
       rows.push([t("res.rr"), fmt(p.rr) + " (" + esc(t("res.rrNet", { x: fmt(p.netRR) })) + ")"]);
-      rows.push([t("res.netProfit"), '<span class="' + signCls(p.netProfit) + '">' + fmt(p.netProfit, 4) + " USDT</span>"]);
-      rows.push([t("res.beWin"), fmt(p.breakevenWinRate, 1) + "%"]);
+      rows.push([t("res.netProfit"), '<span class="' + signCls(p.netProfit) + '">' + usdt(p.netProfit) + "</span>"]);
+      rows.push([t("res.beWin"), p.breakevenWinRate === null ? '<span class="neg">' + esc(t("res.beNone")) + "</span>" : fmt(p.breakevenWinRate, 1) + "%"]);
     }
     var x = p.perp, more = [];
     if (x) {
@@ -229,7 +246,7 @@
     var head = '<div class="ticket-head">' +
       '<div class="ticket-k">' + esc(t("res.size")) + '</div>' +
       '<div class="ticket-v">' + fmt(p.size, 6) + ' <span>' + esc(t("res.coins")) + '</span></div>' +
-      '<div class="ticket-sub">' + esc(t("res.notional")) + ': ' + fmt(p.notional) + ' USDT</div></div>';
+      '<div class="ticket-sub">' + esc(t("res.notional")) + ': ' + fmt(p.notional) + ' USDT</div>' + (p.step ? '<div class="ticket-sub">' + esc(t("res.step", { s: fmt(p.step, 8) })) + '</div>' : "") + '</div>';
     if (example) head = '<p class="example-note">' + esc(t("risk.example")) + '</p>' + head;
     peek.innerHTML = '<span>' + esc(t("res.size")) + '</span><b>' + fmt(p.size, 6) + ' ' + esc(t("res.coins")) + '</b>';
     peek.hidden = example;

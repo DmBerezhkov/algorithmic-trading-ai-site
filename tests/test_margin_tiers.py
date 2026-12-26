@@ -12,6 +12,17 @@ class Steps(unittest.TestCase):
     def test_contracts_become_coins_and_steps_are_sorted(self):
         self.assertEqual(m.steps(self.ROWS, 0.01), [[5.0, 0.4, 125.0], [30.0, 0.5, 100.0]])
 
+    def test_coin_reads_the_contract_and_its_steps(self):
+        answers = {"public/instruments": [{"ctVal": "0.01", "ctMult": "1", "ctValCcy": "BTC", "lotSz": "0.01", "minSz": "0.01"}], "public/position-tiers": self.ROWS}
+        old, m.get = m.get, lambda path, q: answers[path]
+        try:
+            self.assertEqual(m.coin("BTC"), {"step": 0.0001, "min": 0.0001, "tiers": [[5.0, 0.4, 125.0], [30.0, 0.5, 100.0]]})
+            answers["public/instruments"][0]["ctValCcy"] = "USD"
+            with self.assertRaises(ValueError):
+                m.coin("BTC")
+        finally:
+            m.get = old
+
     def test_strange_answers_are_refused(self):
         for bad in ([], [{"maxSz": "5", "mmr": "0", "maxLever": "10"}], [{"maxSz": "5", "mmr": "0.02", "maxLever": "10"}, {"maxSz": "9", "mmr": "0.01", "maxLever": "10"}]):
             with self.assertRaises(ValueError):
