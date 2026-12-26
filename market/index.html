@@ -75,14 +75,14 @@ dl.ex{display:grid;gap:10px;margin:0}dl.ex dt{font-weight:600}dl.ex dd{margin:0;
 <div class="n24-cards" aria-live="polite">
 <section><h3>Likely range</h3><b id="n24range"></b><p>From the lowest to the highest price. Most typical: <span id="n24mid"></span>.</p>
 <details><summary>What this means</summary><p>The aim is to have 8 days of 10 inside this range. The rest are calmer or wilder. How often it worked for this coin is shown below.</p></details></section>
-<section><h3>Lower edge</h3><b id="n24down"></b><p><span id="n24downp"></span>. The price falls this far on about 1 day in 10.</p>
+<section><h3>Lower edge</h3><b id="n24down"></b><p>About <span id="n24downp"></span> USDT, from a start near <span class="n24-start"></span>. Reached on about 1 day in 10.</p>
 <details><summary>What this means</summary><p>Counted down from the price at the start of the 24 hours. <span id="n24downh"></span> It is not a recommended stop, and a stop here does not guarantee protection from a larger loss.</p></details></section>
-<section><h3>Upper edge</h3><b id="n24up"></b><p><span id="n24upp"></span>. The price rises this far on about 1 day in 10.</p>
+<section><h3>Upper edge</h3><b id="n24up"></b><p>About <span id="n24upp"></span> USDT, from a start near <span class="n24-start"></span>. Reached on about 1 day in 10.</p>
 <details><summary>What this means</summary><p>Counted up from the price at the start of the 24 hours. <span id="n24uph"></span> It matters for a short position. It is not a recommended stop, and a stop here does not guarantee protection from a larger loss.</p></details></section>
 </div>
 <div class="n24-two">
 <form id="n24form">
-<h3>Size a position with the edge</h3>
+<h3>Size a position with this distance</h3>
 <div class="n24-side" role="radiogroup" aria-label="Position">
 <label><input type="radio" name="n24side" value="long" checked><span>Long</span></label>
 <label><input type="radio" name="n24side" value="short"><span>Short</span></label>
@@ -91,7 +91,7 @@ dl.ex{display:grid;gap:10px;margin:0}dl.ex dt{font-weight:600}dl.ex dd{margin:0;
 <input id="n24entry" inputmode="decimal" autocomplete="off">
 <p id="n24edge" role="status"></p>
 <p><a class="cta" id="n24go" href="../tools/">Open the calculator</a></p>
-<p class="mut">The edge of the day is an example distance, not a recommended stop. A fast market can jump past any stop, and the loss can then be larger than planned.</p>
+<p class="mut">An example distance based on the forecast, not a recommended stop. “About 1 day in 10” holds only for the edges above, counted from the price at the start of the 24 hours, not from your entry. A fast market can jump past any stop, and the loss can then be larger than planned.</p>
 </form>
 <figure>
 <figcaption id="n24cap"></figcaption>

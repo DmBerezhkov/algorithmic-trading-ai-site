@@ -66,8 +66,9 @@ function show(name){
   [].forEach.call($("n24coins").children,function(b){b.setAttribute("aria-pressed",String(b.dataset.c===c.coin));});
   $("n24range").textContent=num(c.lo,1)+" to "+pc(c.hi);
   $("n24mid").textContent=pc(c.mid)+", about "+money(c.price*c.mid/100)+" USDT";
-  $("n24down").textContent="\u2212"+pc(c.long);$("n24downp").textContent="About "+money(c.price*(1-c.long/100))+" USDT";
-  $("n24up").textContent="+"+pc(c.short);$("n24upp").textContent="About "+money(c.price*(1+c.short/100))+" USDT";
+  $("n24down").textContent="\u2212"+pc(c.long);$("n24downp").textContent=money(c.price*(1-c.long/100));
+  $("n24up").textContent="+"+pc(c.short);$("n24upp").textContent=money(c.price*(1+c.short/100));
+  [].forEach.call(root.querySelectorAll(".n24-start"),function(e){e.textContent=money(c.price);});
   $("n24downh").textContent=h?c.coin+" reached it on "+pc(h.long_pct)+" of days in 2024 to 2026.":"";
   $("n24uph").textContent=h?c.coin+" reached it on "+pc(h.short_pct)+" of days in 2024 to 2026.":"";
   $("n24entry").value=c.price;plan();
