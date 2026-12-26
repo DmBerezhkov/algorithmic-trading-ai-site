@@ -144,12 +144,54 @@
     var o = {};
     ["balance", "riskPct", "entry", "stop", "take", "feePct", "slippagePct"].forEach(function (k) { o[k] = riskForm.elements[k].value; });
     o.costsInRisk = riskForm.elements.costsInRisk.checked;
+    o.perp = riskForm.elements.perp.checked;
+    if (o.perp) {
+      PERP_FIELDS.forEach(function (k) { o[k] = riskForm.elements[k].value; });
+      var r = perpRates[riskForm.elements.perpCoin.value];
+      if (r && r.tiers) o.tiers = r.tiers;
+    }
     return o;
   }
 
+  // Perpetual contracts: funding rates and margin steps come from the files behind the Market page.
+  // Without them (page opened elsewhere, no connection) the visitor simply types the rates.
+  var PERP_FIELDS = ["leverage", "mmrPct", "fundingPct", "fundingH", "hours", "gapPct"];
+  var perpRates = {}, perpTime = "";
+  function showPerp() {
+    $("#perpFields").hidden = !riskForm.elements.perp.checked;
+    $("#perpAsof").textContent = riskForm.elements.perpCoin.value && perpTime ? t("perp.asof", { time: perpTime }) : "";
+  }
+  function useCoin() {
+    var r = perpRates[riskForm.elements.perpCoin.value];
+    if (r) {
+      riskForm.elements.fundingPct.value = String(r.funding);
+      riskForm.elements.fundingH.value = String(r.hours);
+    }
+    showPerp();
+  }
+  function getJson(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  if (window.fetch) Promise.all([getJson("../market/data/summary.json"), getJson("../market/data/margin.json")]).then(function (d) {
+    if (!d[0] || !Array.isArray(d[0].coins)) return;
+    var sel = riskForm.elements.perpCoin;
+    d[0].coins.forEach(function (c) {
+      if (!isFinite(c.funding_pct) || !(c.funding_interval_h > 0)) return;
+      var m = d[1] && d[1].coins && d[1].coins[c.coin];
+      perpRates[c.coin] = { funding: c.funding_pct, hours: c.funding_interval_h, tiers: Array.isArray(m) && m.length ? m : null };
+      var o = document.createElement("option");
+      o.value = o.textContent = c.coin;
+      sel.appendChild(o);
+    });
+    perpTime = String(d[0].updated_utc || "");
+    $("#perpCoinRow").hidden = sel.options.length < 2;
+    var want = $("#prefillNote").dataset.coin;
+    if (want && perpRates[want]) { sel.value = want; useCoin(); renderRisk(); }
+  });
+
   function renderRisk() {
     var input = riskInput();
-    localStorage.setItem(RISK_KEY, JSON.stringify({ balance: input.balance, riskPct: input.riskPct, feePct: input.feePct, slippagePct: input.slippagePct, costsInRisk: input.costsInRisk }));
+    localStorage.setItem(RISK_KEY, JSON.stringify({ balance: input.balance, riskPct: input.riskPct, feePct: input.feePct, slippagePct: input.slippagePct, costsInRisk: input.costsInRisk,
+      leverage: riskForm.elements.leverage.value, hours: riskForm.elements.hours.value, gapPct: riskForm.elements.gapPct.value }));
+    showPerp();
     var box = $("#riskResult"), peek = $("#riskPeek");
     peek.hidden = true;
     // No prices yet: show a worked example with the visitor's own balance, risk and
@@ -171,6 +213,19 @@
       rows.push([t("res.netProfit"), '<span class="' + signCls(p.netProfit) + '">' + fmt(p.netProfit, 4) + " USDT</span>"]);
       rows.push([t("res.beWin"), fmt(p.breakevenWinRate, 1) + "%"]);
     }
+    var x = p.perp, more = [];
+    if (x) {
+      if (x.hours && x.funding) more.push([t("perp.fund", { h: fmt(x.hours) }), esc(t(x.funding > 0 ? "perp.fundPay" : "perp.fundGet", { x: fmt(Math.abs(x.funding), 2) }))]);
+      if (x.gapLoss !== undefined) more.push([t("perp.gapLoss", { g: fmt(x.gapPct) }), '<span class="neg">' + fmt(x.gapLoss, 2) + " USDT (" + fmt(x.gapLossPct) + "%)</span>"]);
+      if (x.liq !== undefined) {
+        more.push([t("perp.liq", { l: fmt(x.leverage) }), (x.liqFirst ? '<span class="neg">' : "<span>") + esc(t("perp.liqVal", { p: fmt(x.liq, x.liq >= 1000 ? 0 : x.liq >= 1 ? 3 : 6), d: fmt(x.liqDistPct) })) + "</span>"]);
+        more.push([t("perp.below"), esc(t("perp.belowVal", { x: fmt(x.leverageBelow, 1) }))]);
+        more.push([t("perp.margin"), fmt(x.margin) + " USDT"]);
+      }
+      // margin step of the chosen coin and size: shown in its field, where the visitor can replace it
+      if (input.tiers && document.activeElement !== riskForm.elements.mmrPct) riskForm.elements.mmrPct.value = String(x.mmrPct);
+    }
+    rows = rows.concat(more);
     var head = '<div class="ticket-head">' +
       '<div class="ticket-k">' + esc(t("res.size")) + '</div>' +
       '<div class="ticket-v">' + fmt(p.size, 6) + ' <span>' + esc(t("res.coins")) + '</span></div>' +
@@ -181,6 +236,11 @@
     box.innerHTML = head + '<table class="kv">' + rows.map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
       (p.warnings.length ? '<ul class="warn">' + p.warnings.map(function (w) { return "<li>" + esc(tm(w)) + "</li>"; }).join("") + "</ul>" : "");
   }
+  // Typing a rate by hand means it is no longer the coin's rate.
+  ["mmrPct", "fundingPct", "fundingH"].forEach(function (k) {
+    riskForm.elements[k].addEventListener("input", function () { riskForm.elements.perpCoin.value = ""; });
+  });
+  riskForm.elements.perpCoin.addEventListener("change", function () { useCoin(); renderRisk(); });
   riskForm.addEventListener("input", function () { $("#copyHint").hidden = true; renderRisk(); });
   // Hide the phone bar while the full result card is on screen.
   if ("IntersectionObserver" in window) {

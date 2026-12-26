@@ -173,3 +173,8 @@ label.check input { width: 20px; height: 20px; min-height: 0; flex: none; accent
 .about table { font-size: 15px; }
 .about th { white-space: normal; font-size: 14px; }
 @media (max-width: 480px) { .about th, .about td { padding: 9px 6px; } .about table { font-size: 14px; } .about pre { font-size: 12.5px; padding: 12px; } }
+
+/* Perpetual contract fields, shown on demand */
+.perp { border-top: 1px dashed var(--line); padding-top: 14px; margin-bottom: 14px; }
+.perp .row2 { align-items: end; }
+.perp p { margin: 0; }

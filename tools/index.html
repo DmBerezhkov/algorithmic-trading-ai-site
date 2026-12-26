@@ -75,6 +75,23 @@
             <label><span data-i18n="risk.fee">Fee per side, %</span> <input name="feePct" inputmode="decimal" value="0.05"></label>
             <label><span data-i18n="risk.slip">Slippage per side, %</span> <input name="slippagePct" inputmode="decimal" value="0.03"></label>
           </div>
+          <label class="check"><input type="checkbox" name="perp" id="perpOn"> <span data-i18n="perp.on">Perpetual contract: add funding, price gaps and liquidation</span></label>
+          <div id="perpFields" class="perp" hidden>
+            <label id="perpCoinRow" hidden><span data-i18n="perp.coin">Coin (rates from OKX)</span> <select name="perpCoin"><option value="" data-i18n="perp.other">Other: I enter the rates</option></select></label>
+            <div class="row2">
+              <label><span data-i18n="perp.lever">Leverage you will set, x</span> <input name="leverage" inputmode="decimal" value="5"></label>
+              <label><span data-i18n="perp.mmr">Maintenance margin, %</span> <input name="mmrPct" inputmode="decimal" value="0.5"></label>
+            </div>
+            <div class="row2">
+              <label><span data-i18n="perp.funding">Funding rate per payment, %</span> <input name="fundingPct" inputmode="decimal" value="0.01"></label>
+              <label><span data-i18n="perp.fundingH">Hours between payments</span> <input name="fundingH" inputmode="decimal" value="8"></label>
+            </div>
+            <div class="row2">
+              <label><span data-i18n="perp.hours">Holding time, hours</span> <input name="hours" inputmode="decimal" value="24"></label>
+              <label><span data-i18n="perp.gap">Price jumps past the stop by, %</span> <input name="gapPct" inputmode="decimal" value="1"></label>
+            </div>
+            <p class="small muted"><span id="perpAsof"></span> <span data-i18n="perp.note">Liquidation is for isolated margin and assumes nothing is added to it. With cross margin it depends on your whole account. Rates change, so check them on your exchange.</span></p>
+          </div>
           <button type="button" id="riskToJournal" class="secondary" data-i18n="risk.toJournal">Copy to the journal as a draft</button>
           <p id="copyHint" class="copy-hint" role="status" data-i18n="risk.enter" hidden>Enter the entry price and the Stop Loss.</p>
         </form>
@@ -117,12 +134,25 @@ size = risk ÷ ( |entry − stop| + cost rate × (entry + stop) )</pre>
           <li><b>A draft for the journal.</b> One button copies the plan to a trade journal that stays in your browser.</li>
         </ul>
 
-        <h2>What it does not count</h2>
+        <h2>Perpetual contracts: funding, gaps and liquidation</h2>
+        <p>Tick “Perpetual contract” to add three things that a simple calculator leaves out. Take the long from the example, held for 3 days, with a funding rate of 0.01 % every 8 hours and a maintenance margin of 0.4 %.</p>
         <ul>
-          <li><b>Funding</b> on perpetual contracts while the position is open.</li>
-          <li><b>Gaps.</b> A fast market can fill the stop much worse than the slippage you entered. No calculator can promise the loss will stop there.</li>
-          <li><b>Liquidation price and contract sizes.</b> Check both on your exchange, and round the size down.</li>
+          <li><b>Funding.</b> Nine payments cost about 1.39 USDT, so the size drops to 0.0308 BTC and the full loss stays at 50 USDT. Longs pay a positive rate and shorts receive it. Money you may receive is shown, but it never makes the position larger, because the rate can turn.</li>
+          <li><b>Price gaps.</b> If the price jumps 1 % past the stop, the loss is about 65 USDT instead of 50. This is a “what if”, not a forecast.</li>
+          <li><b>Liquidation.</b> At 10x the exchange would close the position near 45,203, well beyond the stop. At 30x it would do so near 48,552, before the stop at 48,500 is reached. Here the stop comes first only up to about 29x.</li>
         </ul>
+        <pre>funding = position value × rate × hours ÷ hours between payments
+liquidation, long  = entry × (1 − 1 ÷ leverage) ÷ (1 − margin rate − fee)
+liquidation, short = entry × (1 + 1 ÷ leverage) ÷ (1 + margin rate + fee)</pre>
+        <p>This is the estimate for isolated margin on USDT contracts. The exchange works with its own mark price and its own margin steps, so its number can differ a little.</p>
+
+        <h2>What no calculator can know</h2>
+        <ul>
+          <li>How far a fast market will jump past your stop.</li>
+          <li>What the funding rate will be tomorrow.</li>
+          <li>The liquidation price with cross margin: it depends on your whole account.</li>
+        </ul>
+        <p>Round the size down to what your exchange accepts.</p>
 
         <h2>Common questions</h2>
         <h3>What fee should I enter?</h3>

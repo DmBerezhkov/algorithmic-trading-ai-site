@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/market_site.py", "scripts/next24h.py", "scripts/next24h_model.json", ".github/workflows/market-summary.yml"]
+    paths: ["scripts/market_site.py", "scripts/next24h.py", "scripts/next24h_model.json", "scripts/margin_tiers.py", ".github/workflows/market-summary.yml"]
 permissions:
   contents: write
 concurrency: site-data
@@ -25,6 +25,7 @@ jobs:
           rc=0
           python3 scripts/market_site.py || rc=1
           python3 scripts/next24h.py || rc=1
+          python3 scripts/margin_tiers.py || rc=1
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
       - name: Commit if changed
         run: |
