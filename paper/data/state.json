@@ -1,6 +1,6 @@
 {
  "paper_start_utc": "2026-12-19 00:00",
- "updated_utc": "2026-12-27 07:24",
+ "updated_utc": "2026-12-28 08:21",
  "data_gaps": [],
  "ROT14": {
   "trades": 0,
@@ -10,9 +10,9 @@
   "win_pct": null
  },
  "BRK55": {
-  "trades": 19,
-  "sum_R": -19.27,
-  "avg_R": -1.014,
+  "trades": 22,
+  "sum_R": -22.47,
+  "avg_R": -1.022,
   "pf": 0.0,
   "win_pct": 0.0
  },
