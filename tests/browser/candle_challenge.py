@@ -71,12 +71,18 @@ with sync_playwright() as pw:
         assert re.search(rf"#c=1\.{n}\.[0-9a-z]+\.{score}\.[0-9a-z]+$", link)
         coins = {x.split(" ")[0] for x in first}
         assert not any(c in link for c in coins), "the link must not name a coin"
+        assert a.is_visible("#share")
         go(a, link); assert "already seen" in a.inner_text("#duelText")
+        assert play(a) == first and a.inner_text("#versus").startswith("Practice run")
+        assert not a.is_visible("#share") and "cannot be sent" in a.inner_text("#shareNote"), "a score with known answers cannot be sent"
 
         f = page(b, viewport={"width": 360, "height": 740}, color_scheme="dark", device_scale_factor=2)
         go(f, link); shot(f, f"friend-{n}")
         assert f.inner_text("#duelText").startswith(f"Your friend says: {score} of {n} correct.") and not f.is_visible("#len")
-        assert play(f, lambda i: i % 3 > 0) == first, "same charts in the same order"
+        f.click("#up"); one = re.sub(r"^(Right|Wrong)\. ", "", f.inner_text("#verdict")); got = f.inner_text("#correct")
+        go(f, link)                                                  # closed after the first answer: goes on from the second chart
+        assert f.inner_text("#round") == "2" and f.inner_text("#correct") == got and "back where you stopped" in f.inner_text("#duelText")
+        assert [one] + play(f, lambda i: i % 3 > 0) == first, "same charts in the same order"
         assert f"to {score}." in f.inner_text("#versus"); shot(f, f"friend-end-{n}")
         assert f.evaluate("document.documentElement.scrollWidth<=innerWidth"), "no sideways scrolling"
         assert f.evaluate("EV").count("candle-challenge-opened") == 1 and "candle-challenge-finished" in f.evaluate("EV")
@@ -85,6 +91,21 @@ with sync_playwright() as pw:
         f.click("#again"); f.wait_for_selector("#up:not([disabled])")
         assert "#" not in f.url and not f.is_visible("#duel") and f.is_visible("#len")
 
+    z = page(b, viewport={"width": 360, "height": 740})               # the balance hits zero before the last round
+    for t in range(60):
+        go(z); z.click('.lev button[data-lev="50"]')
+        if len(play(z)) < 20:
+            break
+    else:
+        raise AssertionError("no early end in 60 games")
+    assert not z.is_visible("#share") and "ended before the last round" in z.inner_text("#shareNote")
+    z.click("#again"); z.wait_for_selector("#up:not([disabled])")
+    z.evaluate("localStorage.setItem('candle_run','{\"seed\":1,\"rounds\":20,\"st\":{\"round\":\"<b>\"}}')")
+    go(z, URL + "#c=1.20.1.9." + link.split(".")[-1]); assert z.inner_text("#round") == "1", "a damaged saved run is ignored"
+    for t in range(60):
+        z.evaluate("localStorage.clear()"); go(z, URL + f"#c=1.20.{t + 1}.9." + link.split(".")[-1]); z.click('.lev button[data-lev="50"]')
+        if len(play(z)) < 20:
+            assert "stands" in z.inner_text("#versus") and not z.is_visible("#share"); break
     p = page(b, viewport={"width": 360, "height": 740})
     mark = link.split(".")[-1]
     for h, say in ((f"#c=1.20.abc.99.{mark}", "damaged"), ("#c=1.20.abc.9.zzz", "updated"), ("#c=<img src=x onerror=alert(1)>", "damaged"),

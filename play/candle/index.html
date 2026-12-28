@@ -181,17 +181,23 @@ function liqText(){var L=liqMove(lev);$("liq").textContent=L===null?"1×: no liq
 function hud(){$("round").textContent=Math.min(st.round,ROUNDS);$("rounds").textContent=ROUNDS;$("correct").textContent=st.correct;$("balance").textContent=fmt(st.balance,0);}
 function game(){   // new charts, or the friend's charts when the page was opened by a challenge link
   seed=duel?duel.seed:Candle.newSeed();if(duel)ROUNDS=duel.rounds;
-  order=Candle.charts(RAW,seed,ROUNDS);seenBefore=known().indexOf(seed)>=0;
+  order=Candle.charts(RAW,seed,ROUNDS);var run=duel?savedRun():null;seenBefore=!run&&known().indexOf(seed)>=0;
   $("len").hidden=$("lead").hidden=!!duel;$("duel").hidden=!duel;
-  if(duel)$("duelText").innerHTML="<b>Your friend says: "+duel.score+" of "+ROUNDS+" correct.</b> These are the same charts. "+(seenBefore?"You have already seen them on this device, so this run is only for practice.":"Can you beat that score?");
+  if(duel)$("duelText").innerHTML="<b>Your friend says: "+duel.score+" of "+ROUNDS+" correct.</b> These are the same charts. "+(seenBefore?"You have already seen them on this device, so this run is only for practice.":run?"You are back where you stopped.":"Can you beat that score?");
   [].forEach.call(document.querySelectorAll(".len button"),function(x){x.setAttribute("aria-pressed",+x.dataset.n===ROUNDS?"true":"false");});
-  start();
+  start(run);
+}
+/* An unfinished challenge survives a reload: it goes on from the next chart, so nobody replays charts already revealed. */
+function saveRun(){if(duel)store("candle_run",JSON.stringify({seed:seed,rounds:ROUNDS,st:st}));}
+function savedRun(){
+  try{var x=JSON.parse(store("candle_run")||"null"),k=["round","correct","balance","liq","levRounds","levLoss","fees","plain"];
+    return x&&x.seed===seed&&x.rounds===ROUNDS&&x.st&&k.every(function(n){return typeof x.st[n]==="number"&&isFinite(x.st[n]);})&&x.st.round>1&&x.st.round%1===0&&x.st.round<=ROUNDS+1&&x.st.correct<x.st.round?x.st:null;}catch(e){return null;}
 }
 function lengthLocked(on){[].forEach.call(document.querySelectorAll(".len button"),function(b){b.disabled=on;});}
-function start(){
-  st={round:1,correct:0,balance:1000,liq:0,levRounds:0,levLoss:0,fees:0,plain:0};
+function start(run){
+  st=run||{round:1,correct:0,balance:1000,liq:0,levRounds:0,levLoss:0,fees:0,plain:0};
   $("end").classList.remove("on");$("game").querySelector(".guess").style.display="";$("reveal").classList.remove("on");
-  $("share").textContent="Challenge a friend";$("linkBox").hidden=true;$("versus").hidden=true;lengthLocked(false);
+  $("share").hidden=false;$("share").textContent="Challenge a friend";$("linkBox").hidden=true;$("versus").hidden=true;lengthLocked(false);
   next();
 }
 function next(){
@@ -215,26 +221,30 @@ function guess(dir){
   var d=new Date(n.t).toISOString().slice(0,10);
   $("verdict").innerHTML=(right?'<span class="pos">Right.</span> ':'<span class="neg">Wrong.</span> ')+cur.s.coin+" "+(r>0?"rose":"fell")+" "+fmt(Math.abs(r*100),2)+" % on "+d+".";
   $("detail").innerHTML=(liq?'<b class="neg">Liquidated</b>: the day\'s wick moved '+fmt(adverse*100,1)+" % against you, more than the "+fmt(L*100,1)+" % your "+lev+"× position could take. ":"")+"Result at "+lev+"×: <b class=\""+(pnl>=0?"pos":"neg")+"\">"+sgn(pnl,2)+" USDT</b>, after "+fmt(fee,2)+" USDT of fees.";
-  st.round++;hud();
+  st.round++;hud();if(!seenBefore)saveRun();
   $("guess").style.display="none";$("reveal").classList.add("on");
   $("next").textContent=st.round>ROUNDS||st.balance<=0?"See my result":"Next candle";$("next").focus();
 }
 function finish(){
   cur=null;$("guess").style.display="none";$("reveal").classList.remove("on");lengthLocked(false);
-  var played=Math.min(st.round-1,ROUNDS),full=played===ROUNDS,K=Candle.LUCK[ROUNDS],at=function(n){return (n/ROUNDS*100)+"%";};
+  var played=Math.min(st.round-1,ROUNDS),full=played===ROUNDS,fair=full&&!seenBefore,K=Candle.LUCK[ROUNDS],at=function(n){return (n/ROUNDS*100)+"%";};
   $("final").textContent=st.correct+" / "+played;
   var inBand=st.correct>=K.lo&&st.correct<=K.hi;
   $("finalNote").innerHTML=(st.balance<=0&&!full?"Your balance hit zero after "+played+" rounds. ":"")+"Balance: <b>"+fmt(st.balance,0)+" USDT</b> from 1,000. "+(full?(inBand?"That is inside the coin-flip range: an honest result.":st.correct>K.hi?"Above the coin-flip range. Lucky or skilled? "+(ROUNDS===10?"Ten":"Twenty")+" rounds cannot tell; play a few more games.":"Below the coin-flip range: the chart fooled you more than chance would. It happens."):"");
   $("band").innerHTML='<i style="left:'+at(K.lo)+';width:'+at(K.hi-K.lo)+'"></i><b style="left:'+at(st.correct)+'"></b><small style="left:'+at(K.lo)+'">'+K.lo+'</small><small style="left:50%">'+ROUNDS/2+'</small><small style="left:'+at(K.hi)+'">'+K.hi+'</small>';
   $("bandNote").textContent="The shaded band is where about "+K.pct+" % of people who simply flip a coin end up over "+ROUNDS+" rounds ("+K.lo+" to "+K.hi+" correct). A result inside it says nothing about skill, in either direction."+(ROUNDS===10?" Ten rounds are too few to tell luck from skill.":"");
   if(duel){
-    var d=st.correct-duel.score,n=Math.abs(d);
-    $("versus").innerHTML="<b>"+(d>0?"You won the challenge":d<0?"Your friend keeps the lead":"A draw")+": "+st.correct+" to "+duel.score+".</b> "+(seenBefore?"You had already seen these charts, so it does not count.":d===0?"Same charts, same score.":n<=K.gap?"Two people flipping coins often end up "+n+" apart, so this is for fun, not proof of skill.":"A gap of "+n+" is rare for two coin flips, but one game still proves little.");
+    var d=st.correct-duel.score,n=Math.abs(d),score=": "+st.correct+" to "+duel.score+".</b> ";
+    $("versus").innerHTML=seenBefore?"<b>Practice run"+score+"You had already seen these charts, so it does not count."
+      :!full?"<b>Your balance hit zero after "+played+" rounds.</b> You did not see all "+ROUNDS+" charts, so your friend's "+duel.score+" stands."
+      :"<b>"+(d>0?"You won the challenge":d<0?"Your friend keeps the lead":"A draw")+score+(d===0?"Same charts, same score.":n<=K.gap?"Two people flipping coins can easily end up this far apart, so it is for fun, not proof of skill.":"A gap of "+n+" is rare for two coin flips, but one game still proves little.");
     $("versus").hidden=false;$("duel").hidden=true;
   }
   $("levNote").textContent=st.levRounds?("You used leverage in "+st.levRounds+(st.levRounds===1?" round":" rounds")+" and were liquidated "+st.liq+(st.liq===1?" time":" times")+", losing "+fmt(st.levLoss,0)+" USDT to wicks alone. The same guesses at 1× would have made "+sgn(st.plain,0)+" USDT."):"You played without leverage: no liquidations possible.";
+  $("share").hidden=!fair;store("candle_run","");
+  $("shareNote").textContent=fair?"Your friend gets the same charts and your score to beat. The link only says which charts to show and what you scored.":seenBefore?"You already knew these charts, so this score cannot be sent as a challenge. Play new charts to send one.":"The game ended before the last round, so there is no full score to send. Play again to challenge a friend.";
   var key=ROUNDS===20?"candle_best":"candle_best_"+ROUNDS,best=parseInt(store(key)||"0",10)||0;
-  if(full&&!seenBefore&&st.correct>best){store(key,String(st.correct));best=st.correct;}
+  if(fair&&st.correct>best){store(key,String(st.correct));best=st.correct;}
   $("best").textContent=best?"Your best on this device: "+best+" / "+ROUNDS+".":"";
   $("feeNote").textContent="Fees over the game: "+fmt(st.fees,2)+" USDT. They are charged on the position, so they grow with leverage.";
   var got=full&&window.Lab?Lab.award("candle"):0;$("xp").textContent=got?"+"+got+" XP for finishing. The score and the balance do not change it.":"";
@@ -250,9 +260,10 @@ $("down").addEventListener("click",function(){guess(-1);});
 $("next").addEventListener("click",function(){next();});
 $("again").addEventListener("click",function(){leave();});
 $("leave").addEventListener("click",function(){leave();});
-function leave(){duel=null;if(location.hash)history.replaceState(null,"",location.pathname+location.search);game();}
+function leave(){duel=null;store("candle_run","");if(location.hash)history.replaceState(null,"",location.pathname+location.search);game();}
 [].forEach.call(document.querySelectorAll(".len button"),function(b){b.addEventListener("click",function(){ROUNDS=+b.dataset.n;leave();});});
 $("share").addEventListener("click",function(){
+  if($("share").hidden)return;
   var K=Candle.LUCK[ROUNDS],url=location.href.split("#")[0]+Candle.link({rounds:ROUNDS,seed:seed,score:st.correct,mark:MARK});
   var txt="I guessed "+st.correct+" of "+ROUNDS+" daily candles on real crypto charts. A coin flip gets "+K.lo+"–"+K.hi+". Same charts for you: can you beat me?";
   if(window.ataiEvent)ataiEvent("candle-share");
