@@ -15,7 +15,7 @@ with sync_playwright() as p:
     g.on("response", lambda r: bad.append(f"{r.status} {r.url}") if r.status >= 400 else None)
     g.on("request", lambda r: bad.append("outside request " + r.url) if "127.0.0.1" not in r.url and not r.url.startswith(("data:", "blob:")) else None)
     g.add_init_script("window.PAUSE=1;window.EV=[]")
-    g.goto(f"http://127.0.0.1:{srv.server_port}/play/storm-run/"); g.wait_for_timeout(1500)
+    g.goto(f"http://127.0.0.1:{srv.server_port}/storm-run/"); g.wait_for_timeout(1500)
     g.evaluate("()=>{window.ataiEvent=n=>{EV.push(n)}}")
     step = lambda n: g.evaluate("n=>{for(let i=0;i<n;i++)STORM.tick(1/60);return {s:STORM.G.s,e:STORM.G.e,t:STORM.G.t,mode:STORM.mode}}", n)
     g.click("#go"); step(5)
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     for _ in range(40):
         if step(300)["mode"] == "wreck": break
     step(400); assert g.inner_text("#res h2").startswith("Wrecked after"), g.inner_text("#res h2")
-    assert g.get_attribute("#calc", "href") == "../../tools/"
+    assert g.get_attribute("#calc", "href") == "../tools/"
     assert g.evaluate("EV") == ["storm-start", "storm-wreck"], g.evaluate("EV")
     g.click("#again"); assert step(2)["mode"] == "play"
     assert not bad, bad

@@ -13,7 +13,7 @@
       queue.push(name);
     }
   };
-  if (!CODE || location.hostname !== "dmberezhkov.github.io") return;
+  if (!CODE || ["risksail.com", "dmberezhkov.github.io"].indexOf(location.hostname) < 0) return;
   var s = document.createElement("script");
   s.async = true;
   s.src = "https://gc.zgo.at/count.js";
