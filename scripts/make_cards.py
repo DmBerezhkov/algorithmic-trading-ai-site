@@ -63,7 +63,7 @@ async def render(jobs):
 
 
 def jobs():
-    out = [(card_name(path), page(*v[3], **({"lang": "zh", "free": "免费 · 无广告 · 无需注册"} if path.endswith("/zh/") else {}))) for path, v in PAGES.items()]
+    out = [(card_name(path), page(*v[3], **({"lang": "zh", "free": "免费 · 无广告 · 无需注册"} if path.endswith("/zh/") else {}))) for path, v in PAGES.items() if v[3]]
     # Tools page lives in trading_bot_saas; its card is made here
     out.append(("tools", page("Free tools", "Position size calculator with fees counted", "A private trade journal and honest statistics", "7", "languages, no sign-up, no exchange keys")))
     for seg, hl, hlang, name in LANGS[1:]:

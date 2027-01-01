@@ -5,7 +5,7 @@ import html, json, pathlib, re
 SITE = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"
 TODAY = "2026-12-21"
-CHANGED = {"play/": "2026-12-23", "play/arena/": "2026-12-23", "play/candle/": "2026-12-28",
+CHANGED = {"play/": "2027-01-01", "play/storm-run/": "2027-01-01", "play/arena/": "2026-12-23", "play/candle/": "2026-12-28",
            "guides/": "2026-12-26", "guides/particle-filter/": "2026-12-26",
            "guides/particle-filter/zh/": "2026-12-26"}  # pages edited since TODAY
 
@@ -23,6 +23,9 @@ PAGES = {
       "Six decisions on real crypto history with 2.50 USDT of planned risk. Long, short or skip: you are scored on discipline, costs and sizing, never on profit.",
       "Risk Arena: can you follow the plan?",
       ("Risk Lab", "Risk Arena", "Plan the risk, follow the plan. Scored on discipline", "2.50", "USDT of planned risk per decision"), "website"),
+ "play/storm-run/": ("Storm Run: a 3D sailing game about crypto leverage",
+      "Steer a yacht across a sea made of real Bitcoin prices. Hold Buy or Sell, choose 2× to 20× and see what sinks the boat. Free, no sign-up, no real money.",
+      "Storm Run: the sea is a real Bitcoin chart", None, "website"),  # card: a picture of the game, kept by hand
  "play/candle/": ("Guess the next candle: a crypto chart game on real data",
       "Thirty real daily candles of a hidden coin: higher or lower tomorrow? Play 10 or 20 rounds, then challenge a friend on the same charts. Can you beat a coin?",
       "Guess the next candle on a real crypto chart",
