@@ -12,7 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from layout import header, footer
 
 SITE = pathlib.Path(__file__).resolve().parents[1]
-BASE = "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"
+BASE = "https://risksail.com/"
 DIR = SITE / "scripts" / "i18n" / "research"
 MASTER = SITE / "research" / "index.html"
 # path segment, hreflang, html lang, name in its own language

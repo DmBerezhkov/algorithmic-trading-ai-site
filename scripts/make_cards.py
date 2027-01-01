@@ -31,7 +31,7 @@ h1{{font-size:{h1}px;line-height:1.08;letter-spacing:{ls2};font-weight:740;color
 </style></head><body><div class="c">
 <div class="top" dir="ltr"><svg width="54" height="54" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#154ecc"/><path d="M6 23 L13 15 L18 19 L26 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Algorithmic Trading <b>AI</b></span></div>
 <div class="mid"><div><p class="k">{kicker}</p><h1>{title}</h1><p class="l">{line}</p></div>{stat}</div>
-<div class="f"><span dir="ltr">dmberezhkov.github.io/algorithmic-trading-ai-site</span><i>{free}</i></div>
+<div class="f"><span dir="ltr">risksail.com</span><i>{free}</i></div>
 </div></body></html>"""
 
 

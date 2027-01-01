@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--SEO-->
+<title>Storm Run: a 3D sailing game about crypto leverage</title>
+<meta name="description" content="Steer a yacht across a sea made of real Bitcoin prices. Hold Buy or Sell, choose 2× to 20× and see what sinks the boat. Free, no sign-up, no real money.">
+<link rel="canonical" href="https://risksail.com/storm-run/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101725" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Algorithmic Trading AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Storm Run: the sea is a real Bitcoin chart">
+<meta property="og:description" content="Steer a yacht across a sea made of real Bitcoin prices. Hold Buy or Sell, choose 2× to 20× and see what sinks the boat. Free, no sign-up, no real money.">
+<meta property="og:url" content="https://risksail.com/storm-run/">
+<meta property="og:image" content="https://risksail.com/assets/cards/storm-run.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Storm Run: the sea is a real Bitcoin chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Storm Run: the sea is a real Bitcoin chart">
+<meta name="twitter:description" content="Steer a yacht across a sea made of real Bitcoin prices. Hold Buy or Sell, choose 2× to 20× and see what sinks the boat. Free, no sign-up, no real money.">
+<meta name="twitter:image" content="https://risksail.com/assets/cards/storm-run.png">
+<!--/SEO-->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="game.css">
+<script defer src="../assets/count.js"></script>
+<script type="application/ld+json" data-seo>[{"@context": "https://schema.org", "@type": "WebPage", "name": "Storm Run: a 3D sailing game about crypto leverage", "description": "Steer a yacht across a sea made of real Bitcoin prices. Hold Buy or Sell, choose 2× to 20× and see what sinks the boat. Free, no sign-up, no real money.", "url": "https://risksail.com/storm-run/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Algorithmic Trading AI", "url": "https://risksail.com/"}, "about": {"@type": "Game", "name": "Storm Run: the sea is a real Bitcoin chart"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Algorithmic Trading AI", "item": "https://risksail.com/"}, {"@type": "ListItem", "position": 2, "name": "Storm Run: the sea is a real Bitcoin chart", "item": "https://risksail.com/storm-run/"}]}]</script>
+</head>
+<body>
+<nav id="top" aria-label="Site"><a href="../"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#154ecc"/><path d="M6 23 L13 15 L18 19 L26 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Algorithmic Trading AI</a><a href="../play/">All games</a></nav>
+<canvas id="gl"></canvas><div id="flash"></div>
+<div id="hud"><div class="top"><div class="acc"><span class="k">Account</span><span class="n" id="eq">$1,000</span><div class="tr" id="eb"><i></i></div><span class="k">Wreck at $500</span></div><svg id="sp" aria-hidden="true"></svg><div class="r"><span class="k">Harbour in</span><span class="n" id="tm">150 s</span></div></div><div id="leg"></div>
+</div>
+<div id="dock"><button class="pad" id="sell">Sell<small>sea falls, you gain</small></button><div class="mid"><p><b id="pos">No position</b> <span id="risk"></span></p><div id="lev" role="group" aria-label="Leverage"></div></div><button class="pad" id="buy">Buy<small>sea rises, you gain</small></button></div>
+<div class="pane" id="intro"><div><h1>Storm Run</h1><p>The sea is a real Bitcoin chart. Hold <b>Buy</b> when you think it will rise, <b>Sell</b> when you think it will fall, and let go to get out.</p><p>Leverage is your sail: 20× is fast and sinks fast. Six seas, two and a half minutes, $1,000. Lose half and the boat goes down.</p><div class="acts"><button class="main" id="go">Cast off</button><button id="see">See the yacht</button></div><p class="small">Virtual account: no real money, no orders, no prizes. Education only, not investment advice.</p>
+<details><summary>How the game works</summary><ul>
+<li>Hold the Buy or Sell button, or the right and left arrow keys. Keys 1 to 4 change leverage. C switches between the wheel and the outside view.</li>
+<li>Drag the picture to look around. In Look around the market waits for you.</li>
+<li>The boat sinks when half of the account is gone. At 20× one jump of 2.5% against you is enough, at 2× it takes 25%. The game keeps your leverage constant while the account grows or shrinks.</li>
+<li>Every change of position costs 0.08% of its size, for fees and slippage. Funding is left out.</li>
+<li>The sea follows Bitcoin with a short delay and never shows future prices. Your account uses the exact price.</li>
+<li>Prices are 5-minute closes of the BTCUSDT perpetual from Binance public data. We picked six unusually large days, so a good run says nothing about real trading.</li>
+<li>Your best result stays in this browser. We count anonymous starts and finishes, see <a href="../contact/#privacy">what we count</a>.</li></ul></details></div></div>
+<div class="pane" id="end" hidden><div id="res"></div></div>
+<div id="side"><button id="mute" hidden>Sound off</button><button id="cam">Outside view</button><button id="look">Look around</button></div>
+<div id="tour"><div id="views" role="group" aria-label="View"></div><button class="main" id="back">Back</button><p>Drag to turn, scroll or pinch to zoom. The market waits for you.</p></div>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:16px;background:#071720">Storm Run needs JavaScript.</p></noscript>
+<script src="three.min.js"></script>
+<script src="data.js"></script>
+<script src="skipper.js"></script>
+<script src="yacht.js"></script>
+<script src="land.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

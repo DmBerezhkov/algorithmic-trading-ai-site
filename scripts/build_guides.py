@@ -2,7 +2,7 @@
 import json, pathlib, html
 
 SITE = pathlib.Path(__file__).resolve().parents[1]
-BASE = "https://dmberezhkov.github.io/algorithmic-trading-ai-site/"
+BASE = "https://risksail.com/"
 UPDATED = "2026-12-19"
 
 CSS = """
