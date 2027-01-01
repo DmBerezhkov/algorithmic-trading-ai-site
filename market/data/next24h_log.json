@@ -644,84 +644,120 @@
 "mid": 4.41,
 "hi": 8.22,
 "long": 5.16,
-"short": 5.54
+"short": 5.54,
+"range": 4.95,
+"down": 4.2,
+"up": 0.75
 },
 "ETH": {
 "lo": 2.71,
 "mid": 4.6,
 "hi": 8.56,
 "long": 5.37,
-"short": 5.77
+"short": 5.77,
+"range": 4.59,
+"down": 4.01,
+"up": 0.58
 },
 "SOL": {
 "lo": 2.75,
 "mid": 4.66,
 "hi": 8.67,
 "long": 5.44,
-"short": 5.84
+"short": 5.84,
+"range": 6.7,
+"down": 3.37,
+"up": 3.33
 },
 "XRP": {
 "lo": 2.3,
 "mid": 3.9,
 "hi": 7.26,
 "long": 4.56,
-"short": 4.89
+"short": 4.89,
+"range": 4.82,
+"down": 4.37,
+"up": 0.46
 },
 "BNB": {
 "lo": 2.03,
 "mid": 3.45,
 "hi": 6.42,
 "long": 4.03,
-"short": 4.32
+"short": 4.32,
+"range": 3.92,
+"down": 3.34,
+"up": 0.58
 },
 "DOGE": {
 "lo": 2.73,
 "mid": 4.63,
 "hi": 8.62,
 "long": 5.41,
-"short": 5.81
+"short": 5.81,
+"range": 5.38,
+"down": 4.91,
+"up": 0.48
 },
 "ADA": {
 "lo": 2.96,
 "mid": 5.01,
 "hi": 9.33,
 "long": 5.86,
-"short": 6.29
+"short": 6.29,
+"range": 6.34,
+"down": 4.95,
+"up": 1.39
 },
 "LTC": {
 "lo": 2.73,
 "mid": 4.62,
 "hi": 8.61,
 "long": 5.41,
-"short": 5.8
+"short": 5.8,
+"range": 5.6,
+"down": 4.78,
+"up": 0.82
 },
 "LINK": {
 "lo": 3.1,
 "mid": 5.25,
 "hi": 9.78,
 "long": 6.14,
-"short": 6.59
+"short": 6.59,
+"range": 6.32,
+"down": 5.93,
+"up": 0.39
 },
 "AVAX": {
 "lo": 2.72,
 "mid": 4.62,
 "hi": 8.6,
 "long": 5.4,
-"short": 5.79
+"short": 5.79,
+"range": 5.49,
+"down": 5.09,
+"up": 0.4
 },
 "SUI": {
 "lo": 3.27,
 "mid": 5.55,
 "hi": 10.33,
 "long": 6.49,
-"short": 6.96
+"short": 6.96,
+"range": 6.55,
+"down": 5.53,
+"up": 1.02
 },
 "NEAR": {
 "lo": 4.57,
 "mid": 7.74,
 "hi": 14.41,
 "long": 9.05,
-"short": 9.71
+"short": 9.71,
+"range": 8.85,
+"down": 5.88,
+"up": 2.98
 }
 }
 },
