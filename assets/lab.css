@@ -51,12 +51,12 @@
 .today{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;background:var(--pale);border-radius:14px;padding:22px 26px}.today h2{margin:0 0 4px}.today p{margin:0}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}@media (max-width:860px){.modes{grid-template-columns:1fr}}
 .mode{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;border:1px solid var(--rule);border-radius:14px;padding:18px;text-decoration:none;color:var(--text)}
-.mode:first-child{grid-column:1/-1;align-items:center;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;padding:24px}
+.mode:first-child,.mode.wide{grid-column:1/-1;align-items:center;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;padding:24px}
 .mode:hover{border-color:var(--blue);background:var(--hover)}.mode:hover h3{color:var(--blue)}
-.mode svg{width:100%;height:auto;display:block}.mode h3{font-size:1.25rem;margin:0 0 5px}.mode p{margin:0;font-size:1rem;line-height:1.5}.mode small{display:block;margin-top:8px;font-size:.875rem;color:var(--sub)}
-.mode:first-child h3{font-size:1.625rem;letter-spacing:-.022em}
-@media (max-width:860px){.mode{grid-template-columns:132px minmax(0,1fr);align-items:center}}
-@media (max-width:560px){.mode,.mode:first-child{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:16px;align-items:start}.mode:first-child h3{font-size:1.25rem}}
+.mode svg,.mode img{width:100%;height:auto;display:block}.mode img{border-radius:12px}.mode h3{font-size:1.25rem;margin:0 0 5px}.mode p{margin:0;font-size:1rem;line-height:1.5}.mode small{display:block;margin-top:8px;font-size:.875rem;color:var(--sub)}
+.mode:first-child h3,.mode.wide h3{font-size:1.625rem;letter-spacing:-.022em}
+@media (max-width:860px){.mode,.mode.wide{grid-template-columns:132px minmax(0,1fr);align-items:center}}
+@media (max-width:560px){.mode,.mode:first-child,.mode.wide{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:16px;align-items:start}.mode:first-child h3,.mode.wide h3{font-size:1.25rem}}
 .prog{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px 52px;align-items:start}@media (max-width:820px){.prog{grid-template-columns:minmax(0,1fr)}}
 .lvl{font-size:1.75rem;font-weight:700;letter-spacing:-.025em;color:var(--ink);line-height:1.2;margin:0 0 10px}.meter{height:10px;border-radius:5px;background:var(--thin);overflow:hidden}.meter b{display:block;height:100%;background:var(--blue)}
 .skills{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.skills li{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--thin)}
